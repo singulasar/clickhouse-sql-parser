@@ -159,3 +159,13 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestExplainStmtEnd(t *testing.T) {
+	for _, sql := range []string{
+		"EXPLAIN SELECT 1",
+		"EXPLAIN PLAN header = 1 SELECT 1",
+		"EXPLAIN CURRENT TRANSACTION",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}
