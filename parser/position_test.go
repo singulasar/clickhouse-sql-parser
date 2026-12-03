@@ -159,3 +159,12 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestDetachEnd(t *testing.T) {
+	for _, sql := range []string{
+		"DETACH TABLE t PERMANENTLY",
+		"DETACH DATABASE d ON CLUSTER c PERMANENTLY",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}
