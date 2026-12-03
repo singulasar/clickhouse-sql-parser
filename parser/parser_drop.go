@@ -70,14 +70,33 @@ func (p *Parser) parseDropStmt(pos Pos, isDetach bool) (*DropStmt, error) {
 		}
 	}
 
-	isExists, err := p.tryParseIfExists()
-	if err != nil {
-		return nil, err
+	// IF EXISTS may be followed by IF EMPTY, but not the other way round.
+	isEmpty := p.tryConsumeKeywords(KeywordIf, KeywordEmpty)
+	var isExists bool
+	var err error
+	if !isEmpty {
+		if isExists, err = p.tryParseIfExists(); err != nil {
+			return nil, err
+		}
+		if isExists {
+			isEmpty = p.tryConsumeKeywords(KeywordIf, KeywordEmpty)
+		}
 	}
 
 	name, err := p.parseTableIdentifier(p.Pos())
 	if err != nil {
 		return nil, err
+	}
+
+	// DETACH takes a single name.
+	var additionalNames []*TableIdentifier
+	for !isDetach && p.matchTokenKind(TokenKindComma) {
+		_ = p.lexer.consumeToken()
+		additionalName, err := p.parseTableIdentifier(p.Pos())
+		if err != nil {
+			return nil, err
+		}
+		additionalNames = append(additionalNames, additionalName)
 	}
 
 	onCluster, err := p.tryParseClusterClause(p.Pos())
@@ -103,6 +122,9 @@ func (p *Parser) parseDropStmt(pos Pos, isDetach bool) (*DropStmt, error) {
 		IsDetach:     isDetach,
 		Permanently:  permanently,
 		StatementEnd: p.Pos(),
+
+		IfEmpty:         isEmpty,
+		AdditionalNames: additionalNames,
 	}, nil
 }
 

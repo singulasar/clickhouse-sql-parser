@@ -168,3 +168,12 @@ func TestDetachEnd(t *testing.T) {
 		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
 	}
 }
+
+func TestDropMultipleNamesEnd(t *testing.T) {
+	for _, sql := range []string{
+		"DROP TABLE t, u",
+		"DROP TABLE IF EXISTS IF EMPTY db.t, u ON CLUSTER c SYNC",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}
