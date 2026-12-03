@@ -173,6 +173,7 @@ const (
 	KeywordPolicy       = "POLICY"
 	KeywordPolicies     = "POLICIES"
 	KeywordPermissive   = "PERMISSIVE"
+	KeywordResource     = "RESOURCE"
 	KeywordRestrictive  = "RESTRICTIVE"
 	KeywordPopulate     = "POPULATE"
 	KeywordPreceding    = "PRECEDING"
@@ -262,6 +263,7 @@ const (
 	KeywordWhere        = "WHERE"
 	KeywordWindow       = "WINDOW"
 	KeywordWith         = "WITH"
+	KeywordWorkload     = "WORKLOAD"
 	KeywordYear         = "YEAR"
 	KeywordDefiner      = "DEFINER"
 	KeywordSQL          = "SQL"
@@ -510,6 +512,7 @@ var keywords = NewSet(
 	KeywordPolicy,
 	KeywordPolicies,
 	KeywordPermissive,
+	KeywordResource,
 	KeywordRestrictive,
 	KeywordPopulate,
 	KeywordPreceding,
@@ -599,6 +602,7 @@ var keywords = NewSet(
 	KeywordWhere,
 	KeywordWindow,
 	KeywordWith,
+	KeywordWorkload,
 	KeywordYear,
 	KeywordDefiner,
 	KeywordSQL,
