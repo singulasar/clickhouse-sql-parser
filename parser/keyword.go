@@ -136,9 +136,11 @@ const (
 	KeywordLocal        = "LOCAL"
 	KeywordLogs         = "LOGS"
 	KeywordMark         = "MARK"
+	KeywordMaster       = "MASTER"
 	KeywordMaterialize  = "MATERIALIZE"
 	KeywordMaterialized = "MATERIALIZED"
 	KeywordMax          = "MAX"
+	KeywordMemory       = "MEMORY"
 	KeywordMerges       = "MERGES"
 	KeywordMin          = "MIN"
 	KeywordMinute       = "MINUTE"
@@ -173,6 +175,9 @@ const (
 	KeywordPolicy       = "POLICY"
 	KeywordPolicies     = "POLICIES"
 	KeywordPermissive   = "PERMISSIVE"
+	KeywordRead         = "READ"
+	KeywordReservation  = "RESERVATION"
+	KeywordResource     = "RESOURCE"
 	KeywordRestrictive  = "RESTRICTIVE"
 	KeywordPopulate     = "POPULATE"
 	KeywordPreceding    = "PRECEDING"
@@ -231,6 +236,7 @@ const (
 	KeywordTemporary    = "TEMPORARY"
 	KeywordTest         = "TEST"
 	KeywordThen         = "THEN"
+	KeywordThread       = "THREAD"
 	KeywordTies         = "TIES"
 	KeywordTimeout      = "TIMEOUT"
 	KeywordTimestamp    = "TIMESTAMP"
@@ -262,6 +268,9 @@ const (
 	KeywordWhere        = "WHERE"
 	KeywordWindow       = "WINDOW"
 	KeywordWith         = "WITH"
+	KeywordWorker       = "WORKER"
+	KeywordWorkload     = "WORKLOAD"
+	KeywordWrite        = "WRITE"
 	KeywordYear         = "YEAR"
 	KeywordDefiner      = "DEFINER"
 	KeywordSQL          = "SQL"
@@ -473,9 +482,11 @@ var keywords = NewSet(
 	KeywordLocal,
 	KeywordLogs,
 	KeywordMark,
+	KeywordMaster,
 	KeywordMaterialize,
 	KeywordMaterialized,
 	KeywordMax,
+	KeywordMemory,
 	KeywordMerges,
 	KeywordMin,
 	KeywordMinute,
@@ -510,6 +521,9 @@ var keywords = NewSet(
 	KeywordPolicy,
 	KeywordPolicies,
 	KeywordPermissive,
+	KeywordRead,
+	KeywordReservation,
+	KeywordResource,
 	KeywordRestrictive,
 	KeywordPopulate,
 	KeywordPreceding,
@@ -568,6 +582,7 @@ var keywords = NewSet(
 	KeywordTemporary,
 	KeywordTest,
 	KeywordThen,
+	KeywordThread,
 	KeywordTies,
 	KeywordTimeout,
 	KeywordTimestamp,
@@ -599,6 +614,9 @@ var keywords = NewSet(
 	KeywordWhere,
 	KeywordWindow,
 	KeywordWith,
+	KeywordWorker,
+	KeywordWorkload,
+	KeywordWrite,
 	KeywordYear,
 	KeywordDefiner,
 	KeywordSQL,

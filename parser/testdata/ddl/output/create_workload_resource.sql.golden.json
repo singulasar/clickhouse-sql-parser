@@ -1,0 +1,511 @@
+[
+  {
+    "CreatePos": 0,
+    "StatementEnd": 17,
+    "OrReplace": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "w",
+      "QuoteType": 1,
+      "NamePos": 16,
+      "NameEnd": 17
+    },
+    "OnCluster": null,
+    "Parent": null,
+    "Settings": null
+  },
+  {
+    "CreatePos": 19,
+    "StatementEnd": 50,
+    "OrReplace": false,
+    "IfNotExists": true,
+    "Name": {
+      "Name": "w",
+      "QuoteType": 1,
+      "NamePos": 49,
+      "NameEnd": 50
+    },
+    "OnCluster": null,
+    "Parent": null,
+    "Settings": null
+  },
+  {
+    "CreatePos": 52,
+    "StatementEnd": 80,
+    "OrReplace": true,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "w",
+      "QuoteType": 1,
+      "NamePos": 79,
+      "NameEnd": 80
+    },
+    "OnCluster": null,
+    "Parent": null,
+    "Settings": null
+  },
+  {
+    "CreatePos": 82,
+    "StatementEnd": 131,
+    "OrReplace": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "w",
+      "QuoteType": 1,
+      "NamePos": 98,
+      "NameEnd": 99
+    },
+    "OnCluster": {
+      "OnPos": 100,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 111,
+        "NameEnd": 121
+      }
+    },
+    "Parent": {
+      "Name": "parent",
+      "QuoteType": 1,
+      "NamePos": 125,
+      "NameEnd": 131
+    },
+    "Settings": null
+  },
+  {
+    "CreatePos": 133,
+    "StatementEnd": 186,
+    "OrReplace": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "w",
+      "QuoteType": 1,
+      "NamePos": 149,
+      "NameEnd": 150
+    },
+    "OnCluster": null,
+    "Parent": null,
+    "Settings": [
+      {
+        "Setting": {
+          "SettingsPos": 160,
+          "Name": {
+            "Name": "priority",
+            "QuoteType": 1,
+            "NamePos": 160,
+            "NameEnd": 168
+          },
+          "Expr": {
+            "NumPos": 171,
+            "NumEnd": 172,
+            "Literal": "1",
+            "Base": 10
+          }
+        },
+        "Resource": null
+      },
+      {
+        "Setting": {
+          "SettingsPos": 174,
+          "Name": {
+            "Name": "weight",
+            "QuoteType": 1,
+            "NamePos": 174,
+            "NameEnd": 180
+          },
+          "Expr": {
+            "NumPos": 183,
+            "NumEnd": 186,
+            "Literal": "2.5",
+            "Base": 10
+          }
+        },
+        "Resource": null
+      }
+    ]
+  },
+  {
+    "CreatePos": 188,
+    "StatementEnd": 300,
+    "OrReplace": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "w",
+      "QuoteType": 1,
+      "NamePos": 204,
+      "NameEnd": 205
+    },
+    "OnCluster": null,
+    "Parent": {
+      "Name": "parent",
+      "QuoteType": 1,
+      "NamePos": 209,
+      "NameEnd": 215
+    },
+    "Settings": [
+      {
+        "Setting": {
+          "SettingsPos": 225,
+          "Name": {
+            "Name": "priority",
+            "QuoteType": 1,
+            "NamePos": 225,
+            "NameEnd": 233
+          },
+          "Expr": {
+            "NumPos": 236,
+            "NumEnd": 238,
+            "Literal": "-1",
+            "Base": 10
+          }
+        },
+        "Resource": null
+      },
+      {
+        "Setting": {
+          "SettingsPos": 240,
+          "Name": {
+            "Name": "max_speed",
+            "QuoteType": 1,
+            "NamePos": 240,
+            "NameEnd": 249
+          },
+          "Expr": {
+            "NumPos": 252,
+            "NumEnd": 256,
+            "Literal": "1000",
+            "Base": 10
+          }
+        },
+        "Resource": {
+          "Name": "network_read",
+          "QuoteType": 1,
+          "NamePos": 261,
+          "NameEnd": 273
+        }
+      },
+      {
+        "Setting": {
+          "SettingsPos": 275,
+          "Name": {
+            "Name": "max_requests",
+            "QuoteType": 1,
+            "NamePos": 275,
+            "NameEnd": 287
+          },
+          "Expr": {
+            "NumPos": 290,
+            "NumEnd": 292,
+            "Literal": "10",
+            "Base": 10
+          }
+        },
+        "Resource": {
+          "Name": "cpu",
+          "QuoteType": 1,
+          "NamePos": 297,
+          "NameEnd": 300
+        }
+      }
+    ]
+  },
+  {
+    "CreatePos": 302,
+    "StatementEnd": 334,
+    "OrReplace": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "r",
+      "QuoteType": 1,
+      "NamePos": 318,
+      "NameEnd": 319
+    },
+    "OnCluster": null,
+    "Operations": [
+      {
+        "OperationPos": 321,
+        "OperationEnd": 333,
+        "Kind": "WRITE DISK",
+        "Disk": {
+          "Name": "d",
+          "QuoteType": 1,
+          "NamePos": 332,
+          "NameEnd": 333
+        }
+      }
+    ]
+  },
+  {
+    "CreatePos": 336,
+    "StatementEnd": 381,
+    "OrReplace": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "r",
+      "QuoteType": 1,
+      "NamePos": 352,
+      "NameEnd": 353
+    },
+    "OnCluster": null,
+    "Operations": [
+      {
+        "OperationPos": 355,
+        "OperationEnd": 367,
+        "Kind": "WRITE DISK",
+        "Disk": {
+          "Name": "d",
+          "QuoteType": 1,
+          "NamePos": 366,
+          "NameEnd": 367
+        }
+      },
+      {
+        "OperationPos": 369,
+        "OperationEnd": 380,
+        "Kind": "READ DISK",
+        "Disk": {
+          "Name": "e",
+          "QuoteType": 1,
+          "NamePos": 379,
+          "NameEnd": 380
+        }
+      }
+    ]
+  },
+  {
+    "CreatePos": 383,
+    "StatementEnd": 432,
+    "OrReplace": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "r",
+      "QuoteType": 1,
+      "NamePos": 399,
+      "NameEnd": 400
+    },
+    "OnCluster": null,
+    "Operations": [
+      {
+        "OperationPos": 402,
+        "OperationEnd": 415,
+        "Kind": "READ ANY DISK",
+        "Disk": null
+      },
+      {
+        "OperationPos": 417,
+        "OperationEnd": 431,
+        "Kind": "WRITE ANY DISK",
+        "Disk": null
+      }
+    ]
+  },
+  {
+    "CreatePos": 434,
+    "StatementEnd": 467,
+    "OrReplace": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "r",
+      "QuoteType": 1,
+      "NamePos": 450,
+      "NameEnd": 451
+    },
+    "OnCluster": null,
+    "Operations": [
+      {
+        "OperationPos": 453,
+        "OperationEnd": 466,
+        "Kind": "MASTER THREAD",
+        "Disk": null
+      }
+    ]
+  },
+  {
+    "CreatePos": 469,
+    "StatementEnd": 502,
+    "OrReplace": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "r",
+      "QuoteType": 1,
+      "NamePos": 485,
+      "NameEnd": 486
+    },
+    "OnCluster": null,
+    "Operations": [
+      {
+        "OperationPos": 488,
+        "OperationEnd": 501,
+        "Kind": "WORKER THREAD",
+        "Disk": null
+      }
+    ]
+  },
+  {
+    "CreatePos": 504,
+    "StatementEnd": 529,
+    "OrReplace": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "r",
+      "QuoteType": 1,
+      "NamePos": 520,
+      "NameEnd": 521
+    },
+    "OnCluster": null,
+    "Operations": [
+      {
+        "OperationPos": 523,
+        "OperationEnd": 528,
+        "Kind": "QUERY",
+        "Disk": null
+      }
+    ]
+  },
+  {
+    "CreatePos": 531,
+    "StatementEnd": 569,
+    "OrReplace": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "r",
+      "QuoteType": 1,
+      "NamePos": 547,
+      "NameEnd": 548
+    },
+    "OnCluster": null,
+    "Operations": [
+      {
+        "OperationPos": 550,
+        "OperationEnd": 568,
+        "Kind": "MEMORY RESERVATION",
+        "Disk": null
+      }
+    ]
+  },
+  {
+    "CreatePos": 571,
+    "StatementEnd": 637,
+    "OrReplace": true,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "r",
+      "QuoteType": 1,
+      "NamePos": 598,
+      "NameEnd": 599
+    },
+    "OnCluster": {
+      "OnPos": 600,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 611,
+        "NameEnd": 621
+      }
+    },
+    "Operations": [
+      {
+        "OperationPos": 623,
+        "OperationEnd": 635,
+        "Kind": "READ DISK",
+        "Disk": {
+          "Name": "d",
+          "QuoteType": 3,
+          "NamePos": 634,
+          "NameEnd": 635
+        }
+      }
+    ]
+  },
+  {
+    "CreatePos": 639,
+    "StatementEnd": 678,
+    "OrReplace": false,
+    "IfNotExists": true,
+    "Name": {
+      "Name": "r",
+      "QuoteType": 1,
+      "NamePos": 669,
+      "NameEnd": 670
+    },
+    "OnCluster": null,
+    "Operations": [
+      {
+        "OperationPos": 672,
+        "OperationEnd": 677,
+        "Kind": "QUERY",
+        "Disk": null
+      }
+    ]
+  },
+  {
+    "CreatePos": 680,
+    "StatementEnd": 723,
+    "OrReplace": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "w",
+      "QuoteType": 1,
+      "NamePos": 696,
+      "NameEnd": 697
+    },
+    "OnCluster": null,
+    "Parent": {
+      "Name": "p",
+      "QuoteType": 1,
+      "NamePos": 701,
+      "NameEnd": 702
+    },
+    "Settings": [
+      {
+        "Setting": {
+          "SettingsPos": 712,
+          "Name": {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 712,
+            "NameEnd": 713
+          },
+          "Expr": {
+            "NumPos": 716,
+            "NumEnd": 717,
+            "Literal": "1",
+            "Base": 10
+          }
+        },
+        "Resource": {
+          "Name": "r",
+          "QuoteType": 1,
+          "NamePos": 722,
+          "NameEnd": 723
+        }
+      }
+    ]
+  },
+  {
+    "CreatePos": 725,
+    "StatementEnd": 756,
+    "OrReplace": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "r",
+      "QuoteType": 1,
+      "NamePos": 741,
+      "NameEnd": 742
+    },
+    "OnCluster": null,
+    "Operations": [
+      {
+        "OperationPos": 744,
+        "OperationEnd": 755,
+        "Kind": "READ DISK",
+        "Disk": {
+          "Name": "d",
+          "QuoteType": 1,
+          "NamePos": 754,
+          "NameEnd": 755
+        }
+      }
+    ]
+  }
+]

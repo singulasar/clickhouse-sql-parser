@@ -20,8 +20,10 @@ func (p *Parser) parseDDL(pos Pos) (DDL, error) {
 				if !p.matchOneOfKeywords(KeywordTemporary, KeywordTable, KeywordView, KeywordFunction, KeywordDictionary) {
 					return nil, fmt.Errorf("expected keyword: TEMPORARY|TABLE|VIEW|FUNCTION|DICTIONARY, but got %q", p.currentTokenString())
 				}
-			} else if !p.matchOneOfKeywords(KeywordTemporary, KeywordTable, KeywordView, KeywordFunction, KeywordDictionary, KeywordMaterialized) {
-				return nil, fmt.Errorf("expected keyword: TEMPORARY|TABLE|VIEW|FUNCTION|DICTIONARY|MATERIALIZED, but got %q", p.currentTokenString())
+			} else if !p.matchOneOfKeywords(KeywordTemporary, KeywordTable, KeywordView, KeywordFunction, KeywordDictionary,
+				KeywordMaterialized, KeywordWorkload, KeywordResource) {
+				return nil, fmt.Errorf("expected keyword: TEMPORARY|TABLE|VIEW|FUNCTION|DICTIONARY|MATERIALIZED|WORKLOAD|RESOURCE, but got %q",
+					p.currentTokenString())
 			}
 		}
 		switch {
@@ -32,6 +34,14 @@ func (p *Parser) parseDDL(pos Pos) (DDL, error) {
 			return p.parseCreateRowPolicy(pos)
 		case p.matchKeyword(KeywordNamed):
 			return p.parseCreateNamedCollection(pos)
+		case p.matchOneOfKeywords(KeywordWorkload, KeywordResource):
+			if isAttach {
+				return nil, fmt.Errorf("ATTACH %s is not supported", p.currentTokenString())
+			}
+			if p.matchKeyword(KeywordWorkload) {
+				return p.parseCreateWorkload(pos, orReplace)
+			}
+			return p.parseCreateResource(pos, orReplace)
 		case p.matchKeyword(KeywordDatabase):
 			return p.parseCreateDatabase(pos)
 		case p.matchKeyword(KeywordDictionary):

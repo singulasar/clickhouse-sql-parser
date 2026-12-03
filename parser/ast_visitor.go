@@ -45,6 +45,10 @@ type ASTVisitor interface {
 	VisitCreateMaterializedView(expr *CreateMaterializedView) error
 	VisitCreateView(expr *CreateView) error
 	VisitCreateFunction(expr *CreateFunction) error
+	VisitCreateWorkload(expr *CreateWorkload) error
+	VisitWorkloadSetting(expr *WorkloadSetting) error
+	VisitCreateResource(expr *CreateResource) error
+	VisitResourceOperation(expr *ResourceOperation) error
 	VisitRoleName(expr *RoleName) error
 	VisitSettingPair(expr *SettingPair) error
 	VisitRoleSetting(expr *RoleSetting) error
@@ -528,6 +532,34 @@ func (v *DefaultASTVisitor) VisitCreateView(expr *CreateView) error {
 }
 
 func (v *DefaultASTVisitor) VisitCreateFunction(expr *CreateFunction) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitCreateWorkload(expr *CreateWorkload) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitWorkloadSetting(expr *WorkloadSetting) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitCreateResource(expr *CreateResource) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitResourceOperation(expr *ResourceOperation) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}
