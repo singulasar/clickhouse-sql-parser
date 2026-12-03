@@ -470,6 +470,56 @@ func (e *ExistsStmt) Accept(visitor ASTVisitor) error {
 	return visitor.VisitExistsExpr(e)
 }
 
+type KillTarget string
+
+const (
+	KillTargetQuery           KillTarget = "QUERY"
+	KillTargetMutation        KillTarget = "MUTATION"
+	KillTargetTransaction     KillTarget = "TRANSACTION"
+	KillTargetPartMoveToShard KillTarget = "PART_MOVE_TO_SHARD"
+)
+
+type KillMode string
+
+const (
+	KillModeNone  KillMode = ""
+	KillModeSync  KillMode = "SYNC"
+	KillModeAsync KillMode = "ASYNC"
+	KillModeTest  KillMode = "TEST"
+)
+
+// KillStmt is KILL QUERY | MUTATION | TRANSACTION | PART_MOVE_TO_SHARD [ON CLUSTER c] WHERE expr [SYNC | ASYNC | TEST].
+type KillStmt struct {
+	KillPos      Pos
+	StatementEnd Pos
+	Target       KillTarget
+	OnCluster    *ClusterClause
+	WhereExpr    Expr
+	Mode         KillMode
+}
+
+func (k *KillStmt) Pos() Pos {
+	return k.KillPos
+}
+
+func (k *KillStmt) End() Pos {
+	return k.StatementEnd
+}
+
+func (k *KillStmt) Accept(visitor ASTVisitor) error {
+	visitor.Enter(k)
+	defer visitor.Leave(k)
+	if k.OnCluster != nil {
+		if err := k.OnCluster.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if err := k.WhereExpr.Accept(visitor); err != nil {
+		return err
+	}
+	return visitor.VisitKillExpr(k)
+}
+
 // ExplainStmt is EXPLAIN [type] [option = value, ...] statement. Type is empty for a plain EXPLAIN, and otherwise one of
 // AST, SYNTAX, PLAN, PIPELINE, ESTIMATE, QUERY TREE or CURRENT TRANSACTION. CURRENT TRANSACTION has no Statement, so
 // TypeEnd, where its keywords end, is what End reports for it.

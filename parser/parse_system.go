@@ -429,6 +429,48 @@ func (p *Parser) parseExistsStmt(pos Pos) (*ExistsStmt, error) {
 	return stmt, nil
 }
 
+func (p *Parser) parseKillStmt(pos Pos) (*KillStmt, error) {
+	if err := p.expectKeyword(KeywordKill); err != nil {
+		return nil, err
+	}
+
+	if !p.matchOneOfKeywords(KeywordQuery, KeywordMutation, KeywordTransaction, KeywordPartMoveToShard) {
+		return nil, fmt.Errorf("expected QUERY, MUTATION, TRANSACTION or PART_MOVE_TO_SHARD, got %s", p.currentTokenKind())
+	}
+	target := KillTarget(strings.ToUpper(p.current().String))
+	_ = p.lexer.consumeToken()
+
+	onCluster, err := p.tryParseClusterClause(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+
+	if err := p.expectKeyword(KeywordWhere); err != nil {
+		return nil, err
+	}
+	whereExpr, err := p.parseExpr(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	statementEnd := whereExpr.End()
+
+	mode := KillModeNone
+	if p.matchOneOfKeywords(KeywordSync, KeywordAsync, KeywordTest) {
+		mode = KillMode(strings.ToUpper(p.current().String))
+		statementEnd = p.End()
+		_ = p.lexer.consumeToken()
+	}
+
+	return &KillStmt{
+		KillPos:      pos,
+		StatementEnd: statementEnd,
+		Target:       target,
+		OnCluster:    onCluster,
+		WhereExpr:    whereExpr,
+		Mode:         mode,
+	}, nil
+}
+
 func (p *Parser) parseRoleName(_ Pos) (*RoleName, error) {
 	switch {
 	case p.matchTokenKind(TokenKindIdent):
