@@ -1045,6 +1045,85 @@ func (r *RenameStmt) Accept(visitor ASTVisitor) error {
 	return visitor.VisitRenameStmt(r)
 }
 
+// ExchangeStmt is EXCHANGE TABLES | DICTIONARIES first AND second [ON CLUSTER c].
+type ExchangeStmt struct {
+	ExchangePos  Pos
+	StatementEnd Pos
+	Target       string
+	First        *TableIdentifier
+	Second       *TableIdentifier
+	OnCluster    *ClusterClause
+}
+
+func (e *ExchangeStmt) Pos() Pos {
+	return e.ExchangePos
+}
+
+func (e *ExchangeStmt) End() Pos {
+	return e.StatementEnd
+}
+
+func (e *ExchangeStmt) Type() string {
+	return "EXCHANGE " + e.Target
+}
+
+func (e *ExchangeStmt) Accept(visitor ASTVisitor) error {
+	visitor.Enter(e)
+	defer visitor.Leave(e)
+	if err := e.First.Accept(visitor); err != nil {
+		return err
+	}
+	if err := e.Second.Accept(visitor); err != nil {
+		return err
+	}
+	if e.OnCluster != nil {
+		if err := e.OnCluster.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	return visitor.VisitExchangeStmt(e)
+}
+
+// UndropTable is UNDROP TABLE [db.]table [UUID 'uuid'] [ON CLUSTER c].
+type UndropTable struct {
+	UndropPos    Pos
+	StatementEnd Pos
+	Table        *TableIdentifier
+	UUID         *UUID
+	OnCluster    *ClusterClause
+}
+
+func (u *UndropTable) Pos() Pos {
+	return u.UndropPos
+}
+
+func (u *UndropTable) End() Pos {
+	return u.StatementEnd
+}
+
+func (u *UndropTable) Type() string {
+	return "UNDROP TABLE"
+}
+
+func (u *UndropTable) Accept(visitor ASTVisitor) error {
+	visitor.Enter(u)
+	defer visitor.Leave(u)
+	if err := u.Table.Accept(visitor); err != nil {
+		return err
+	}
+	if u.UUID != nil {
+		if err := u.UUID.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if u.OnCluster != nil {
+		if err := u.OnCluster.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	return visitor.VisitUndropTable(u)
+}
+
 type TargetPair struct {
 	Old *TableIdentifier
 	New *TableIdentifier
