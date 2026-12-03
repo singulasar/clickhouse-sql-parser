@@ -30,6 +30,11 @@ func (p *Parser) parseDDL(pos Pos) (DDL, error) {
 				return nil, fmt.Errorf("ATTACH ROW POLICY is an internal access-storage format")
 			}
 			return p.parseCreateRowPolicy(pos)
+		case p.matchOneOfKeywords(KeywordIndex, KeywordUnique):
+			if isAttach {
+				return nil, fmt.Errorf("ATTACH INDEX is not supported")
+			}
+			return p.parseCreateIndex(pos)
 		case p.matchKeyword(KeywordNamed):
 			return p.parseCreateNamedCollection(pos)
 		case p.matchKeyword(KeywordDatabase):
@@ -72,6 +77,11 @@ func (p *Parser) parseDDL(pos Pos) (DDL, error) {
 		isDrop := p.matchKeyword(KeywordDrop)
 		_ = p.lexer.consumeToken()
 		switch {
+		case p.matchKeyword(KeywordIndex):
+			if !isDrop {
+				return nil, fmt.Errorf("DETACH INDEX is not supported")
+			}
+			return p.parseDropIndex(pos)
 		case p.matchKeyword(KeywordRow), p.matchKeyword(KeywordPolicy):
 			if !isDrop {
 				return nil, fmt.Errorf("DETACH ROW POLICY is not supported")

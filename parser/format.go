@@ -843,6 +843,34 @@ func (c *CreateFunction) FormatSQL(formatter *Formatter) {
 	formatter.WriteExpr(c.Expr)
 }
 
+func (c *CreateIndex) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("CREATE ")
+	if c.IsUnique {
+		formatter.WriteString("UNIQUE ")
+	}
+	formatter.WriteString("INDEX ")
+	if c.IfNotExists {
+		formatter.WriteString("IF NOT EXISTS ")
+	}
+	formatter.WriteExpr(c.Name)
+	formatter.WriteString(" ON ")
+	formatter.WriteExpr(c.Table)
+	if c.OnCluster != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(c.OnCluster)
+	}
+	formatter.WriteByte(whitespace)
+	formatter.WriteExpr(c.ColumnExpr)
+	if c.ColumnType != nil {
+		formatter.WriteString(" TYPE ")
+		formatter.WriteExpr(c.ColumnType)
+	}
+	if c.Granularity != nil {
+		formatter.WriteString(" GRANULARITY ")
+		formatter.WriteExpr(c.Granularity)
+	}
+}
+
 func (c *CreateLiveView) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("CREATE LIVE VIEW ")
 	if c.IfNotExists {
@@ -1401,6 +1429,20 @@ func (d *DropDatabase) FormatSQL(formatter *Formatter) {
 	}
 	if len(d.Modifier) != 0 {
 		formatter.WriteString(" " + d.Modifier)
+	}
+}
+
+func (d *DropIndex) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("DROP INDEX ")
+	if d.IfExists {
+		formatter.WriteString("IF EXISTS ")
+	}
+	formatter.WriteExpr(d.Name)
+	formatter.WriteString(" ON ")
+	formatter.WriteExpr(d.Table)
+	if d.OnCluster != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(d.OnCluster)
 	}
 }
 
