@@ -1,0 +1,49 @@
+[
+  {
+    "TransactionControlPos": 0,
+    "StatementEnd": 17,
+    "Action": "BEGIN TRANSACTION",
+    "Snapshot": null
+  },
+  {
+    "TransactionControlPos": 19,
+    "StatementEnd": 36,
+    "Action": "START TRANSACTION",
+    "Snapshot": null
+  },
+  {
+    "TransactionControlPos": 38,
+    "StatementEnd": 64,
+    "Action": "SET TRANSACTION SNAPSHOT",
+    "Snapshot": {
+      "NumPos": 63,
+      "NumEnd": 64,
+      "Literal": "1",
+      "Base": 10
+    }
+  },
+  {
+    "TransactionControlPos": 66,
+    "StatementEnd": 72,
+    "Action": "COMMIT",
+    "Snapshot": null
+  },
+  {
+    "TransactionControlPos": 74,
+    "StatementEnd": 82,
+    "Action": "ROLLBACK",
+    "Snapshot": null
+  },
+  {
+    "TransactionControlPos": 84,
+    "StatementEnd": 101,
+    "Action": "BEGIN TRANSACTION",
+    "Snapshot": null
+  },
+  {
+    "TransactionControlPos": 103,
+    "StatementEnd": 109,
+    "Action": "COMMIT",
+    "Snapshot": null
+  }
+]

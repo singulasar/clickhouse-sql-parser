@@ -2769,6 +2769,14 @@ func (t *TopClause) FormatSQL(formatter *Formatter) {
 	}
 }
 
+func (t *TransactionControlStmt) FormatSQL(formatter *Formatter) {
+	formatter.WriteString(t.Action)
+	if t.Snapshot != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(t.Snapshot)
+	}
+}
+
 func (t *TruncateTable) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("TRUNCATE ")
 	if t.IsTemporary {
