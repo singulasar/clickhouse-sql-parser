@@ -204,6 +204,11 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE (x",         // Missing closing paren
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE x AS x + 1", // Missing parens around column list
 		"ALTER TABLE foo_mv MODIFY QUERY AS SELECT * FROM baz",        // MODIFY QUERY followed by an invalid query
+		// TRUNCATE: LIKE only goes with the TABLES forms and before ON CLUSTER, ALL TABLES needs FROM, and it takes one name
+		"TRUNCATE DATABASE d LIKE 'a%'",
+		"TRUNCATE ALL TABLES FROM d ON CLUSTER c LIKE 'a%'",
+		"TRUNCATE ALL TABLES",
+		"TRUNCATE TABLE t, u",
 		// A sorting key is a single expression, so a key over several columns
 		// is written as a tuple. A comma starts the next engine clause in
 		// CREATE TABLE and the next clause in ALTER TABLE.
