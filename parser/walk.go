@@ -643,6 +643,9 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.UUID, fn) {
 			return false
 		}
+		if !Walk(n.FromPath, fn) {
+			return false
+		}
 		if !Walk(n.OnCluster, fn) {
 			return false
 		}

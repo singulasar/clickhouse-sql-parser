@@ -1,0 +1,238 @@
+[
+  {
+    "CreatePos": 0,
+    "StatementEnd": 35,
+    "OrReplace": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 13,
+        "NameEnd": 14
+      }
+    },
+    "IfNotExists": false,
+    "UUID": null,
+    "OnCluster": null,
+    "TableSchema": null,
+    "Engine": null,
+    "SubQuery": null,
+    "TableFunction": null,
+    "HasTemporary": false,
+    "Comment": null,
+    "IsAttach": true,
+    "FromPath": {
+      "LiteralPos": 20,
+      "LiteralEnd": 35,
+      "Literal": "/path/to/data"
+    }
+  },
+  {
+    "CreatePos": 37,
+    "StatementEnd": 133,
+    "OrReplace": false,
+    "Name": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 64,
+        "NameEnd": 66
+      },
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 67,
+        "NameEnd": 68
+      }
+    },
+    "IfNotExists": true,
+    "UUID": {
+      "Value": {
+        "LiteralPos": 74,
+        "LiteralEnd": 112,
+        "Literal": "61f0c404-5cb3-11e7-907b-a6006ad3dba0"
+      }
+    },
+    "OnCluster": {
+      "OnPos": 134,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 145,
+        "NameEnd": 155
+      }
+    },
+    "TableSchema": null,
+    "Engine": null,
+    "SubQuery": null,
+    "TableFunction": null,
+    "HasTemporary": false,
+    "Comment": null,
+    "IsAttach": true,
+    "FromPath": {
+      "LiteralPos": 118,
+      "LiteralEnd": 133,
+      "Literal": "/path/to/data"
+    }
+  },
+  {
+    "CreatePos": 157,
+    "StatementEnd": 218,
+    "OrReplace": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 170,
+        "NameEnd": 171
+      }
+    },
+    "IfNotExists": false,
+    "UUID": null,
+    "OnCluster": null,
+    "TableSchema": {
+      "SchemaPos": 193,
+      "SchemaEnd": 201,
+      "Columns": [
+        {
+          "NamePos": 194,
+          "ColumnEnd": 201,
+          "Name": {
+            "Ident": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 194,
+              "NameEnd": 195
+            },
+            "DotIdent": null
+          },
+          "Type": {
+            "Name": {
+              "Name": "UInt8",
+              "QuoteType": 1,
+              "NamePos": 196,
+              "NameEnd": 201
+            }
+          },
+          "NotNull": null,
+          "Nullable": null,
+          "DefaultExpr": null,
+          "MaterializedExpr": null,
+          "AliasExpr": null,
+          "Codec": null,
+          "TTL": null,
+          "Comment": null,
+          "CompressionCodec": null
+        }
+      ],
+      "AliasTable": null,
+      "TableFunction": null
+    },
+    "Engine": {
+      "EnginePos": 203,
+      "EngineEnd": 218,
+      "Name": "Memory",
+      "Params": null,
+      "PrimaryKey": null,
+      "PartitionBy": null,
+      "SampleBy": null,
+      "TTL": null,
+      "Settings": null,
+      "OrderBy": null
+    },
+    "SubQuery": null,
+    "TableFunction": null,
+    "HasTemporary": false,
+    "Comment": null,
+    "IsAttach": true,
+    "FromPath": {
+      "LiteralPos": 177,
+      "LiteralEnd": 192,
+      "Literal": "/path/to/data"
+    }
+  },
+  {
+    "CreatePos": 220,
+    "StatementEnd": 239,
+    "OrReplace": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "d",
+        "QuoteType": 1,
+        "NamePos": 238,
+        "NameEnd": 239
+      }
+    },
+    "IfNotExists": false,
+    "UUID": null,
+    "OnCluster": null,
+    "Schema": null,
+    "Engine": null,
+    "Comment": null,
+    "IsAttach": true
+  },
+  {
+    "CreatePos": 241,
+    "StatementEnd": 343,
+    "OrReplace": false,
+    "Name": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 273,
+        "NameEnd": 275
+      },
+      "Table": {
+        "Name": "d",
+        "QuoteType": 1,
+        "NamePos": 276,
+        "NameEnd": 277
+      }
+    },
+    "IfNotExists": true,
+    "UUID": {
+      "Value": {
+        "LiteralPos": 283,
+        "LiteralEnd": 321,
+        "Literal": "61f0c404-5cb3-11e7-907b-a6006ad3dba0"
+      }
+    },
+    "OnCluster": {
+      "OnPos": 322,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 333,
+        "NameEnd": 343
+      }
+    },
+    "Schema": null,
+    "Engine": null,
+    "Comment": null,
+    "IsAttach": true
+  },
+  {
+    "CreatePos": 345,
+    "StatementEnd": 364,
+    "OrReplace": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "d",
+        "QuoteType": 1,
+        "NamePos": 363,
+        "NameEnd": 364
+      }
+    },
+    "IfNotExists": false,
+    "UUID": null,
+    "OnCluster": null,
+    "Schema": null,
+    "Engine": null,
+    "Comment": null,
+    "IsAttach": true
+  }
+]
