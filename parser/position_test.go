@@ -159,3 +159,12 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestUpdateStmtEnd(t *testing.T) {
+	for _, sql := range []string{
+		"UPDATE t SET a = 1 WHERE b = 2",
+		"UPDATE db.t ON CLUSTER c SET a = 1, b = 2 IN PARTITION 'p' WHERE b > 2",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}
