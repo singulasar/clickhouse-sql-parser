@@ -159,3 +159,16 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestCreateWorkloadAndResourceEnd(t *testing.T) {
+	for _, sql := range []string{
+		"CREATE WORKLOAD w",
+		"CREATE WORKLOAD w ON CLUSTER c IN p",
+		"CREATE WORKLOAD w SETTINGS a = 1 FOR r",
+		"CREATE WORKLOAD w SETTINGS a = 1, b = 2.5",
+		"CREATE RESOURCE r (QUERY)",
+		"CREATE RESOURCE r (WRITE DISK d, READ ANY DISK)",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}

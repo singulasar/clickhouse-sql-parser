@@ -760,6 +760,44 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Comment, fn) {
 			return false
 		}
+	case *CreateWorkload:
+		if !Walk(n.Name, fn) {
+			return false
+		}
+		if !Walk(n.OnCluster, fn) {
+			return false
+		}
+		if !Walk(n.Parent, fn) {
+			return false
+		}
+		for _, setting := range n.Settings {
+			if !Walk(setting, fn) {
+				return false
+			}
+		}
+	case *WorkloadSetting:
+		if !Walk(n.Setting, fn) {
+			return false
+		}
+		if !Walk(n.Resource, fn) {
+			return false
+		}
+	case *CreateResource:
+		if !Walk(n.Name, fn) {
+			return false
+		}
+		if !Walk(n.OnCluster, fn) {
+			return false
+		}
+		for _, operation := range n.Operations {
+			if !Walk(operation, fn) {
+				return false
+			}
+		}
+	case *ResourceOperation:
+		if !Walk(n.Disk, fn) {
+			return false
+		}
 	case *CreateFunction:
 		if !Walk(n.FunctionName, fn) {
 			return false

@@ -986,6 +986,30 @@ func (c *CreateNamedCollection) FormatSQL(formatter *Formatter) {
 	}
 }
 
+func (c *CreateResource) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("CREATE")
+	if c.OrReplace {
+		formatter.WriteString(" OR REPLACE")
+	}
+	formatter.WriteString(" RESOURCE ")
+	if c.IfNotExists {
+		formatter.WriteString("IF NOT EXISTS ")
+	}
+	formatter.WriteExpr(c.Name)
+	if c.OnCluster != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(c.OnCluster)
+	}
+	formatter.WriteString(" (")
+	for i, operation := range c.Operations {
+		if i > 0 {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(operation)
+	}
+	formatter.WriteByte(')')
+}
+
 func (c *CreateRole) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("CREATE ROLE ")
 	if c.IfNotExists {
@@ -1162,6 +1186,34 @@ func (c *CreateView) FormatSQL(formatter *Formatter) {
 	if c.SubQuery != nil {
 		formatter.WriteString(" AS ")
 		formatter.WriteExpr(c.SubQuery)
+	}
+}
+
+func (c *CreateWorkload) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("CREATE")
+	if c.OrReplace {
+		formatter.WriteString(" OR REPLACE")
+	}
+	formatter.WriteString(" WORKLOAD ")
+	if c.IfNotExists {
+		formatter.WriteString("IF NOT EXISTS ")
+	}
+	formatter.WriteExpr(c.Name)
+	if c.OnCluster != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(c.OnCluster)
+	}
+	if c.Parent != nil {
+		formatter.WriteString(" IN ")
+		formatter.WriteExpr(c.Parent)
+	}
+	for i, setting := range c.Settings {
+		if i == 0 {
+			formatter.WriteString(" SETTINGS ")
+		} else {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(setting)
 	}
 }
 
@@ -2241,6 +2293,14 @@ func (r *RenameStmt) FormatSQL(formatter *Formatter) {
 	}
 }
 
+func (r *ResourceOperation) FormatSQL(formatter *Formatter) {
+	formatter.WriteString(r.Kind)
+	if r.Disk != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(r.Disk)
+	}
+}
+
 func (r *RoleName) FormatSQL(formatter *Formatter) {
 	formatter.WriteExpr(r.Name)
 	if r.Scope != nil {
@@ -2978,4 +3038,12 @@ func (w *WithTimeoutClause) FormatSQL(formatter *Formatter) {
 		return
 	}
 	formatter.WriteExpr(w.Expr)
+}
+
+func (w *WorkloadSetting) FormatSQL(formatter *Formatter) {
+	formatter.WriteExpr(w.Setting)
+	if w.Resource != nil {
+		formatter.WriteString(" FOR ")
+		formatter.WriteExpr(w.Resource)
+	}
 }
