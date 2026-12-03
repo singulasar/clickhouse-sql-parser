@@ -320,6 +320,9 @@ const (
 // KeywordCurrentUserAlt is ClickHouse's CURRENTUSER spelling of CURRENT_USER.
 const KeywordCurrentUserAlt = "CURRENTUSER"
 
+// KeywordPartMoveToShard is the PART_MOVE_TO_SHARD target of KILL.
+const KeywordPartMoveToShard = "PART_MOVE_TO_SHARD"
+
 // reservedKeywords are the structural keywords — statement starters, clause
 // starters and expression operators — that cannot be used as bare identifiers:
 // letting them match identifier positions makes a missing name silently swallow
@@ -554,6 +557,7 @@ var keywords = NewSet(
 	KeywordOverlay,
 	KeywordOverlayUTF8,
 	KeywordPartition,
+	KeywordPartMoveToShard,
 	KeywordPermanently,
 	KeywordPipeline,
 	KeywordPlacing,

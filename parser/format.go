@@ -1959,6 +1959,21 @@ func (j *JoinTableExpr) FormatSQL(formatter *Formatter) {
 	}
 }
 
+func (k *KillStmt) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("KILL ")
+	formatter.WriteString(k.Target)
+	if k.OnCluster != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(k.OnCluster)
+	}
+	formatter.WriteString(" WHERE ")
+	formatter.WriteExpr(k.WhereExpr)
+	if k.Mode != "" {
+		formatter.WriteByte(whitespace)
+		formatter.WriteString(k.Mode)
+	}
+}
+
 func (l *LimitByClause) FormatSQL(formatter *Formatter) {
 	if l.Limit != nil {
 		formatter.WriteExpr(l.Limit)

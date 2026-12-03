@@ -536,6 +536,13 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Partition, fn) {
 			return false
 		}
+	case *KillStmt:
+		if !Walk(n.OnCluster, fn) {
+			return false
+		}
+		if !Walk(n.WhereExpr, fn) {
+			return false
+		}
 	case *OptimizeStmt:
 		if !Walk(n.Table, fn) {
 			return false

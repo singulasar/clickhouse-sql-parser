@@ -1,0 +1,203 @@
+[
+  {
+    "KillPos": 0,
+    "StatementEnd": 33,
+    "Target": "QUERY",
+    "OnCluster": null,
+    "WhereExpr": {
+      "LeftExpr": {
+        "Name": "user",
+        "QuoteType": 1,
+        "NamePos": 17,
+        "NameEnd": 21
+      },
+      "Operation": "=",
+      "RightExpr": {
+        "LiteralPos": 24,
+        "LiteralEnd": 33,
+        "Literal": "default"
+      },
+      "HasGlobal": false,
+      "HasNot": false
+    },
+    "Mode": ""
+  },
+  {
+    "KillPos": 35,
+    "StatementEnd": 95,
+    "Target": "QUERY",
+    "OnCluster": {
+      "OnPos": 46,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 57,
+        "NameEnd": 67
+      }
+    },
+    "WhereExpr": {
+      "LeftExpr": {
+        "Name": "query_id",
+        "QuoteType": 1,
+        "NamePos": 74,
+        "NameEnd": 82
+      },
+      "Operation": "=",
+      "RightExpr": {
+        "LiteralPos": 85,
+        "LiteralEnd": 90,
+        "Literal": "abc"
+      },
+      "HasGlobal": false,
+      "HasNot": false
+    },
+    "Mode": "SYNC"
+  },
+  {
+    "KillPos": 97,
+    "StatementEnd": 135,
+    "Target": "QUERY",
+    "OnCluster": null,
+    "WhereExpr": {
+      "LeftExpr": {
+        "Name": "user",
+        "QuoteType": 1,
+        "NamePos": 114,
+        "NameEnd": 118
+      },
+      "Operation": "=",
+      "RightExpr": {
+        "LiteralPos": 121,
+        "LiteralEnd": 130,
+        "Literal": "default"
+      },
+      "HasGlobal": false,
+      "HasNot": false
+    },
+    "Mode": "TEST"
+  },
+  {
+    "KillPos": 137,
+    "StatementEnd": 188,
+    "Target": "MUTATION",
+    "OnCluster": null,
+    "WhereExpr": {
+      "LeftExpr": {
+        "LeftExpr": {
+          "Name": "database",
+          "QuoteType": 1,
+          "NamePos": 157,
+          "NameEnd": 165
+        },
+        "Operation": "=",
+        "RightExpr": {
+          "LiteralPos": 168,
+          "LiteralEnd": 172,
+          "Literal": "db"
+        },
+        "HasGlobal": false,
+        "HasNot": false
+      },
+      "Operation": "AND",
+      "RightExpr": {
+        "LeftExpr": {
+          "Name": "table",
+          "QuoteType": 1,
+          "NamePos": 177,
+          "NameEnd": 182
+        },
+        "Operation": "=",
+        "RightExpr": {
+          "LiteralPos": 185,
+          "LiteralEnd": 188,
+          "Literal": "t"
+        },
+        "HasGlobal": false,
+        "HasNot": false
+      },
+      "HasGlobal": false,
+      "HasNot": false
+    },
+    "Mode": ""
+  },
+  {
+    "KillPos": 190,
+    "StatementEnd": 227,
+    "Target": "TRANSACTION",
+    "OnCluster": null,
+    "WhereExpr": {
+      "LeftExpr": {
+        "Name": "tid",
+        "QuoteType": 1,
+        "NamePos": 213,
+        "NameEnd": 216
+      },
+      "Operation": "=",
+      "RightExpr": {
+        "LeftParenPos": 219,
+        "RightParenPos": 227,
+        "Items": {
+          "ListPos": 220,
+          "ListEnd": 227,
+          "HasDistinct": false,
+          "Items": [
+            {
+              "Expr": {
+                "NumPos": 220,
+                "NumEnd": 221,
+                "Literal": "1",
+                "Base": 10
+              },
+              "Alias": null
+            },
+            {
+              "Expr": {
+                "NumPos": 223,
+                "NumEnd": 224,
+                "Literal": "1",
+                "Base": 10
+              },
+              "Alias": null
+            },
+            {
+              "Expr": {
+                "NumPos": 226,
+                "NumEnd": 227,
+                "Literal": "1",
+                "Base": 10
+              },
+              "Alias": null
+            }
+          ]
+        },
+        "ColumnArgList": null
+      },
+      "HasGlobal": false,
+      "HasNot": false
+    },
+    "Mode": ""
+  },
+  {
+    "KillPos": 230,
+    "StatementEnd": 283,
+    "Target": "PART_MOVE_TO_SHARD",
+    "OnCluster": null,
+    "WhereExpr": {
+      "LeftExpr": {
+        "Name": "part_name",
+        "QuoteType": 1,
+        "NamePos": 260,
+        "NameEnd": 269
+      },
+      "Operation": "=",
+      "RightExpr": {
+        "LiteralPos": 272,
+        "LiteralEnd": 283,
+        "Literal": "all_0_0_0"
+      },
+      "HasGlobal": false,
+      "HasNot": false
+    },
+    "Mode": ""
+  }
+]
