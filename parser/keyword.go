@@ -246,6 +246,7 @@ const (
 	KeywordUnbounded    = "UNBOUNDED"
 	KeywordUncompressed = "UNCOMPRESSED"
 	KeywordUnion        = "UNION"
+	KeywordUnique       = "UNIQUE"
 	KeywordUpdate       = "UPDATE"
 	KeywordUse          = "USE"
 	KeywordUser         = "USER"
@@ -583,6 +584,7 @@ var keywords = NewSet(
 	KeywordUnbounded,
 	KeywordUncompressed,
 	KeywordUnion,
+	KeywordUnique,
 	KeywordUpdate,
 	KeywordUse,
 	KeywordUser,

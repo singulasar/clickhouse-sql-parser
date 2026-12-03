@@ -1534,6 +1534,35 @@ func Walk(node Expr, fn WalkFunc) bool {
 		}
 	case *OperationExpr:
 		// Leaf node
+	case *CreateIndex:
+		if !Walk(n.Name, fn) {
+			return false
+		}
+		if !Walk(n.Table, fn) {
+			return false
+		}
+		if !Walk(n.OnCluster, fn) {
+			return false
+		}
+		if !Walk(n.ColumnExpr, fn) {
+			return false
+		}
+		if !Walk(n.ColumnType, fn) {
+			return false
+		}
+		if !Walk(n.Granularity, fn) {
+			return false
+		}
+	case *DropIndex:
+		if !Walk(n.Name, fn) {
+			return false
+		}
+		if !Walk(n.Table, fn) {
+			return false
+		}
+		if !Walk(n.OnCluster, fn) {
+			return false
+		}
 	case *TableIndex:
 		if !Walk(n.Name, fn) {
 			return false

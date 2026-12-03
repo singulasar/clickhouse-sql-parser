@@ -159,3 +159,15 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestCreateAndDropIndexEnd(t *testing.T) {
+	for _, sql := range []string{
+		"CREATE INDEX i ON t (a) TYPE minmax",
+		"CREATE INDEX i ON t (a) GRANULARITY 2",
+		"CREATE INDEX i ON t (a) TYPE set(10) GRANULARITY 3",
+		"DROP INDEX i ON t",
+		"DROP INDEX IF EXISTS i ON t ON CLUSTER c",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}

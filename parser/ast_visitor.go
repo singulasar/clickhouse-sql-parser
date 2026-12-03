@@ -38,6 +38,8 @@ type ASTVisitor interface {
 	VisitUpdateAssignment(expr *UpdateAssignment) error
 	VisitRemovePropertyType(expr *RemovePropertyType) error
 	VisitTableIndex(expr *TableIndex) error
+	VisitCreateIndex(expr *CreateIndex) error
+	VisitDropIndex(expr *DropIndex) error
 	VisitIdent(expr *Ident) error
 	VisitUUID(expr *UUID) error
 	VisitCreateDatabase(expr *CreateDatabase) error
@@ -479,6 +481,20 @@ func (v *DefaultASTVisitor) VisitRemovePropertyType(expr *RemovePropertyType) er
 }
 
 func (v *DefaultASTVisitor) VisitTableIndex(expr *TableIndex) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitCreateIndex(expr *CreateIndex) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitDropIndex(expr *DropIndex) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}

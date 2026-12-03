@@ -204,6 +204,13 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE (x",         // Missing closing paren
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE x AS x + 1", // Missing parens around column list
 		"ALTER TABLE foo_mv MODIFY QUERY AS SELECT * FROM baz",        // MODIFY QUERY followed by an invalid query
+		// CREATE INDEX: TYPE before GRANULARITY, ON CLUSTER right after the table, a plain index name and an expression; DROP INDEX needs ON table and takes one name
+		"CREATE INDEX i ON t (a) GRANULARITY 1 TYPE minmax",
+		"CREATE INDEX i ON t (a) TYPE minmax ON CLUSTER c",
+		"CREATE INDEX db.i ON t (a)",
+		"CREATE INDEX i ON t",
+		"DROP INDEX i",
+		"DROP INDEX i, j ON t",
 		// A sorting key is a single expression, so a key over several columns
 		// is written as a tuple. A comma starts the next engine clause in
 		// CREATE TABLE and the next clause in ALTER TABLE.

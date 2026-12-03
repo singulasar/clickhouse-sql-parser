@@ -1,0 +1,567 @@
+[
+  {
+    "CreatePos": 0,
+    "StatementEnd": 49,
+    "IsUnique": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "i",
+      "QuoteType": 1,
+      "NamePos": 13,
+      "NameEnd": 14
+    },
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 18,
+        "NameEnd": 19
+      }
+    },
+    "OnCluster": null,
+    "ColumnExpr": {
+      "Expr": {
+        "LeftParenPos": 20,
+        "RightParenPos": 22,
+        "Items": {
+          "ListPos": 21,
+          "ListEnd": 22,
+          "HasDistinct": false,
+          "Items": [
+            {
+              "Expr": {
+                "Name": "a",
+                "QuoteType": 1,
+                "NamePos": 21,
+                "NameEnd": 22
+              },
+              "Alias": null
+            }
+          ]
+        },
+        "ColumnArgList": null
+      },
+      "Alias": null
+    },
+    "ColumnType": {
+      "Name": {
+        "Name": "minmax",
+        "QuoteType": 1,
+        "NamePos": 29,
+        "NameEnd": 35
+      }
+    },
+    "Granularity": {
+      "NumPos": 48,
+      "NumEnd": 49,
+      "Literal": "1",
+      "Base": 10
+    }
+  },
+  {
+    "CreatePos": 51,
+    "StatementEnd": 143,
+    "IsUnique": false,
+    "IfNotExists": true,
+    "Name": {
+      "Name": "i",
+      "QuoteType": 1,
+      "NamePos": 78,
+      "NameEnd": 79
+    },
+    "Table": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 83,
+        "NameEnd": 85
+      },
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 86,
+        "NameEnd": 87
+      }
+    },
+    "OnCluster": {
+      "OnPos": 88,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 99,
+        "NameEnd": 109
+      }
+    },
+    "ColumnExpr": {
+      "Expr": {
+        "LeftParenPos": 110,
+        "RightParenPos": 115,
+        "Items": {
+          "ListPos": 111,
+          "ListEnd": 115,
+          "HasDistinct": false,
+          "Items": [
+            {
+              "Expr": {
+                "Name": "a",
+                "QuoteType": 1,
+                "NamePos": 111,
+                "NameEnd": 112
+              },
+              "Alias": null
+            },
+            {
+              "Expr": {
+                "Name": "b",
+                "QuoteType": 1,
+                "NamePos": 114,
+                "NameEnd": 115
+              },
+              "Alias": null
+            }
+          ]
+        },
+        "ColumnArgList": null
+      },
+      "Alias": null
+    },
+    "ColumnType": {
+      "LeftParenPos": 126,
+      "RightParenPos": 128,
+      "Name": {
+        "Name": "set",
+        "QuoteType": 1,
+        "NamePos": 122,
+        "NameEnd": 125
+      },
+      "Params": [
+        {
+          "NumPos": 126,
+          "NumEnd": 128,
+          "Literal": "10",
+          "Base": 10
+        }
+      ]
+    },
+    "Granularity": {
+      "NumPos": 142,
+      "NumEnd": 143,
+      "Literal": "3",
+      "Base": 10
+    }
+  },
+  {
+    "CreatePos": 145,
+    "StatementEnd": 182,
+    "IsUnique": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "i",
+      "QuoteType": 1,
+      "NamePos": 158,
+      "NameEnd": 159
+    },
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 163,
+        "NameEnd": 164
+      }
+    },
+    "OnCluster": null,
+    "ColumnExpr": {
+      "Expr": {
+        "LeftExpr": {
+          "Name": "a",
+          "QuoteType": 1,
+          "NamePos": 165,
+          "NameEnd": 166
+        },
+        "Operation": "+",
+        "RightExpr": {
+          "NumPos": 169,
+          "NumEnd": 170,
+          "Literal": "1",
+          "Base": 10
+        },
+        "HasGlobal": false,
+        "HasNot": false
+      },
+      "Alias": null
+    },
+    "ColumnType": {
+      "Name": {
+        "Name": "minmax",
+        "QuoteType": 1,
+        "NamePos": 176,
+        "NameEnd": 182
+      }
+    },
+    "Granularity": null
+  },
+  {
+    "CreatePos": 184,
+    "StatementEnd": 245,
+    "IsUnique": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "i",
+      "QuoteType": 1,
+      "NamePos": 197,
+      "NameEnd": 198
+    },
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 202,
+        "NameEnd": 203
+      }
+    },
+    "OnCluster": null,
+    "ColumnExpr": {
+      "Expr": {
+        "LeftParenPos": 204,
+        "RightParenPos": 206,
+        "Items": {
+          "ListPos": 205,
+          "ListEnd": 206,
+          "HasDistinct": false,
+          "Items": [
+            {
+              "Expr": {
+                "Name": "a",
+                "QuoteType": 1,
+                "NamePos": 205,
+                "NameEnd": 206
+              },
+              "Alias": null
+            }
+          ]
+        },
+        "ColumnArgList": null
+      },
+      "Alias": null
+    },
+    "ColumnType": {
+      "LeftParenPos": 226,
+      "RightParenPos": 230,
+      "Name": {
+        "Name": "bloom_filter",
+        "QuoteType": 1,
+        "NamePos": 213,
+        "NameEnd": 225
+      },
+      "Params": [
+        {
+          "NumPos": 226,
+          "NumEnd": 230,
+          "Literal": "0.01",
+          "Base": 10
+        }
+      ]
+    },
+    "Granularity": {
+      "NumPos": 244,
+      "NumEnd": 245,
+      "Literal": "4",
+      "Base": 10
+    }
+  },
+  {
+    "CreatePos": 247,
+    "StatementEnd": 269,
+    "IsUnique": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "i",
+      "QuoteType": 1,
+      "NamePos": 260,
+      "NameEnd": 261
+    },
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 265,
+        "NameEnd": 266
+      }
+    },
+    "OnCluster": null,
+    "ColumnExpr": {
+      "Expr": {
+        "LeftParenPos": 267,
+        "RightParenPos": 269,
+        "Items": {
+          "ListPos": 268,
+          "ListEnd": 269,
+          "HasDistinct": false,
+          "Items": [
+            {
+              "Expr": {
+                "Name": "a",
+                "QuoteType": 1,
+                "NamePos": 268,
+                "NameEnd": 269
+              },
+              "Alias": null
+            }
+          ]
+        },
+        "ColumnArgList": null
+      },
+      "Alias": null
+    },
+    "ColumnType": null,
+    "Granularity": null
+  },
+  {
+    "CreatePos": 272,
+    "StatementEnd": 309,
+    "IsUnique": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "i",
+      "QuoteType": 1,
+      "NamePos": 285,
+      "NameEnd": 286
+    },
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 290,
+        "NameEnd": 291
+      }
+    },
+    "OnCluster": null,
+    "ColumnExpr": {
+      "Expr": {
+        "LeftParenPos": 292,
+        "RightParenPos": 294,
+        "Items": {
+          "ListPos": 293,
+          "ListEnd": 294,
+          "HasDistinct": false,
+          "Items": [
+            {
+              "Expr": {
+                "Name": "a",
+                "QuoteType": 1,
+                "NamePos": 293,
+                "NameEnd": 294
+              },
+              "Alias": null
+            }
+          ]
+        },
+        "ColumnArgList": null
+      },
+      "Alias": null
+    },
+    "ColumnType": null,
+    "Granularity": {
+      "NumPos": 308,
+      "NumEnd": 309,
+      "Literal": "2",
+      "Base": 10
+    }
+  },
+  {
+    "CreatePos": 311,
+    "StatementEnd": 353,
+    "IsUnique": true,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "i",
+      "QuoteType": 1,
+      "NamePos": 331,
+      "NameEnd": 332
+    },
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 336,
+        "NameEnd": 337
+      }
+    },
+    "OnCluster": null,
+    "ColumnExpr": {
+      "Expr": {
+        "LeftParenPos": 338,
+        "RightParenPos": 340,
+        "Items": {
+          "ListPos": 339,
+          "ListEnd": 340,
+          "HasDistinct": false,
+          "Items": [
+            {
+              "Expr": {
+                "Name": "a",
+                "QuoteType": 1,
+                "NamePos": 339,
+                "NameEnd": 340
+              },
+              "Alias": null
+            }
+          ]
+        },
+        "ColumnArgList": null
+      },
+      "Alias": null
+    },
+    "ColumnType": {
+      "Name": {
+        "Name": "minmax",
+        "QuoteType": 1,
+        "NamePos": 347,
+        "NameEnd": 353
+      }
+    },
+    "Granularity": null
+  },
+  {
+    "DropPos": 355,
+    "StatementEnd": 372,
+    "IfExists": false,
+    "Name": {
+      "Name": "i",
+      "QuoteType": 1,
+      "NamePos": 366,
+      "NameEnd": 367
+    },
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 371,
+        "NameEnd": 372
+      }
+    },
+    "OnCluster": null
+  },
+  {
+    "DropPos": 374,
+    "StatementEnd": 426,
+    "IfExists": true,
+    "Name": {
+      "Name": "i",
+      "QuoteType": 1,
+      "NamePos": 395,
+      "NameEnd": 396
+    },
+    "Table": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 400,
+        "NameEnd": 402
+      },
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 403,
+        "NameEnd": 404
+      }
+    },
+    "OnCluster": {
+      "OnPos": 405,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 416,
+        "NameEnd": 426
+      }
+    }
+  },
+  {
+    "CreatePos": 428,
+    "StatementEnd": 477,
+    "IsUnique": false,
+    "IfNotExists": false,
+    "Name": {
+      "Name": "i",
+      "QuoteType": 1,
+      "NamePos": 441,
+      "NameEnd": 442
+    },
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 446,
+        "NameEnd": 447
+      }
+    },
+    "OnCluster": null,
+    "ColumnExpr": {
+      "Expr": {
+        "LeftParenPos": 448,
+        "RightParenPos": 450,
+        "Items": {
+          "ListPos": 449,
+          "ListEnd": 450,
+          "HasDistinct": false,
+          "Items": [
+            {
+              "Expr": {
+                "Name": "a",
+                "QuoteType": 1,
+                "NamePos": 449,
+                "NameEnd": 450
+              },
+              "Alias": null
+            }
+          ]
+        },
+        "ColumnArgList": null
+      },
+      "Alias": null
+    },
+    "ColumnType": {
+      "Name": {
+        "Name": "minmax",
+        "QuoteType": 1,
+        "NamePos": 457,
+        "NameEnd": 463
+      }
+    },
+    "Granularity": {
+      "NumPos": 476,
+      "NumEnd": 477,
+      "Literal": "1",
+      "Base": 10
+    }
+  },
+  {
+    "DropPos": 479,
+    "StatementEnd": 496,
+    "IfExists": false,
+    "Name": {
+      "Name": "i",
+      "QuoteType": 1,
+      "NamePos": 490,
+      "NameEnd": 491
+    },
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 495,
+        "NameEnd": 496
+      }
+    },
+    "OnCluster": null
+  }
+]
