@@ -1494,6 +1494,19 @@ func (e *EnumValue) FormatSQL(formatter *Formatter) {
 	formatter.WriteExpr(e.Value)
 }
 
+func (e *ExchangeStmt) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("EXCHANGE ")
+	formatter.WriteString(e.Target)
+	formatter.WriteByte(whitespace)
+	formatter.WriteExpr(e.First)
+	formatter.WriteString(" AND ")
+	formatter.WriteExpr(e.Second)
+	if e.OnCluster != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(e.OnCluster)
+	}
+}
+
 func (e *ExplainStmt) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("EXPLAIN ")
 	formatter.WriteString(e.Type)
@@ -2838,6 +2851,19 @@ func (u *UpdateAssignment) FormatSQL(formatter *Formatter) {
 	formatter.WriteExpr(u.Column)
 	formatter.WriteString(" = ")
 	formatter.WriteExpr(u.Expr)
+}
+
+func (u *UndropTable) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("UNDROP TABLE ")
+	formatter.WriteExpr(u.Table)
+	if u.UUID != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(u.UUID)
+	}
+	if u.OnCluster != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(u.OnCluster)
+	}
 }
 
 func (u *UseStmt) FormatSQL(formatter *Formatter) {

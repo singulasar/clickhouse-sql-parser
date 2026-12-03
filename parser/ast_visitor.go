@@ -199,6 +199,8 @@ type ASTVisitor interface {
 	VisitCheckExpr(expr *CheckStmt) error
 	VisitUnaryExpr(expr *UnaryExpr) error
 	VisitRenameStmt(expr *RenameStmt) error
+	VisitExchangeStmt(expr *ExchangeStmt) error
+	VisitUndropTable(expr *UndropTable) error
 	VisitExplainExpr(expr *ExplainStmt) error
 	VisitPrivilegeExpr(expr *PrivilegeClause) error
 	VisitGrantPrivilegeExpr(expr *GrantPrivilegeStmt) error
@@ -1592,6 +1594,20 @@ func (v *DefaultASTVisitor) VisitCheckExpr(expr *CheckStmt) error {
 }
 
 func (v *DefaultASTVisitor) VisitUnaryExpr(expr *UnaryExpr) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitExchangeStmt(expr *ExchangeStmt) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitUndropTable(expr *UndropTable) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}
