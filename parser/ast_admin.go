@@ -409,6 +409,38 @@ func (c *CheckStmt) Accept(visitor ASTVisitor) error {
 	return visitor.VisitCheckExpr(c)
 }
 
+// KillStmt is KILL QUERY | MUTATION | TRANSACTION | PART_MOVE_TO_SHARD [ON CLUSTER c] WHERE expr [SYNC | ASYNC | TEST].
+type KillStmt struct {
+	KillPos      Pos
+	StatementEnd Pos
+	Target       string
+	OnCluster    *ClusterClause
+	WhereExpr    Expr
+	Mode         string
+}
+
+func (k *KillStmt) Pos() Pos {
+	return k.KillPos
+}
+
+func (k *KillStmt) End() Pos {
+	return k.StatementEnd
+}
+
+func (k *KillStmt) Accept(visitor ASTVisitor) error {
+	visitor.Enter(k)
+	defer visitor.Leave(k)
+	if k.OnCluster != nil {
+		if err := k.OnCluster.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if err := k.WhereExpr.Accept(visitor); err != nil {
+		return err
+	}
+	return visitor.VisitKillExpr(k)
+}
+
 type ExplainStmt struct {
 	ExplainPos Pos
 	Type       string
