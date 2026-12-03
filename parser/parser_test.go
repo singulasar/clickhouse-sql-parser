@@ -197,6 +197,12 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// PARTITION BY belongs to INSERT INTO FUNCTION only, before any column list; SETTINGS comes once, after it, and both need data after them
 		"INSERT INTO t PARTITION BY a SELECT 1",
 		"INSERT INTO t SETTINGS a = 1 SETTINGS b = 2 VALUES (1)",
+		// ON CLUSTER comes last in EXCHANGE and UNDROP, after the UUID, and EXCHANGE needs TABLES or DICTIONARIES and AND
+		"EXCHANGE TABLES a ON CLUSTER c AND b",
+		"UNDROP TABLE t ON CLUSTER c UUID '61f0c404-5cb3-11e7-907b-a6006ad3dba0'",
+		"EXCHANGE TABLE a AND b",
+		"EXCHANGE TABLES a b",
+		"UNDROP t",
 		"INSERT INTO t SETTINGS a = 1",
 		"INSERT INTO FUNCTION file('x.csv') PARTITION BY a",
 		"INSERT INTO FUNCTION file('x.csv') (a, b) PARTITION BY a VALUES (1)",

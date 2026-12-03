@@ -1,0 +1,117 @@
+[
+  {
+    "ExchangePos": 0,
+    "StatementEnd": 23,
+    "Target": "TABLES",
+    "First": {
+      "Database": null,
+      "Table": {
+        "Name": "a",
+        "QuoteType": 1,
+        "NamePos": 16,
+        "NameEnd": 17
+      }
+    },
+    "Second": {
+      "Database": null,
+      "Table": {
+        "Name": "b",
+        "QuoteType": 1,
+        "NamePos": 22,
+        "NameEnd": 23
+      }
+    },
+    "OnCluster": null
+  },
+  {
+    "ExchangePos": 25,
+    "StatementEnd": 84,
+    "Target": "DICTIONARIES",
+    "First": {
+      "Database": {
+        "Name": "db1",
+        "QuoteType": 1,
+        "NamePos": 47,
+        "NameEnd": 50
+      },
+      "Table": {
+        "Name": "a",
+        "QuoteType": 1,
+        "NamePos": 51,
+        "NameEnd": 52
+      }
+    },
+    "Second": {
+      "Database": {
+        "Name": "db2",
+        "QuoteType": 1,
+        "NamePos": 57,
+        "NameEnd": 60
+      },
+      "Table": {
+        "Name": "b",
+        "QuoteType": 1,
+        "NamePos": 61,
+        "NameEnd": 62
+      }
+    },
+    "OnCluster": {
+      "OnPos": 63,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 74,
+        "NameEnd": 84
+      }
+    }
+  },
+  {
+    "UndropPos": 86,
+    "StatementEnd": 100,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 99,
+        "NameEnd": 100
+      }
+    },
+    "UUID": null,
+    "OnCluster": null
+  },
+  {
+    "UndropPos": 102,
+    "StatementEnd": 185,
+    "Table": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 115,
+        "NameEnd": 117
+      },
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 118,
+        "NameEnd": 119
+      }
+    },
+    "UUID": {
+      "Value": {
+        "LiteralPos": 125,
+        "LiteralEnd": 163,
+        "Literal": "61f0c404-5cb3-11e7-907b-a6006ad3dba0"
+      }
+    },
+    "OnCluster": {
+      "OnPos": 164,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 175,
+        "NameEnd": 185
+      }
+    }
+  }
+]

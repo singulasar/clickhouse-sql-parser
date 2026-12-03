@@ -74,6 +74,7 @@ const (
 	KeywordEvents       = "EVENTS"
 	KeywordEvery        = "EVERY"
 	KeywordExcept       = "EXCEPT"
+	KeywordExchange     = "EXCHANGE"
 	KeywordExists       = "EXISTS"
 	KeywordExplain      = "EXPLAIN"
 	KeywordExpression   = "EXPRESSION"
@@ -253,6 +254,7 @@ const (
 	KeywordType         = "TYPE"
 	KeywordUnbounded    = "UNBOUNDED"
 	KeywordUncompressed = "UNCOMPRESSED"
+	KeywordUndrop       = "UNDROP"
 	KeywordUnion        = "UNION"
 	KeywordUpdate       = "UPDATE"
 	KeywordUse          = "USE"
@@ -465,6 +467,7 @@ var keywords = NewSet(
 	KeywordEvents,
 	KeywordEvery,
 	KeywordExcept,
+	KeywordExchange,
 	KeywordExists,
 	KeywordExplain,
 	KeywordExpression,
@@ -644,6 +647,7 @@ var keywords = NewSet(
 	KeywordType,
 	KeywordUnbounded,
 	KeywordUncompressed,
+	KeywordUndrop,
 	KeywordUnion,
 	KeywordUpdate,
 	KeywordUse,
