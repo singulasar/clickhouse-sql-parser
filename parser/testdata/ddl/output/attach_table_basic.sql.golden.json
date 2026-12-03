@@ -482,6 +482,7 @@
     "SubQuery": null,
     "TableFunction": null,
     "HasTemporary": false,
-    "Comment": null
+    "Comment": null,
+    "IsAttach": true
   }
 ]

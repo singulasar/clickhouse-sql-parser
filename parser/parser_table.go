@@ -6,6 +6,29 @@ import (
 	"strings"
 )
 
+// markAttach records that ddl was written as ATTACH. ClickHouse only attaches tables, databases, views, materialized
+// views and dictionaries, so any other statement written as ATTACH is rejected rather than read as a CREATE.
+func markAttach(ddl DDL) error {
+	switch d := ddl.(type) {
+	case *CreateTable:
+		if d.HasTemporary {
+			return fmt.Errorf("ATTACH TEMPORARY TABLE is not supported")
+		}
+		d.IsAttach = true
+	case *CreateDatabase:
+		d.IsAttach = true
+	case *CreateView:
+		d.IsAttach = true
+	case *CreateMaterializedView:
+		d.IsAttach = true
+	case *CreateDictionary:
+		d.IsAttach = true
+	default:
+		return fmt.Errorf("ATTACH is not supported for %s", ddl.Type())
+	}
+	return nil
+}
+
 func (p *Parser) parseDDL(pos Pos) (DDL, error) {
 	switch {
 	case p.matchKeyword(KeywordCreate),
@@ -1688,7 +1711,12 @@ func (p *Parser) parseStmt(pos Pos) (Expr, error) {
 		p.matchKeyword(KeywordDetach),
 		p.matchKeyword(KeywordTruncate),
 		p.matchKeyword(KeywordRename):
-		expr, err = p.parseDDL(pos)
+		isAttach := p.matchKeyword(KeywordAttach)
+		var ddl DDL
+		if ddl, err = p.parseDDL(pos); err == nil && isAttach {
+			err = markAttach(ddl)
+		}
+		expr = ddl
 	case p.matchKeyword(KeywordSelect), p.matchKeyword(KeywordWith), p.matchTokenKind(TokenKindLParen):
 		expr, err = p.parseSelectQuery(pos)
 	case p.matchKeyword(KeywordDelete):

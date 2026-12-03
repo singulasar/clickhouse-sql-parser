@@ -11,6 +11,7 @@ type CreateDictionary struct {
 	Schema       *DictionarySchemaClause
 	Engine       *DictionaryEngineClause
 	Comment      *StringLiteral
+	IsAttach     bool `json:",omitempty"` // true if the statement is ATTACH DICTIONARY rather than CREATE DICTIONARY
 }
 
 func (c *CreateDictionary) Type() string {
