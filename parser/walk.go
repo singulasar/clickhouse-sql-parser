@@ -1035,6 +1035,9 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Column, fn) {
 			return false
 		}
+		if !Walk(n.After, fn) {
+			return false
+		}
 		if !Walk(n.RemovePropertyType, fn) {
 			return false
 		}
@@ -1059,6 +1062,27 @@ func Walk(node Expr, fn WalkFunc) bool {
 		}
 	case *AlterTableDelete:
 		if !Walk(n.WhereClause, fn) {
+			return false
+		}
+	case *AlterTableModifyColumnSetting:
+		if !Walk(n.ColumnName, fn) {
+			return false
+		}
+		for _, setting := range n.Settings {
+			if !Walk(setting, fn) {
+				return false
+			}
+		}
+		for _, setting := range n.ResetSettings {
+			if !Walk(setting, fn) {
+				return false
+			}
+		}
+	case *AlterTableCommentColumn:
+		if !Walk(n.ColumnName, fn) {
+			return false
+		}
+		if !Walk(n.Comment, fn) {
 			return false
 		}
 	case *AlterTableUpdate:

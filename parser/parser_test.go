@@ -322,6 +322,12 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// WITH TIES follows LIMIT n or LIMIT m, n only
 		"SELECT a FROM t ORDER BY a LIMIT 2 OFFSET 1 WITH TIES",
 		"SELECT a FROM t ORDER BY a LIMIT 2 WITH TIES OFFSET 1",
+		// ALTER TABLE: FIRST and AFTER are alternatives, a column setting needs a list, and COMMENT COLUMN takes a column and a string
+		"ALTER TABLE t ADD COLUMN x UInt8 FIRST AFTER a",
+		"ALTER TABLE t ADD COLUMN x UInt8 AFTER a FIRST",
+		"ALTER TABLE t MODIFY COLUMN a MODIFY SETTING",
+		"ALTER TABLE t COMMENT COLUMN a",
+		"ALTER TABLE t COMMENT a 'x'",
 		"SELECT a FROM t ORDER BY a OFFSET 1 WITH TIES",
 		"SELECT a FROM t ORDER BY a LIMIT 2 WITH",
 		"SELECT a FROM t ORDER BY a LIMIT 1 WITH TIES BY a",

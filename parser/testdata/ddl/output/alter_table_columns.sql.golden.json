@@ -1,0 +1,540 @@
+[
+  {
+    "AlterPos": 0,
+    "StatementEnd": 62,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 12,
+        "NameEnd": 13
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "AddPos": 14,
+        "StatementEnd": 62,
+        "Column": {
+          "NamePos": 39,
+          "ColumnEnd": 56,
+          "Name": {
+            "Ident": {
+              "Name": "x",
+              "QuoteType": 1,
+              "NamePos": 39,
+              "NameEnd": 40
+            },
+            "DotIdent": null
+          },
+          "Type": {
+            "Name": {
+              "Name": "UInt8",
+              "QuoteType": 1,
+              "NamePos": 41,
+              "NameEnd": 46
+            }
+          },
+          "NotNull": null,
+          "Nullable": null,
+          "DefaultExpr": {
+            "NumPos": 55,
+            "NumEnd": 56,
+            "Literal": "1",
+            "Base": 10
+          },
+          "MaterializedExpr": null,
+          "AliasExpr": null,
+          "Codec": null,
+          "TTL": null,
+          "Comment": null,
+          "CompressionCodec": null
+        },
+        "IfNotExists": true,
+        "After": null,
+        "First": true
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 64,
+    "StatementEnd": 123,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 76,
+        "NameEnd": 77
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "AddPos": 78,
+        "StatementEnd": 123,
+        "Index": {
+          "IndexPos": 82,
+          "Name": {
+            "Ident": {
+              "Name": "i",
+              "QuoteType": 1,
+              "NamePos": 88,
+              "NameEnd": 89
+            },
+            "DotIdent": null
+          },
+          "ColumnExpr": {
+            "Expr": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 90,
+              "NameEnd": 91
+            },
+            "Alias": null
+          },
+          "ColumnType": {
+            "Name": {
+              "Name": "minmax",
+              "QuoteType": 1,
+              "NamePos": 97,
+              "NameEnd": 103
+            }
+          },
+          "Granularity": {
+            "NumPos": 116,
+            "NumEnd": 117,
+            "Literal": "1",
+            "Base": 10
+          }
+        },
+        "IfNotExists": false,
+        "After": null,
+        "First": true
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 125,
+    "StatementEnd": 166,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 137,
+        "NameEnd": 138
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "ModifyPos": 139,
+        "StatementEnd": 166,
+        "IfExists": false,
+        "Column": {
+          "NamePos": 153,
+          "ColumnEnd": 160,
+          "Name": {
+            "Ident": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 153,
+              "NameEnd": 154
+            },
+            "DotIdent": null
+          },
+          "Type": {
+            "Name": {
+              "Name": "UInt8",
+              "QuoteType": 1,
+              "NamePos": 155,
+              "NameEnd": 160
+            }
+          },
+          "NotNull": null,
+          "Nullable": null,
+          "DefaultExpr": null,
+          "MaterializedExpr": null,
+          "AliasExpr": null,
+          "Codec": null,
+          "TTL": null,
+          "Comment": null,
+          "CompressionCodec": null
+        },
+        "RemovePropertyType": null,
+        "First": true
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 168,
+    "StatementEnd": 243,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 180,
+        "NameEnd": 181
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "ModifyPos": 182,
+        "StatementEnd": 243,
+        "IfExists": true,
+        "Column": {
+          "NamePos": 206,
+          "ColumnEnd": 235,
+          "Name": {
+            "Ident": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 206,
+              "NameEnd": 207
+            },
+            "DotIdent": null
+          },
+          "Type": {
+            "Name": {
+              "Name": "UInt8",
+              "QuoteType": 1,
+              "NamePos": 208,
+              "NameEnd": 213
+            }
+          },
+          "NotNull": null,
+          "Nullable": null,
+          "DefaultExpr": {
+            "NumPos": 222,
+            "NumEnd": 223,
+            "Literal": "1",
+            "Base": 10
+          },
+          "MaterializedExpr": null,
+          "AliasExpr": null,
+          "Codec": null,
+          "TTL": null,
+          "Comment": {
+            "LiteralPos": 224,
+            "LiteralEnd": 235,
+            "Literal": "c"
+          },
+          "CompressionCodec": null
+        },
+        "RemovePropertyType": null,
+        "After": {
+          "Ident": {
+            "Name": "b",
+            "QuoteType": 1,
+            "NamePos": 242,
+            "NameEnd": 243
+          },
+          "DotIdent": null
+        }
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 245,
+    "StatementEnd": 312,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 257,
+        "NameEnd": 258
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "ModifyPos": 259,
+        "StatementEnd": 312,
+        "IfExists": true,
+        "ColumnName": {
+          "Ident": {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 283,
+            "NameEnd": 284
+          },
+          "DotIdent": null
+        },
+        "Settings": [
+          {
+            "SettingsPos": 300,
+            "Name": {
+              "Name": "x",
+              "QuoteType": 1,
+              "NamePos": 300,
+              "NameEnd": 301
+            },
+            "Expr": {
+              "NumPos": 304,
+              "NumEnd": 305,
+              "Literal": "1",
+              "Base": 10
+            }
+          },
+          {
+            "SettingsPos": 307,
+            "Name": {
+              "Name": "y",
+              "QuoteType": 1,
+              "NamePos": 307,
+              "NameEnd": 308
+            },
+            "Expr": {
+              "NumPos": 311,
+              "NumEnd": 312,
+              "Literal": "2",
+              "Base": 10
+            }
+          }
+        ],
+        "ResetSettings": null
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 314,
+    "StatementEnd": 362,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 326,
+        "NameEnd": 327
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "ModifyPos": 328,
+        "StatementEnd": 362,
+        "IfExists": false,
+        "ColumnName": {
+          "Ident": {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 342,
+            "NameEnd": 343
+          },
+          "DotIdent": null
+        },
+        "Settings": null,
+        "ResetSettings": [
+          {
+            "Name": "x",
+            "QuoteType": 1,
+            "NamePos": 358,
+            "NameEnd": 359
+          },
+          {
+            "Name": "y",
+            "QuoteType": 1,
+            "NamePos": 361,
+            "NameEnd": 362
+          }
+        ]
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 364,
+    "StatementEnd": 408,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 376,
+        "NameEnd": 377
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "CommentPos": 378,
+        "IfExists": true,
+        "ColumnName": {
+          "Ident": {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 403,
+            "NameEnd": 404
+          },
+          "DotIdent": null
+        },
+        "Comment": {
+          "LiteralPos": 405,
+          "LiteralEnd": 408,
+          "Literal": "x"
+        }
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 410,
+    "StatementEnd": 470,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 422,
+        "NameEnd": 423
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "AddPos": 424,
+        "StatementEnd": 448,
+        "Column": {
+          "NamePos": 435,
+          "ColumnEnd": 442,
+          "Name": {
+            "Ident": {
+              "Name": "x",
+              "QuoteType": 1,
+              "NamePos": 435,
+              "NameEnd": 436
+            },
+            "DotIdent": null
+          },
+          "Type": {
+            "Name": {
+              "Name": "UInt8",
+              "QuoteType": 1,
+              "NamePos": 437,
+              "NameEnd": 442
+            }
+          },
+          "NotNull": null,
+          "Nullable": null,
+          "DefaultExpr": null,
+          "MaterializedExpr": null,
+          "AliasExpr": null,
+          "Codec": null,
+          "TTL": null,
+          "Comment": null,
+          "CompressionCodec": null
+        },
+        "IfNotExists": false,
+        "After": null,
+        "First": true
+      },
+      {
+        "CommentPos": 450,
+        "IfExists": false,
+        "ColumnName": {
+          "Ident": {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 465,
+            "NameEnd": 466
+          },
+          "DotIdent": null
+        },
+        "Comment": {
+          "LiteralPos": 467,
+          "LiteralEnd": 470,
+          "Literal": "x"
+        }
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 472,
+    "StatementEnd": 544,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 484,
+        "NameEnd": 485
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "AddPos": 486,
+        "StatementEnd": 544,
+        "IfNotExists": true,
+        "TableProjection": {
+          "IncludeProjectionKeyword": false,
+          "ProjectionPos": 515,
+          "Identifier": {
+            "Ident": {
+              "Name": "p",
+              "QuoteType": 1,
+              "NamePos": 515,
+              "NameEnd": 516
+            },
+            "DotIdent": null
+          },
+          "Select": {
+            "LeftParenPos": 517,
+            "RightParenPos": 537,
+            "With": null,
+            "SelectColumns": {
+              "ListPos": 525,
+              "ListEnd": 526,
+              "HasDistinct": false,
+              "Items": [
+                {
+                  "Expr": {
+                    "Name": "a",
+                    "QuoteType": 1,
+                    "NamePos": 525,
+                    "NameEnd": 526
+                  },
+                  "Alias": null
+                }
+              ]
+            },
+            "GroupBy": null,
+            "OrderBy": {
+              "OrderByPos": 527,
+              "Columns": {
+                "ListPos": 536,
+                "ListEnd": 537,
+                "HasDistinct": false,
+                "Items": [
+                  {
+                    "Expr": {
+                      "Name": "a",
+                      "QuoteType": 1,
+                      "NamePos": 536,
+                      "NameEnd": 537
+                    },
+                    "Alias": null
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "After": null,
+        "First": true
+      }
+    ],
+    "Settings": null
+  }
+]
