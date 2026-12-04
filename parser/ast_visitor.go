@@ -204,6 +204,7 @@ type ASTVisitor interface {
 	VisitGrantPrivilegeExpr(expr *GrantPrivilegeStmt) error
 	VisitShowExpr(expr *ShowStmt) error
 	VisitDescribeExpr(expr *DescribeStmt) error
+	VisitExistsExpr(expr *ExistsStmt) error
 	VisitSelectItem(expr *SelectItem) error
 	VisitTargetPairExpr(expr *TargetPair) error
 	VisitDistinctOn(expr *DistinctOn) error
@@ -1634,6 +1635,13 @@ func (v *DefaultASTVisitor) VisitShowExpr(expr *ShowStmt) error {
 }
 
 func (v *DefaultASTVisitor) VisitDescribeExpr(expr *DescribeStmt) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitExistsExpr(expr *ExistsStmt) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}

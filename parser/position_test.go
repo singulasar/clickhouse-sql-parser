@@ -159,3 +159,12 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestExistsStmtEnd(t *testing.T) {
+	for _, sql := range []string{
+		"EXISTS db.t",
+		"EXISTS DATABASE d",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}
