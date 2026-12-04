@@ -177,3 +177,12 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestSetOperationEnd(t *testing.T) {
+	for _, sql := range []string{
+		"SELECT 1 EXCEPT SELECT 2",
+		"SELECT 1 EXCEPT ALL SELECT 2",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}

@@ -1175,6 +1175,12 @@ func (p *Parser) parseColumnsExpr(pos Pos) (*ColumnExpr, error) {
 	}, nil
 }
 
+// peekIsSetOperand reports whether the next token is what follows a set operator: ALL, DISTINCT or a query.
+func (p *Parser) peekIsSetOperand() bool {
+	return p.peekKeyword(KeywordAll) || p.peekKeyword(KeywordDistinct) || p.peekKeyword(KeywordSelect) ||
+		p.peekKeyword(KeywordWith)
+}
+
 func (p *Parser) parseSelectItem() (*SelectItem, error) {
 	expr, err := p.parseExpr(p.Pos())
 	if err != nil {
@@ -1183,6 +1189,10 @@ func (p *Parser) parseSelectItem() (*SelectItem, error) {
 
 	modifiers := make([]*FunctionExpr, 0)
 	for {
+		// EXCEPT before ALL, DISTINCT or a query is the set operator, not a modifier of this item.
+		if p.matchKeyword(KeywordExcept) && p.peekIsSetOperand() {
+			break
+		}
 		if p.matchKeyword(KeywordExcept) && !p.peekTokenKind(TokenKindLParen) {
 			// ClickHouse also accepts a single column without brackets: `* EXCEPT col`.
 			modifier, err := p.parseExceptColumn()
