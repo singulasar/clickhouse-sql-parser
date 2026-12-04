@@ -1114,6 +1114,12 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.AliasExpr, fn) {
 			return false
 		}
+		if !Walk(n.EphemeralExpr, fn) {
+			return false
+		}
+		if !Walk(n.Statistics, fn) {
+			return false
+		}
 		if !Walk(n.Codec, fn) {
 			return false
 		}
@@ -1125,6 +1131,12 @@ func Walk(node Expr, fn WalkFunc) bool {
 		}
 		if !Walk(n.CompressionCodec, fn) {
 			return false
+		}
+	case *StatisticsClause:
+		for _, statisticsType := range n.Types {
+			if !Walk(statisticsType, fn) {
+				return false
+			}
 		}
 	case *ScalarType:
 		if !Walk(n.Name, fn) {

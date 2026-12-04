@@ -69,6 +69,7 @@ const (
 	KeywordEmpty        = "EMPTY"
 	KeywordEnd          = "END"
 	KeywordEngine       = "ENGINE"
+	KeywordEphemeral    = "EPHEMERAL"
 	KeywordEstimate     = "ESTIMATE"
 	KeywordEvents       = "EVENTS"
 	KeywordEvery        = "EVERY"
@@ -220,6 +221,7 @@ const (
 	KeywordSource       = "SOURCE"
 	KeywordStart        = "START"
 	KeywordStaleness    = "STALENESS"
+	KeywordStatistics   = "STATISTICS"
 	KeywordStep         = "STEP"
 	KeywordStop         = "STOP"
 	KeywordSubstring    = "SUBSTRING"
@@ -404,6 +406,7 @@ var keywords = NewSet(
 	KeywordElse,
 	KeywordEnd,
 	KeywordEngine,
+	KeywordEphemeral,
 	KeywordEstimate,
 	KeywordEmbedded,
 	KeywordEmpty,
@@ -557,6 +560,7 @@ var keywords = NewSet(
 	KeywordSource,
 	KeywordStart,
 	KeywordStaleness,
+	KeywordStatistics,
 	KeywordStep,
 	KeywordStop,
 	KeywordSubstring,

@@ -67,6 +67,7 @@ type ASTVisitor interface {
 	VisitRoleRenamePair(expr *RoleRenamePair) error
 	VisitDestinationExpr(expr *DestinationClause) error
 	VisitConstraintExpr(expr *ConstraintClause) error
+	VisitStatisticsClause(expr *StatisticsClause) error
 	VisitNullLiteral(expr *NullLiteral) error
 	VisitNotNullLiteral(expr *NotNullLiteral) error
 	VisitPath(expr *Path) error
@@ -682,6 +683,13 @@ func (v *DefaultASTVisitor) VisitDestinationExpr(expr *DestinationClause) error 
 }
 
 func (v *DefaultASTVisitor) VisitConstraintExpr(expr *ConstraintClause) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitStatisticsClause(expr *StatisticsClause) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}

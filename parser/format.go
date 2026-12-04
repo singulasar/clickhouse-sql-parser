@@ -673,6 +673,13 @@ func (c *ColumnDef) FormatSQL(formatter *Formatter) {
 		formatter.WriteString(" ALIAS ")
 		formatter.WriteExpr(c.AliasExpr)
 	}
+	if c.IsEphemeral {
+		formatter.WriteString(" EPHEMERAL")
+		if c.EphemeralExpr != nil {
+			formatter.WriteByte(whitespace)
+			formatter.WriteExpr(c.EphemeralExpr)
+		}
+	}
 	if c.Comment != nil {
 		formatter.WriteString(" COMMENT ")
 		formatter.WriteExpr(c.Comment)
@@ -681,9 +688,16 @@ func (c *ColumnDef) FormatSQL(formatter *Formatter) {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(c.Codec)
 	}
+	if c.Statistics != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(c.Statistics)
+	}
 	if c.TTL != nil {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(c.TTL)
+	}
+	if c.PrimaryKey {
+		formatter.WriteString(" PRIMARY KEY")
 	}
 }
 
@@ -2520,6 +2534,17 @@ func (f *Formatter) writeHeredoc(delimiter, body string) {
 	// Indentation inside the body would change the string value.
 	f.builder.WriteString(body)
 	f.WriteString(delimiter)
+}
+
+func (s *StatisticsClause) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("STATISTICS(")
+	for i, statisticsType := range s.Types {
+		if i > 0 {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(statisticsType)
+	}
+	formatter.WriteByte(')')
 }
 
 func (s *StringLiteral) FormatSQL(formatter *Formatter) {

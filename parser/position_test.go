@@ -159,3 +159,18 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestColumnPropertyEnds(t *testing.T) {
+	for _, def := range []string{
+		"a UInt8 PRIMARY KEY",
+		"a UInt8 STATISTICS(tdigest, uniq)",
+		"a UInt8 EPHEMERAL",
+		"a UInt8 EPHEMERAL 1 + 1",
+		"a UInt8 COMMENT 'c' PRIMARY KEY",
+	} {
+		prefix := "CREATE TABLE t ("
+		create, ok := parseOneStmt(t, prefix+def+") ENGINE = Memory").(*CreateTable)
+		require.True(t, ok)
+		require.Equal(t, Pos(len(prefix)+len(def)), create.TableSchema.Columns[0].End(), def)
+	}
+}
