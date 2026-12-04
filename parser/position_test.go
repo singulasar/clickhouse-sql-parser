@@ -159,3 +159,16 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestAlterTableColumnsEnd(t *testing.T) {
+	for _, sql := range []string{
+		"ALTER TABLE t ADD COLUMN x UInt8 FIRST",
+		"ALTER TABLE t ADD INDEX i a TYPE minmax GRANULARITY 1 FIRST",
+		"ALTER TABLE t MODIFY COLUMN a UInt8 AFTER b",
+		"ALTER TABLE t MODIFY COLUMN a MODIFY SETTING x = 1",
+		"ALTER TABLE t MODIFY COLUMN a RESET SETTING x, y",
+		"ALTER TABLE t COMMENT COLUMN a 'x'",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}

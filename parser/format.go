@@ -156,6 +156,41 @@ func (p *BinaryOperation) writeOperatorPrefix(formatter *Formatter) {
 	}
 }
 
+func (a *AlterTableCommentColumn) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("COMMENT COLUMN ")
+	if a.IfExists {
+		formatter.WriteString("IF EXISTS ")
+	}
+	formatter.WriteExpr(a.ColumnName)
+	formatter.WriteByte(whitespace)
+	formatter.WriteExpr(a.Comment)
+}
+
+func (a *AlterTableModifyColumnSetting) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("MODIFY COLUMN ")
+	if a.IfExists {
+		formatter.WriteString("IF EXISTS ")
+	}
+	formatter.WriteExpr(a.ColumnName)
+	if len(a.ResetSettings) > 0 {
+		formatter.WriteString(" RESET SETTING ")
+		for i, setting := range a.ResetSettings {
+			if i > 0 {
+				formatter.WriteString(", ")
+			}
+			formatter.WriteExpr(setting)
+		}
+		return
+	}
+	formatter.WriteString(" MODIFY SETTING ")
+	for i, setting := range a.Settings {
+		if i > 0 {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(setting)
+	}
+}
+
 func (p *BinaryOperation) FormatSQL(formatter *Formatter) {
 	if p.isLogicalOp() && formatter.mode == FormatModeBeautify {
 		p.writeLogicalOperand(formatter, p.LeftExpr)
@@ -242,6 +277,9 @@ func (a *AlterTableAddColumn) FormatSQL(formatter *Formatter) {
 		formatter.WriteString("IF NOT EXISTS ")
 	}
 	formatter.WriteExpr(a.Column)
+	if a.First {
+		formatter.WriteString(" FIRST")
+	}
 	if a.After != nil {
 		formatter.WriteString(" AFTER ")
 		formatter.WriteExpr(a.After)
@@ -254,6 +292,9 @@ func (a *AlterTableAddIndex) FormatSQL(formatter *Formatter) {
 		formatter.WriteString("IF NOT EXISTS ")
 	}
 	a.Index.formatDefinition(formatter)
+	if a.First {
+		formatter.WriteString(" FIRST")
+	}
 	if a.After != nil {
 		formatter.WriteString(" AFTER ")
 		formatter.WriteExpr(a.After)
@@ -411,6 +452,13 @@ func (a *AlterTableModifyColumn) FormatSQL(formatter *Formatter) {
 		formatter.WriteString("IF EXISTS ")
 	}
 	formatter.WriteExpr(a.Column)
+	if a.First {
+		formatter.WriteString(" FIRST")
+	}
+	if a.After != nil {
+		formatter.WriteString(" AFTER ")
+		formatter.WriteExpr(a.After)
+	}
 	if a.RemovePropertyType != nil {
 		formatter.WriteExpr(a.RemovePropertyType)
 	}
