@@ -1698,7 +1698,11 @@ func (p *Parser) parseStmt(pos Pos) (Expr, error) {
 	case p.matchKeyword(KeywordUse):
 		expr, err = p.parseUseStmt(pos)
 	case p.matchKeyword(KeywordSet):
-		expr, err = p.parseSetStmt(pos)
+		expr, err = p.parseSetOrRoleStmt(pos)
+	case p.matchKeyword(KeywordExecute):
+		expr, err = p.parseExecuteAsStmt(pos)
+	case p.matchKeyword(KeywordMove):
+		expr, err = p.parseMoveAccessStmt(pos)
 	case p.matchKeyword(KeywordSettings):
 		expr, err = p.parseSettingsStmt(pos)
 	case p.matchKeyword(KeywordSystem):

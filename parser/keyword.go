@@ -73,6 +73,7 @@ const (
 	KeywordEvents       = "EVENTS"
 	KeywordEvery        = "EVERY"
 	KeywordExcept       = "EXCEPT"
+	KeywordExecute      = "EXECUTE"
 	KeywordExists       = "EXISTS"
 	KeywordExplain      = "EXPLAIN"
 	KeywordExpression   = "EXPRESSION"
@@ -173,6 +174,7 @@ const (
 	KeywordPolicy       = "POLICY"
 	KeywordPolicies     = "POLICIES"
 	KeywordPermissive   = "PERMISSIVE"
+	KeywordProfile      = "PROFILE"
 	KeywordRestrictive  = "RESTRICTIVE"
 	KeywordPopulate     = "POPULATE"
 	KeywordPreceding    = "PRECEDING"
@@ -411,6 +413,7 @@ var keywords = NewSet(
 	KeywordEvents,
 	KeywordEvery,
 	KeywordExcept,
+	KeywordExecute,
 	KeywordExists,
 	KeywordExplain,
 	KeywordExpression,
@@ -511,6 +514,7 @@ var keywords = NewSet(
 	KeywordPolicy,
 	KeywordPolicies,
 	KeywordPermissive,
+	KeywordProfile,
 	KeywordRestrictive,
 	KeywordPopulate,
 	KeywordPreceding,

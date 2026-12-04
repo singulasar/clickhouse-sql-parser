@@ -1494,6 +1494,15 @@ func (e *EnumValue) FormatSQL(formatter *Formatter) {
 	formatter.WriteExpr(e.Value)
 }
 
+func (e *ExecuteAsStmt) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("EXECUTE AS ")
+	formatter.WriteExpr(e.User)
+	if e.Statement != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(e.Statement)
+	}
+}
+
 func (e *ExplainStmt) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("EXPLAIN ")
 	formatter.WriteString(e.Type)
@@ -1654,6 +1663,18 @@ func (g *GroupByClause) FormatSQL(formatter *Formatter) {
 func (h *HavingClause) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("HAVING ")
 	formatter.WriteExpr(h.Expr)
+}
+
+func (m *MoveAccessStmt) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("MOVE " + m.Kind + " ")
+	for i, name := range m.Names {
+		if i > 0 {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(name)
+	}
+	formatter.WriteString(" TO ")
+	formatter.WriteExpr(m.Storage)
 }
 
 func (q *QualifyClause) FormatSQL(formatter *Formatter) {
@@ -2478,6 +2499,22 @@ func (s *SelectQuery) formatSetOperation(formatter *Formatter) {
 	}
 }
 
+func (s *SetDefaultRoleStmt) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("SET DEFAULT ROLE ")
+	if s.OnCluster != nil {
+		formatter.WriteExpr(s.OnCluster)
+		formatter.WriteByte(whitespace)
+	}
+	formatter.writeRoleSelection(s.Mode, s.Roles, s.Except)
+	formatter.WriteString(" TO ")
+	formatter.writeGrantTargets(s.To, s.ToAll, s.ToExcept)
+}
+
+func (s *SetRoleStmt) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("SET ROLE ")
+	formatter.writeRoleSelection(s.Mode, s.Roles, s.Except)
+}
+
 func (s *SetStmt) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("SET ")
 	for i, item := range s.Settings.Items {
@@ -2556,6 +2593,25 @@ func (s *ShowStmt) FormatSQL(formatter *Formatter) {
 		formatter.WriteExpr(s.Format)
 	}
 
+}
+
+// writeRoleSelection writes DEFAULT, NONE or ALL or a list of roles, and an EXCEPT list after it.
+func (f *Formatter) writeRoleSelection(mode string, roles, except []*Ident) {
+	f.WriteString(mode)
+	for i, role := range roles {
+		if i > 0 {
+			f.WriteString(", ")
+		}
+		f.WriteExpr(role)
+	}
+	for i, role := range except {
+		if i == 0 {
+			f.WriteString(" EXCEPT ")
+		} else {
+			f.WriteString(", ")
+		}
+		f.WriteExpr(role)
+	}
 }
 
 // writeGrantTargets writes the users of a GRANT or REVOKE: user, ... or ALL [EXCEPT user, ...].
