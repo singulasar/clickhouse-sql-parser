@@ -204,6 +204,10 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE (x",         // Missing closing paren
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE x AS x + 1", // Missing parens around column list
 		"ALTER TABLE foo_mv MODIFY QUERY AS SELECT * FROM baz",        // MODIFY QUERY followed by an invalid query
+		// IF EXISTS comes before IF EMPTY, a list needs a name after each comma, and DETACH takes a single name
+		"DROP TABLE IF EMPTY IF EXISTS t",
+		"DROP TABLE t,",
+		"DETACH TABLE t, u",
 		// DETACH has PERMANENTLY before SYNC, no TEMPORARY, no USER or ROLE, and DROP has no PERMANENTLY
 		"DETACH TABLE t SYNC PERMANENTLY",
 		"DETACH TEMPORARY TABLE t",
