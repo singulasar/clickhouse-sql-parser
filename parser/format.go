@@ -1040,6 +1040,11 @@ func (c *CreateTable) FormatSQL(formatter *Formatter) {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(c.OnCluster)
 	}
+	if c.CloneAs != nil {
+		formatter.Break()
+		formatter.WriteString("CLONE AS ")
+		formatter.WriteExpr(c.CloneAs)
+	}
 
 	if c.TableSchema != nil {
 		formatter.Break()
@@ -1051,19 +1056,32 @@ func (c *CreateTable) FormatSQL(formatter *Formatter) {
 	}
 	if c.SubQuery != nil {
 		formatter.Break()
-		formatter.WriteString("AS ")
+		formatter.WriteString(c.asKeyword())
 		formatter.WriteExpr(c.SubQuery)
 	}
 	if c.TableFunction != nil {
 		formatter.Break()
-		formatter.WriteString("AS ")
+		formatter.WriteString(c.asKeyword())
 		formatter.WriteExpr(c.TableFunction)
+	}
+	if c.AsTable != nil {
+		formatter.Break()
+		formatter.WriteString(c.asKeyword())
+		formatter.WriteExpr(c.AsTable)
 	}
 	if c.Comment != nil {
 		formatter.Break()
 		formatter.WriteString("COMMENT ")
 		formatter.WriteExpr(c.Comment)
 	}
+}
+
+// asKeyword is the AS that introduces the source of a CREATE TABLE, with the EMPTY that may come before it.
+func (c *CreateTable) asKeyword() string {
+	if c.IsEmpty {
+		return "EMPTY AS "
+	}
+	return "AS "
 }
 
 func (c *CreateUser) FormatSQL(formatter *Formatter) {

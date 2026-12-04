@@ -204,6 +204,11 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE (x",         // Missing closing paren
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE x AS x + 1", // Missing parens around column list
 		"ALTER TABLE foo_mv MODIFY QUERY AS SELECT * FROM baz",        // MODIFY QUERY followed by an invalid query
+		// CLONE AS follows the name and not a column list, EMPTY needs an AS, and AS names a single table
+		"CREATE TABLE t (a UInt8) CLONE AS u",
+		"CREATE TABLE t EMPTY",
+		"CREATE TABLE t CLONE",
+		"CREATE TABLE t ENGINE = Memory AS u, v",
 		// A sorting key is a single expression, so a key over several columns
 		// is written as a tuple. A comma starts the next engine clause in
 		// CREATE TABLE and the next clause in ALTER TABLE.

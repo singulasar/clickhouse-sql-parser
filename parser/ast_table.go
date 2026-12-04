@@ -190,6 +190,11 @@ type CreateTable struct {
 	TableFunction *TableFunctionExpr
 	HasTemporary  bool
 	Comment       *StringLiteral
+
+	// CloneAs is the table of CLONE AS table, IsEmpty is the EMPTY of EMPTY AS ..., and AsTable is the table of AS table that follows the engine.
+	CloneAs *TableIdentifier `json:",omitempty"`
+	IsEmpty bool             `json:",omitempty"`
+	AsTable *TableIdentifier `json:",omitempty"`
 }
 
 func (c *CreateTable) Pos() Pos {
@@ -220,6 +225,11 @@ func (c *CreateTable) Accept(visitor ASTVisitor) error {
 			return err
 		}
 	}
+	if c.CloneAs != nil {
+		if err := c.CloneAs.Accept(visitor); err != nil {
+			return err
+		}
+	}
 	if c.TableSchema != nil {
 		if err := c.TableSchema.Accept(visitor); err != nil {
 			return err
@@ -237,6 +247,11 @@ func (c *CreateTable) Accept(visitor ASTVisitor) error {
 	}
 	if c.TableFunction != nil {
 		if err := c.TableFunction.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if c.AsTable != nil {
+		if err := c.AsTable.Accept(visitor); err != nil {
 			return err
 		}
 	}
