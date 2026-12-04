@@ -1241,42 +1241,50 @@ func (p *Parser) parseSelectQuery(_ Pos) (*SelectQuery, error) {
 // The right operand consumes the rest of the chain by recursing into
 // parseSelectQuery, so at most one operator is bound per call.
 func (p *Parser) parseSetOperation(selectStmt *SelectQuery) error {
+	var operator string
 	switch {
 	case p.tryConsumeKeywords(KeywordUnion):
-		switch {
-		case p.tryConsumeKeywords(KeywordAll):
-			unionAllExpr, err := p.parseSelectQuery(p.Pos())
-			if err != nil {
-				return err
-			}
-			selectStmt.UnionAll = unionAllExpr
-			selectStmt.StatementEnd = unionAllExpr.End()
-		case p.tryConsumeKeywords(KeywordDistinct):
-			unionDistinctExpr, err := p.parseSelectQuery(p.Pos())
-			if err != nil {
-				return err
-			}
-			selectStmt.UnionDistinct = unionDistinctExpr
-			selectStmt.StatementEnd = unionDistinctExpr.End()
-		default:
-			return fmt.Errorf("expected ALL or DISTINCT, got %s", p.currentTokenKind())
-		}
+		operator = KeywordUnion
 	case p.tryConsumeKeywords(KeywordExcept):
-		exceptExpr, err := p.parseSelectQuery(p.Pos())
-		if err != nil {
-			return err
-		}
-		selectStmt.Except = exceptExpr
-		selectStmt.StatementEnd = exceptExpr.End()
+		operator = KeywordExcept
 	case p.tryConsumeKeywords(KeywordIntersect):
-		intersectExpr, err := p.parseSelectQuery(p.Pos())
-		if err != nil {
-			return err
-		}
-		selectStmt.Intersect = intersectExpr
-		selectStmt.StatementEnd = intersectExpr.End()
+		operator = KeywordIntersect
+	default:
+		return nil
+	}
+	quantifier := ""
+	switch {
+	case p.tryConsumeKeywords(KeywordAll):
+		quantifier = KeywordAll
+	case p.tryConsumeKeywords(KeywordDistinct):
+		quantifier = KeywordDistinct
+	case operator == KeywordUnion:
+		return fmt.Errorf("expected ALL or DISTINCT, got %s", p.currentTokenKind())
 	}
 
+	right, err := p.parseSelectQuery(p.Pos())
+	if err != nil {
+		return err
+	}
+	selectStmt.StatementEnd = right.End()
+	switch operator + " " + quantifier {
+	case "UNION ALL":
+		selectStmt.UnionAll = right
+	case "UNION DISTINCT":
+		selectStmt.UnionDistinct = right
+	case "EXCEPT ALL":
+		selectStmt.ExceptAll = right
+	case "EXCEPT DISTINCT":
+		selectStmt.ExceptDistinct = right
+	case "EXCEPT ":
+		selectStmt.Except = right
+	case "INTERSECT ALL":
+		selectStmt.IntersectAll = right
+	case "INTERSECT DISTINCT":
+		selectStmt.IntersectDistinct = right
+	default:
+		selectStmt.Intersect = right
+	}
 	return nil
 }
 

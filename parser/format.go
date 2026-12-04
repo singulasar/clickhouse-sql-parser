@@ -2412,26 +2412,21 @@ func (s *SelectQuery) FormatSQL(formatter *Formatter) {
 }
 
 func (s *SelectQuery) formatSetOperation(formatter *Formatter) {
-	if s.UnionAll != nil {
-		formatter.Break()
-		formatter.WriteString("UNION ALL")
-		formatter.Break()
-		formatter.WriteExpr(s.UnionAll)
-	} else if s.UnionDistinct != nil {
-		formatter.Break()
-		formatter.WriteString("UNION DISTINCT")
-		formatter.Break()
-		formatter.WriteExpr(s.UnionDistinct)
-	} else if s.Except != nil {
-		formatter.Break()
-		formatter.WriteString("EXCEPT")
-		formatter.Break()
-		formatter.WriteExpr(s.Except)
-	} else if s.Intersect != nil {
-		formatter.Break()
-		formatter.WriteString("INTERSECT")
-		formatter.Break()
-		formatter.WriteExpr(s.Intersect)
+	for _, operation := range []struct {
+		keyword string
+		query   *SelectQuery
+	}{
+		{"UNION ALL", s.UnionAll}, {"UNION DISTINCT", s.UnionDistinct},
+		{"EXCEPT ALL", s.ExceptAll}, {"EXCEPT DISTINCT", s.ExceptDistinct}, {"EXCEPT", s.Except},
+		{"INTERSECT ALL", s.IntersectAll}, {"INTERSECT DISTINCT", s.IntersectDistinct}, {"INTERSECT", s.Intersect},
+	} {
+		if operation.query != nil {
+			formatter.Break()
+			formatter.WriteString(operation.keyword)
+			formatter.Break()
+			formatter.WriteExpr(operation.query)
+			return
+		}
 	}
 }
 
