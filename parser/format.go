@@ -156,6 +156,50 @@ func (p *BinaryOperation) writeOperatorPrefix(formatter *Formatter) {
 	}
 }
 
+func (a *AlterTableApplyDeletedMask) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("APPLY DELETED MASK")
+	if a.Partition != nil {
+		formatter.WriteString(" IN ")
+		formatter.WriteExpr(a.Partition)
+	}
+}
+
+func (a *AlterTableFetch) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("FETCH ")
+	formatter.writePartitionOrPart(a.Partition, a.Part)
+	formatter.WriteString(" FROM ")
+	formatter.WriteExpr(a.From)
+}
+
+func (a *AlterTableForgetPartition) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("FORGET ")
+	formatter.WriteExpr(a.Partition)
+}
+
+func (a *AlterTableMaterializeColumn) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("MATERIALIZE COLUMN ")
+	formatter.WriteExpr(a.ColumnName)
+	if a.Partition != nil {
+		formatter.WriteString(" IN ")
+		formatter.WriteExpr(a.Partition)
+	}
+}
+
+func (a *AlterTableMaterializeTTL) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("MATERIALIZE TTL")
+	if a.Partition != nil {
+		formatter.WriteString(" IN ")
+		formatter.WriteExpr(a.Partition)
+	}
+}
+
+func (a *AlterTableMove) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("MOVE ")
+	formatter.writePartitionOrPart(a.Partition, a.Part)
+	formatter.WriteString(" TO " + a.TargetKind + " ")
+	formatter.WriteExpr(a.Target)
+}
+
 func (p *BinaryOperation) FormatSQL(formatter *Formatter) {
 	if p.isLogicalOp() && formatter.mode == FormatModeBeautify {
 		p.writeLogicalOperand(formatter, p.LeftExpr)
@@ -325,6 +369,11 @@ func (a *AlterTableClearProjection) FormatSQL(formatter *Formatter) {
 
 func (a *AlterTableDelete) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("DELETE")
+	if a.Partition != nil {
+		formatter.Break()
+		formatter.WriteString("IN ")
+		formatter.WriteExpr(a.Partition)
+	}
 	formatter.Break()
 	formatter.WriteString("WHERE ")
 	formatter.WriteExpr(a.WhereClause)

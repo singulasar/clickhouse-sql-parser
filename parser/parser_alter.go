@@ -61,6 +61,14 @@ func (p *Parser) parseAlterTable(pos Pos) (*AlterTable, error) {
 			alter, err = p.parseAlterTableDelete(p.Pos())
 		case p.matchKeyword(KeywordUpdate):
 			alter, err = p.parseAlterTableUpdate(p.Pos())
+		case p.matchKeyword(KeywordFetch):
+			alter, err = p.parseAlterTableFetch(p.Pos())
+		case p.matchKeyword(KeywordMove):
+			alter, err = p.parseAlterTableMove(p.Pos())
+		case p.matchKeyword(KeywordForget):
+			alter, err = p.parseAlterTableForgetPartition(p.Pos())
+		case p.matchKeyword(KeywordApply):
+			alter, err = p.parseAlterTableApplyDeletedMask(p.Pos())
 		default:
 			return nil, errors.New("expected token: ADD|DROP|ATTACH|DETACH|FREEZE|REMOVE|CLEAR|MODIFY|REPLACE|MATERIALIZE|RESET|DELETE|UPDATE")
 		}
@@ -801,12 +809,16 @@ func (p *Parser) parseAlterTableMaterialize(pos Pos) (AlterTableClause, error) {
 	}
 	var kind string
 	switch {
+	case p.matchKeyword(KeywordTtl):
+		return p.parseAlterTableMaterializeTTL(pos)
+	case p.matchKeyword(KeywordColumn):
+		return p.parseAlterTableMaterializeColumn(pos)
 	case p.matchKeyword(KeywordIndex):
 		kind = KeywordIndex
 	case p.matchKeyword(KeywordProjection):
 		kind = KeywordProjection
 	default:
-		return nil, fmt.Errorf("expected keyword: INDEX|PROJECTION, but got %q", p.currentTokenKind())
+		return nil, fmt.Errorf("expected keyword: INDEX|PROJECTION|TTL|COLUMN, but got %q", p.currentTokenKind())
 	}
 	_ = p.lexer.consumeToken()
 
@@ -892,6 +904,10 @@ func (p *Parser) parseAlterTableDelete(pos Pos) (AlterTableClause, error) {
 		return nil, err
 	}
 
+	partition, err := p.tryParseInPartition()
+	if err != nil {
+		return nil, err
+	}
 	if err := p.expectKeyword(KeywordWhere); err != nil {
 		return nil, err
 	}
@@ -904,6 +920,7 @@ func (p *Parser) parseAlterTableDelete(pos Pos) (AlterTableClause, error) {
 	return &AlterTableDelete{
 		DeletePos:    pos,
 		StatementEnd: whereExpr.End(),
+		Partition:    partition,
 		WhereClause:  whereExpr,
 	}, nil
 }
