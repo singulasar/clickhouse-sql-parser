@@ -204,6 +204,10 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE (x",         // Missing closing paren
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE x AS x + 1", // Missing parens around column list
 		"ALTER TABLE foo_mv MODIFY QUERY AS SELECT * FROM baz",        // MODIFY QUERY followed by an invalid query
+		// FROM belongs to ATTACH TABLE and comes before ON CLUSTER, and a CREATE DICTIONARY needs its definition
+		"CREATE TABLE t FROM '/p' (a UInt8) ENGINE = Memory",
+		"ATTACH TABLE t ON CLUSTER c FROM '/p'",
+		"CREATE DICTIONARY d",
 		// ClickHouse only attaches tables, databases, views, materialized views and dictionaries
 		"ATTACH USER u IDENTIFIED BY 'x'",
 		"ATTACH FUNCTION f AS (x) -> x",

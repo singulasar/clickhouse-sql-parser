@@ -6,9 +6,16 @@ import (
 	"strings"
 )
 
-// markAttach records that ddl was written as ATTACH. ClickHouse only attaches tables, databases, views, materialized
-// views and dictionaries, so any other statement written as ATTACH is rejected rather than read as a CREATE.
-func markAttach(ddl DDL) error {
+// applyAttach records that ddl was written as ATTACH. ClickHouse only attaches tables, databases, views, materialized
+// views and dictionaries, so any other statement written as ATTACH is rejected rather than read as a CREATE. It also
+// rejects the FROM path on a CREATE TABLE, which only ATTACH TABLE takes.
+func applyAttach(ddl DDL, isAttach bool) error {
+	if c, ok := ddl.(*CreateTable); ok && !isAttach && c.FromPath != nil {
+		return fmt.Errorf("FROM is only valid for ATTACH TABLE")
+	}
+	if !isAttach {
+		return nil
+	}
 	switch d := ddl.(type) {
 	case *CreateTable:
 		if d.HasTemporary {
@@ -58,7 +65,7 @@ func (p *Parser) parseDDL(pos Pos) (DDL, error) {
 		case p.matchKeyword(KeywordDatabase):
 			return p.parseCreateDatabase(pos)
 		case p.matchKeyword(KeywordDictionary):
-			return p.parseCreateDictionary(pos, orReplace)
+			return p.parseCreateDictionary(pos, orReplace, isAttach)
 		case p.matchKeyword(KeywordTable),
 			p.matchKeyword(KeywordTemporary):
 			return p.parseCreateTable(pos, orReplace)
@@ -166,7 +173,7 @@ func (p *Parser) parseCreateDatabase(pos Pos) (*CreateDatabase, error) {
 	}, nil
 }
 
-func (p *Parser) parseCreateDictionary(pos Pos, orReplace bool) (*CreateDictionary, error) {
+func (p *Parser) parseCreateDictionary(pos Pos, orReplace bool, isAttach bool) (*CreateDictionary, error) {
 	if err := p.expectKeyword(KeywordDictionary); err != nil {
 		return nil, err
 	}
@@ -203,6 +210,18 @@ func (p *Parser) parseCreateDictionary(pos Pos, orReplace bool) (*CreateDictiona
 		return nil, err
 	}
 	createDict.OnCluster = onCluster
+
+	// ATTACH DICTIONARY has no definition: ClickHouse reads it from the stored metadata.
+	if isAttach && !p.matchTokenKind(TokenKindLParen) {
+		createDict.StatementEnd = name.End()
+		if uuid != nil {
+			createDict.StatementEnd = uuid.End()
+		}
+		if onCluster != nil {
+			createDict.StatementEnd = onCluster.End()
+		}
+		return createDict, nil
+	}
 
 	// parse dictionary schema clause (required)
 	schema, err := p.parseDictionarySchemaClause(p.Pos())
@@ -381,6 +400,15 @@ func (p *Parser) parseCreateTable(pos Pos, orReplace bool) (*CreateTable, error)
 		return nil, err
 	}
 	createTable.UUID = uuid
+
+	// ATTACH TABLE name [UUID u] FROM 'path'; it is rejected for CREATE in applyAttach.
+	if p.tryConsumeKeywords(KeywordFrom) {
+		if createTable.FromPath, err = p.parseString(p.Pos()); err != nil {
+			return nil, err
+		}
+		createTable.StatementEnd = createTable.FromPath.End()
+	}
+
 	// parse ON CLUSTER clause if exists
 	onCluster, err := p.tryParseClusterClause(p.Pos())
 	if err != nil {
@@ -1713,8 +1741,8 @@ func (p *Parser) parseStmt(pos Pos) (Expr, error) {
 		p.matchKeyword(KeywordRename):
 		isAttach := p.matchKeyword(KeywordAttach)
 		var ddl DDL
-		if ddl, err = p.parseDDL(pos); err == nil && isAttach {
-			err = markAttach(ddl)
+		if ddl, err = p.parseDDL(pos); err == nil {
+			err = applyAttach(ddl, isAttach)
 		}
 		expr = ddl
 	case p.matchKeyword(KeywordSelect), p.matchKeyword(KeywordWith), p.matchTokenKind(TokenKindLParen):

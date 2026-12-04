@@ -1044,6 +1044,10 @@ func (c *CreateTable) FormatSQL(formatter *Formatter) {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(c.UUID)
 	}
+	if c.FromPath != nil {
+		formatter.WriteString(" FROM ")
+		formatter.WriteExpr(c.FromPath)
+	}
 	if c.OnCluster != nil {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(c.OnCluster)

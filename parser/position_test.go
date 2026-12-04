@@ -159,3 +159,14 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestAttachFromAndDictionaryEnd(t *testing.T) {
+	for _, sql := range []string{
+		"ATTACH TABLE t FROM '/p'",
+		"ATTACH TABLE t UUID '61f0c404-5cb3-11e7-907b-a6006ad3dba0' FROM '/p'",
+		"ATTACH DICTIONARY d",
+		"ATTACH DICTIONARY d ON CLUSTER c",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}

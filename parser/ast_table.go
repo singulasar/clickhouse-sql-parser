@@ -191,7 +191,8 @@ type CreateTable struct {
 	TableFunction *TableFunctionExpr
 	HasTemporary  bool
 	Comment       *StringLiteral
-	IsAttach      bool `json:",omitempty"` // true if the statement is ATTACH TABLE rather than CREATE TABLE
+	IsAttach      bool           `json:",omitempty"` // true if the statement is ATTACH TABLE rather than CREATE TABLE
+	FromPath      *StringLiteral `json:",omitempty"` // the FROM 'path' of ATTACH TABLE
 }
 
 func (c *CreateTable) Pos() Pos {
@@ -214,6 +215,11 @@ func (c *CreateTable) Accept(visitor ASTVisitor) error {
 	}
 	if c.UUID != nil {
 		if err := c.UUID.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if c.FromPath != nil {
+		if err := c.FromPath.Accept(visitor); err != nil {
 			return err
 		}
 	}
