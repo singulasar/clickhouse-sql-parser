@@ -64,6 +64,10 @@ type ColumnNamesExpr struct {
 	LeftParenPos  Pos
 	RightParenPos Pos
 	ColumnNames   []NestedIdentifier
+	// Items holds every element in source order when the list has a *,
+	// 	.* or COLUMNS(...) element, each with its EXCEPT, APPLY and REPLACE
+	// modifiers; ColumnNames is then empty.
+	Items []Expr `json:",omitempty"`
 }
 
 func (c *ColumnNamesExpr) Pos() Pos {
@@ -79,6 +83,11 @@ func (c *ColumnNamesExpr) Accept(visitor ASTVisitor) error {
 	defer visitor.Leave(c)
 	for i := range c.ColumnNames {
 		if err := c.ColumnNames[i].Accept(visitor); err != nil {
+			return err
+		}
+	}
+	for _, item := range c.Items {
+		if err := item.Accept(visitor); err != nil {
 			return err
 		}
 	}

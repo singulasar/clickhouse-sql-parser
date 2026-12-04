@@ -353,6 +353,11 @@ func Walk(node Expr, fn WalkFunc) bool {
 				return false
 			}
 		}
+		for _, item := range n.Items {
+			if !Walk(item, fn) {
+				return false
+			}
+		}
 	case *AssignmentValues:
 		for _, value := range n.Values {
 			if !Walk(value, fn) {

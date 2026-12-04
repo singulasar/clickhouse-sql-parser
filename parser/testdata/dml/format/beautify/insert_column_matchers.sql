@@ -1,0 +1,25 @@
+-- Origin SQL:
+INSERT INTO t (COLUMNS('a')) VALUES (1);
+INSERT INTO t (b, COLUMNS('a') EXCEPT (a)) VALUES ('x');
+INSERT INTO t (* EXCEPT (b)) VALUES (1);
+INSERT INTO t (t.* REPLACE (a AS b)) SELECT 1, 2;
+
+
+-- Beautify SQL:
+INSERT INTO t
+  (COLUMNS('a'))
+VALUES
+  (1);
+INSERT INTO t
+  (b, COLUMNS('a') EXCEPT(a))
+VALUES
+  ('x');
+INSERT INTO t
+  (* EXCEPT(b))
+VALUES
+  (1);
+INSERT INTO t
+  (t.* REPLACE(a AS b))
+SELECT
+  1,
+  2;

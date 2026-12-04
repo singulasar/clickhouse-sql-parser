@@ -1,0 +1,374 @@
+[
+  {
+    "InsertPos": 0,
+    "Format": null,
+    "HasTableKeyword": false,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 12,
+        "NameEnd": 13
+      }
+    },
+    "ColumnNames": {
+      "LeftParenPos": 14,
+      "RightParenPos": 27,
+      "ColumnNames": null,
+      "Items": [
+        {
+          "Expr": {
+            "Name": {
+              "Name": "COLUMNS",
+              "QuoteType": 1,
+              "NamePos": 15,
+              "NameEnd": 22
+            },
+            "Params": {
+              "LeftParenPos": 22,
+              "RightParenPos": 26,
+              "Items": {
+                "ListPos": 23,
+                "ListEnd": 26,
+                "HasDistinct": false,
+                "Items": [
+                  {
+                    "Expr": {
+                      "LiteralPos": 23,
+                      "LiteralEnd": 26,
+                      "Literal": "a"
+                    },
+                    "Alias": null
+                  }
+                ]
+              },
+              "ColumnArgList": null
+            }
+          },
+          "Modifiers": [],
+          "Alias": null
+        }
+      ]
+    },
+    "Values": [
+      {
+        "LeftParenPos": 36,
+        "RightParenPos": 38,
+        "Values": [
+          {
+            "NumPos": 37,
+            "NumEnd": 38,
+            "Literal": "1",
+            "Base": 10
+          }
+        ]
+      }
+    ],
+    "SelectExpr": null
+  },
+  {
+    "InsertPos": 41,
+    "Format": null,
+    "HasTableKeyword": false,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 53,
+        "NameEnd": 54
+      }
+    },
+    "ColumnNames": {
+      "LeftParenPos": 55,
+      "RightParenPos": 82,
+      "ColumnNames": null,
+      "Items": [
+        {
+          "Ident": {
+            "Name": "b",
+            "QuoteType": 1,
+            "NamePos": 56,
+            "NameEnd": 57
+          },
+          "DotIdent": null
+        },
+        {
+          "Expr": {
+            "Name": {
+              "Name": "COLUMNS",
+              "QuoteType": 1,
+              "NamePos": 59,
+              "NameEnd": 66
+            },
+            "Params": {
+              "LeftParenPos": 66,
+              "RightParenPos": 70,
+              "Items": {
+                "ListPos": 67,
+                "ListEnd": 70,
+                "HasDistinct": false,
+                "Items": [
+                  {
+                    "Expr": {
+                      "LiteralPos": 67,
+                      "LiteralEnd": 70,
+                      "Literal": "a"
+                    },
+                    "Alias": null
+                  }
+                ]
+              },
+              "ColumnArgList": null
+            }
+          },
+          "Modifiers": [
+            {
+              "Name": {
+                "Name": "EXCEPT",
+                "QuoteType": 1,
+                "NamePos": 72,
+                "NameEnd": 78
+              },
+              "Params": {
+                "LeftParenPos": 79,
+                "RightParenPos": 81,
+                "Items": {
+                  "ListPos": 80,
+                  "ListEnd": 81,
+                  "HasDistinct": false,
+                  "Items": [
+                    {
+                      "Expr": {
+                        "Name": "a",
+                        "QuoteType": 1,
+                        "NamePos": 80,
+                        "NameEnd": 81
+                      },
+                      "Alias": null
+                    }
+                  ]
+                },
+                "ColumnArgList": null
+              }
+            }
+          ],
+          "Alias": null
+        }
+      ]
+    },
+    "Values": [
+      {
+        "LeftParenPos": 91,
+        "RightParenPos": 95,
+        "Values": [
+          {
+            "LiteralPos": 92,
+            "LiteralEnd": 95,
+            "Literal": "x"
+          }
+        ]
+      }
+    ],
+    "SelectExpr": null
+  },
+  {
+    "InsertPos": 98,
+    "Format": null,
+    "HasTableKeyword": false,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 110,
+        "NameEnd": 111
+      }
+    },
+    "ColumnNames": {
+      "LeftParenPos": 112,
+      "RightParenPos": 125,
+      "ColumnNames": null,
+      "Items": [
+        {
+          "Expr": {
+            "Name": "*",
+            "QuoteType": 0,
+            "NamePos": 113,
+            "NameEnd": 114
+          },
+          "Modifiers": [
+            {
+              "Name": {
+                "Name": "EXCEPT",
+                "QuoteType": 1,
+                "NamePos": 115,
+                "NameEnd": 121
+              },
+              "Params": {
+                "LeftParenPos": 122,
+                "RightParenPos": 124,
+                "Items": {
+                  "ListPos": 123,
+                  "ListEnd": 124,
+                  "HasDistinct": false,
+                  "Items": [
+                    {
+                      "Expr": {
+                        "Name": "b",
+                        "QuoteType": 1,
+                        "NamePos": 123,
+                        "NameEnd": 124
+                      },
+                      "Alias": null
+                    }
+                  ]
+                },
+                "ColumnArgList": null
+              }
+            }
+          ],
+          "Alias": null
+        }
+      ]
+    },
+    "Values": [
+      {
+        "LeftParenPos": 134,
+        "RightParenPos": 136,
+        "Values": [
+          {
+            "NumPos": 135,
+            "NumEnd": 136,
+            "Literal": "1",
+            "Base": 10
+          }
+        ]
+      }
+    ],
+    "SelectExpr": null
+  },
+  {
+    "InsertPos": 139,
+    "Format": null,
+    "HasTableKeyword": false,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 151,
+        "NameEnd": 152
+      }
+    },
+    "ColumnNames": {
+      "LeftParenPos": 153,
+      "RightParenPos": 174,
+      "ColumnNames": null,
+      "Items": [
+        {
+          "Expr": {
+            "Ident": {
+              "Name": "t",
+              "QuoteType": 1,
+              "NamePos": 154,
+              "NameEnd": 155
+            },
+            "DotIdent": {
+              "Name": "*",
+              "QuoteType": 0,
+              "NamePos": 156,
+              "NameEnd": 157
+            }
+          },
+          "Modifiers": [
+            {
+              "Name": {
+                "Name": "REPLACE",
+                "QuoteType": 1,
+                "NamePos": 158,
+                "NameEnd": 165
+              },
+              "Params": {
+                "LeftParenPos": 166,
+                "RightParenPos": 173,
+                "Items": {
+                  "ListPos": 167,
+                  "ListEnd": 173,
+                  "HasDistinct": false,
+                  "Items": [
+                    {
+                      "Expr": {
+                        "Name": "a",
+                        "QuoteType": 1,
+                        "NamePos": 167,
+                        "NameEnd": 168
+                      },
+                      "Alias": {
+                        "Name": "b",
+                        "QuoteType": 1,
+                        "NamePos": 172,
+                        "NameEnd": 173
+                      }
+                    }
+                  ]
+                },
+                "ColumnArgList": null
+              }
+            }
+          ],
+          "Alias": null
+        }
+      ]
+    },
+    "Values": null,
+    "SelectExpr": {
+      "SelectPos": 176,
+      "StatementEnd": 187,
+      "With": null,
+      "Top": null,
+      "HasDistinct": false,
+      "DistinctOn": null,
+      "SelectItems": [
+        {
+          "Expr": {
+            "NumPos": 183,
+            "NumEnd": 184,
+            "Literal": "1",
+            "Base": 10
+          },
+          "Modifiers": [],
+          "Alias": null
+        },
+        {
+          "Expr": {
+            "NumPos": 186,
+            "NumEnd": 187,
+            "Literal": "2",
+            "Base": 10
+          },
+          "Modifiers": [],
+          "Alias": null
+        }
+      ],
+      "From": null,
+      "Window": null,
+      "Prewhere": null,
+      "Where": null,
+      "GroupBy": null,
+      "WithTotal": false,
+      "Having": null,
+      "Qualify": null,
+      "OrderBy": null,
+      "LimitBy": null,
+      "Limit": null,
+      "Settings": null,
+      "Format": null,
+      "UnionAll": null,
+      "UnionDistinct": null,
+      "Except": null,
+      "Intersect": null
+    }
+  }
+]

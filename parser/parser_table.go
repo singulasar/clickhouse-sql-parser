@@ -2014,6 +2014,8 @@ func (p *Parser) parseColumnNamesExpr(pos Pos) (*ColumnNamesExpr, error) {
 	}
 
 	var columnNames []NestedIdentifier
+	var items []Expr
+	hasMatcher := false
 	for !p.lexer.isEOF() {
 		token, consumeErr := p.tryConsumeTokenKind(TokenKindRParen)
 		if consumeErr != nil {
@@ -2022,12 +2024,24 @@ func (p *Parser) parseColumnNamesExpr(pos Pos) (*ColumnNamesExpr, error) {
 		if token != nil {
 			break
 		}
-		name, err := p.ParseNestedIdentifier(p.Pos())
-		if err != nil {
-			return nil, err
+		if p.startsColumnMatcher() {
+			item, err := p.parseSelectItem()
+			if err != nil {
+				return nil, err
+			}
+			if item.Alias != nil {
+				return nil, fmt.Errorf("unexpected alias %s in the column list", item.Alias.Name)
+			}
+			hasMatcher = true
+			items = append(items, item)
+		} else {
+			name, err := p.ParseNestedIdentifier(p.Pos())
+			if err != nil {
+				return nil, err
+			}
+			columnNames = append(columnNames, *name)
+			items = append(items, name)
 		}
-
-		columnNames = append(columnNames, *name)
 		if token, consumeErr := p.tryConsumeTokenKind(TokenKindComma); consumeErr != nil {
 			return nil, consumeErr
 		} else if token == nil {
@@ -2038,11 +2052,35 @@ func (p *Parser) parseColumnNamesExpr(pos Pos) (*ColumnNamesExpr, error) {
 	if err := p.expectTokenKind(TokenKindRParen); err != nil {
 		return nil, err
 	}
-	return &ColumnNamesExpr{
+	columnList := &ColumnNamesExpr{
 		LeftParenPos:  pos,
 		RightParenPos: rightParenPos,
 		ColumnNames:   columnNames,
-	}, nil
+	}
+	if hasMatcher {
+		columnList.ColumnNames = nil
+		columnList.Items = items
+	}
+	return columnList, nil
+}
+
+// startsColumnMatcher reports whether the element of an INSERT column list ahead
+// is `*`, `t.*` or COLUMNS(...) rather than a column name.
+func (p *Parser) startsColumnMatcher() bool {
+	if p.matchTokenKind(TokenKindMul) || (p.matchKeyword(KeywordColumns) && p.peekTokenKind(TokenKindLParen)) {
+		return true
+	}
+	savedState := p.lexer.saveState()
+	defer p.lexer.restoreState(savedState)
+	if !p.matchTokenKind(TokenKindIdent) {
+		return false
+	}
+	_ = p.lexer.consumeToken()
+	if !p.matchTokenKind(TokenKindDot) {
+		return false
+	}
+	_ = p.lexer.consumeToken()
+	return p.matchTokenKind(TokenKindMul)
 }
 
 func (p *Parser) parseTypedPlaceholder(pos Pos) (Expr, error) {
