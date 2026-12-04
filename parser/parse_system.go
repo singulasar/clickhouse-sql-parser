@@ -381,6 +381,48 @@ func (p *Parser) parseCheckStmt(pos Pos) (*CheckStmt, error) {
 	}, nil
 }
 
+func (p *Parser) parseKillStmt(pos Pos) (*KillStmt, error) {
+	if err := p.expectKeyword(KeywordKill); err != nil {
+		return nil, err
+	}
+
+	if !p.matchOneOfKeywords(KeywordQuery, KeywordMutation, KeywordTransaction, KeywordPartMoveToShard) {
+		return nil, fmt.Errorf("expected QUERY, MUTATION, TRANSACTION or PART_MOVE_TO_SHARD, got %s", p.currentTokenKind())
+	}
+	target := strings.ToUpper(p.current().String)
+	_ = p.lexer.consumeToken()
+
+	onCluster, err := p.tryParseClusterClause(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+
+	if err := p.expectKeyword(KeywordWhere); err != nil {
+		return nil, err
+	}
+	whereExpr, err := p.parseExpr(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	statementEnd := whereExpr.End()
+
+	var mode string
+	if p.matchOneOfKeywords(KeywordSync, KeywordAsync, KeywordTest) {
+		mode = strings.ToUpper(p.current().String)
+		statementEnd = p.End()
+		_ = p.lexer.consumeToken()
+	}
+
+	return &KillStmt{
+		KillPos:      pos,
+		StatementEnd: statementEnd,
+		Target:       target,
+		OnCluster:    onCluster,
+		WhereExpr:    whereExpr,
+		Mode:         mode,
+	}, nil
+}
+
 func (p *Parser) parseRoleName(_ Pos) (*RoleName, error) {
 	switch {
 	case p.matchTokenKind(TokenKindIdent):
