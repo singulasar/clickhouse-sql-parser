@@ -246,6 +246,7 @@ type AlterTableAddColumn struct {
 	Column      *ColumnDef
 	IfNotExists bool
 	After       *NestedIdentifier
+	First       bool `json:",omitempty"`
 }
 
 func (a *AlterTableAddColumn) Pos() Pos {
@@ -281,6 +282,7 @@ type AlterTableAddIndex struct {
 	Index       *TableIndex
 	IfNotExists bool
 	After       *NestedIdentifier
+	First       bool `json:",omitempty"`
 }
 
 func (a *AlterTableAddIndex) Pos() Pos {
@@ -673,6 +675,8 @@ type AlterTableModifyColumn struct {
 	IfExists           bool
 	Column             *ColumnDef
 	RemovePropertyType *RemovePropertyType
+	First              bool              `json:",omitempty"`
+	After              *NestedIdentifier `json:",omitempty"`
 }
 
 func (a *AlterTableModifyColumn) Pos() Pos {
@@ -692,6 +696,11 @@ func (a *AlterTableModifyColumn) Accept(visitor ASTVisitor) error {
 	defer visitor.Leave(a)
 	if err := a.Column.Accept(visitor); err != nil {
 		return err
+	}
+	if a.After != nil {
+		if err := a.After.Accept(visitor); err != nil {
+			return err
+		}
 	}
 	if a.RemovePropertyType != nil {
 		if err := a.RemovePropertyType.Accept(visitor); err != nil {

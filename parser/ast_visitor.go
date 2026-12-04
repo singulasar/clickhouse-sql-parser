@@ -30,6 +30,8 @@ type ASTVisitor interface {
 	VisitAlterTableModifyQuery(expr *AlterTableModifyQuery) error
 	VisitAlterTableModifyOrderBy(expr *AlterTableModifyOrderBy) error
 	VisitAlterTableModifyColumn(expr *AlterTableModifyColumn) error
+	VisitAlterTableModifyColumnSetting(expr *AlterTableModifyColumnSetting) error
+	VisitAlterTableCommentColumn(expr *AlterTableCommentColumn) error
 	VisitAlterTableModifySetting(expr *AlterTableModifySetting) error
 	VisitAlterTableResetSetting(expr *AlterTableResetSetting) error
 	VisitAlterTableReplacePartition(expr *AlterTableReplacePartition) error
@@ -423,6 +425,20 @@ func (v *DefaultASTVisitor) VisitAlterTableModifyTTL(expr *AlterTableModifyTTL) 
 }
 
 func (v *DefaultASTVisitor) VisitAlterTableModifyColumn(expr *AlterTableModifyColumn) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitAlterTableModifyColumnSetting(expr *AlterTableModifyColumnSetting) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitAlterTableCommentColumn(expr *AlterTableCommentColumn) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}

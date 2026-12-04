@@ -60,6 +60,8 @@ func (p *Parser) parseAlterTable(pos Pos) (*AlterTable, error) {
 			alter, err = p.parseAlterTableDelete(p.Pos())
 		case p.matchKeyword(KeywordUpdate):
 			alter, err = p.parseAlterTableUpdate(p.Pos())
+		case p.matchKeyword(KeywordComment):
+			alter, err = p.parseAlterTableCommentColumn(p.Pos())
 		default:
 			return nil, errors.New("expected token: ADD|DROP|ATTACH|DETACH|FREEZE|REMOVE|CLEAR|MODIFY|REPLACE|MATERIALIZE|RESET|DELETE|UPDATE")
 		}
@@ -123,12 +125,12 @@ func (p *Parser) parseAlterTableAddColumn(pos Pos) (*AlterTableAddColumn, error)
 	}
 	statementEnd := column.End()
 
-	after, err := p.tryParseAfterClause()
+	first, after, placeEnd, err := p.tryParseFirstOrAfter()
 	if err != nil {
 		return nil, err
 	}
-	if after != nil {
-		statementEnd = after.End()
+	if first || after != nil {
+		statementEnd = placeEnd
 	}
 
 	return &AlterTableAddColumn{
@@ -137,6 +139,7 @@ func (p *Parser) parseAlterTableAddColumn(pos Pos) (*AlterTableAddColumn, error)
 		Column:       column,
 		IfNotExists:  ifNotExists,
 		After:        after,
+		First:        first,
 	}, nil
 }
 
@@ -155,12 +158,12 @@ func (p *Parser) parseAlterTableAddIndex(pos Pos) (*AlterTableAddIndex, error) {
 		return nil, err
 	}
 	statementEnd := index.End()
-	after, err := p.tryParseAfterClause()
+	first, after, placeEnd, err := p.tryParseFirstOrAfter()
 	if err != nil {
 		return nil, err
 	}
-	if after != nil {
-		statementEnd = after.End()
+	if first || after != nil {
+		statementEnd = placeEnd
 	}
 	return &AlterTableAddIndex{
 		AddPos:       pos,
@@ -168,6 +171,7 @@ func (p *Parser) parseAlterTableAddIndex(pos Pos) (*AlterTableAddIndex, error) {
 		IfNotExists:  ifNotExists,
 		Index:        index,
 		After:        after,
+		First:        first,
 	}, nil
 }
 
@@ -451,6 +455,20 @@ func (p *Parser) parseAlterTableDropClause(pos Pos) (AlterTableClause, error) {
 	}
 }
 
+// tryParseFirstOrAfter parses the optional FIRST | AFTER column that says where a column or index goes, and returns
+// where it ends.
+func (p *Parser) tryParseFirstOrAfter() (first bool, after *NestedIdentifier, end Pos, err error) {
+	if p.matchKeyword(KeywordFirst) {
+		end = p.End()
+		_ = p.lexer.consumeToken()
+		return true, nil, end, nil
+	}
+	if after, err = p.tryParseAfterClause(); err != nil || after == nil {
+		return false, nil, 0, err
+	}
+	return false, after, after.End(), nil
+}
+
 func (p *Parser) tryParseAfterClause() (*NestedIdentifier, error) {
 	if !p.tryConsumeKeywords(KeywordAfter) {
 		return nil, nil // nolint
@@ -714,6 +732,14 @@ func (p *Parser) parseAlterTableModifyColumn(pos Pos) (AlterTableClause, error) 
 		return nil, err
 	}
 
+	setting, err := p.tryParseModifyColumnSetting(pos, ifExists)
+	if err != nil || setting != nil {
+		if setting == nil {
+			return nil, err
+		}
+		return setting, nil
+	}
+
 	// at least parse out column name
 	column, err := p.parseTableColumnExpr(p.Pos())
 	if err != nil {
@@ -725,6 +751,16 @@ func (p *Parser) parseAlterTableModifyColumn(pos Pos) (AlterTableClause, error) 
 		StatementEnd: column.End(),
 		IfExists:     ifExists,
 		Column:       column,
+	}
+
+	first, after, placeEnd, err := p.tryParseFirstOrAfter()
+	if err != nil {
+		return nil, err
+	}
+	if first || after != nil {
+		alterTableModifyColumn.StatementEnd = placeEnd
+		alterTableModifyColumn.First = first
+		alterTableModifyColumn.After = after
 	}
 
 	// syntax: MODIFY COLUMN (IF EXISTS)? nestedIdentifier REMOVE tableColumnPropertyType
