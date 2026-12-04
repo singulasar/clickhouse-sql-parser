@@ -480,6 +480,8 @@ type GrantPrivilegeStmt struct {
 	On           *TableIdentifier
 	To           []*Ident
 	WithOptions  []string
+	ToAll        bool     `json:",omitempty"`
+	ToExcept     []*Ident `json:",omitempty"`
 }
 
 func (g *GrantPrivilegeStmt) Pos() Pos {
@@ -511,6 +513,11 @@ func (g *GrantPrivilegeStmt) Accept(visitor ASTVisitor) error {
 		return err
 	}
 	for _, role := range g.To {
+		if err := role.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	for _, role := range g.ToExcept {
 		if err := role.Accept(visitor); err != nil {
 			return err
 		}

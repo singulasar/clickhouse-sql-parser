@@ -177,3 +177,15 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestGrantRevokeEnd(t *testing.T) {
+	for _, sql := range []string{
+		"GRANT r1, r2 TO ALL EXCEPT u, v",
+		"GRANT r1 TO u WITH ADMIN OPTION",
+		"GRANT SELECT ON db.t TO ALL",
+		"REVOKE SELECT ON db.t FROM ALL EXCEPT u",
+		"REVOKE ADMIN OPTION FOR r1, r2 FROM u, v",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}
