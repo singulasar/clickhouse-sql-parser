@@ -417,7 +417,7 @@ func (p *Parser) peekKeyword(keyword string) bool {
 var clauseStarterKeywords = []string{
 	KeywordFrom, KeywordWhere, KeywordPrewhere, KeywordGroup,
 	KeywordHaving, KeywordWindow, KeywordQualify, KeywordOrder, KeywordLimit,
-	KeywordOffset, KeywordSettings, KeywordFormat, KeywordUnion,
+	KeywordOffset, KeywordFetch, KeywordSettings, KeywordFormat, KeywordUnion,
 	KeywordExcept, KeywordIntersect,
 }
 

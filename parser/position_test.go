@@ -177,3 +177,14 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestLimitClauseFetchEnd(t *testing.T) {
+	for _, sql := range []string{
+		"SELECT a FROM t ORDER BY a FETCH FIRST 2 ROWS ONLY",
+		"SELECT a FROM t ORDER BY a FETCH NEXT 1 ROW WITH TIES",
+		"SELECT a FROM t ORDER BY a OFFSET 1 ROWS",
+		"SELECT a FROM t ORDER BY a OFFSET 1 ROW FETCH FIRST 2 ROWS ONLY",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}
