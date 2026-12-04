@@ -57,6 +57,7 @@ type AlterTableAttachPartition struct {
 	AttachPos Pos
 
 	Partition *PartitionClause
+	Part      *StringLiteral `json:",omitempty"`
 	From      *TableIdentifier
 }
 
@@ -68,6 +69,9 @@ func (a *AlterTableAttachPartition) End() Pos {
 	if a.From != nil {
 		return a.From.End()
 	}
+	if a.Part != nil {
+		return a.Part.End()
+	}
 	return a.Partition.End()
 }
 
@@ -78,8 +82,15 @@ func (a *AlterTableAttachPartition) AlterType() string {
 func (a *AlterTableAttachPartition) Accept(visitor ASTVisitor) error {
 	visitor.Enter(a)
 	defer visitor.Leave(a)
-	if err := a.Partition.Accept(visitor); err != nil {
-		return err
+	if a.Partition != nil {
+		if err := a.Partition.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if a.Part != nil {
+		if err := a.Part.Accept(visitor); err != nil {
+			return err
+		}
 	}
 	if a.From != nil {
 		if err := a.From.Accept(visitor); err != nil {
@@ -92,6 +103,7 @@ func (a *AlterTableAttachPartition) Accept(visitor ASTVisitor) error {
 type AlterTableDetachPartition struct {
 	DetachPos Pos
 	Partition *PartitionClause
+	Part      *StringLiteral `json:",omitempty"`
 }
 
 func (a *AlterTableDetachPartition) Pos() Pos {
@@ -99,6 +111,9 @@ func (a *AlterTableDetachPartition) Pos() Pos {
 }
 
 func (a *AlterTableDetachPartition) End() Pos {
+	if a.Part != nil {
+		return a.Part.End()
+	}
 	return a.Partition.End()
 }
 
@@ -109,8 +124,15 @@ func (a *AlterTableDetachPartition) AlterType() string {
 func (a *AlterTableDetachPartition) Accept(visitor ASTVisitor) error {
 	visitor.Enter(a)
 	defer visitor.Leave(a)
-	if err := a.Partition.Accept(visitor); err != nil {
-		return err
+	if a.Partition != nil {
+		if err := a.Partition.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if a.Part != nil {
+		if err := a.Part.Accept(visitor); err != nil {
+			return err
+		}
 	}
 	return visitor.VisitAlterTableDetachPartition(a)
 }
@@ -119,6 +141,7 @@ type AlterTableDropPartition struct {
 	DropPos     Pos
 	HasDetached bool
 	Partition   *PartitionClause
+	Part        *StringLiteral `json:",omitempty"`
 }
 
 func (a *AlterTableDropPartition) Pos() Pos {
@@ -126,6 +149,9 @@ func (a *AlterTableDropPartition) Pos() Pos {
 }
 
 func (a *AlterTableDropPartition) End() Pos {
+	if a.Part != nil {
+		return a.Part.End()
+	}
 	return a.Partition.End()
 }
 
@@ -136,8 +162,15 @@ func (a *AlterTableDropPartition) AlterType() string {
 func (a *AlterTableDropPartition) Accept(visitor ASTVisitor) error {
 	visitor.Enter(a)
 	defer visitor.Leave(a)
-	if err := a.Partition.Accept(visitor); err != nil {
-		return err
+	if a.Partition != nil {
+		if err := a.Partition.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if a.Part != nil {
+		if err := a.Part.Accept(visitor); err != nil {
+			return err
+		}
 	}
 	return visitor.VisitAlterTableDropPartition(a)
 }
@@ -214,6 +247,8 @@ type AlterTableFreezePartition struct {
 	FreezePos    Pos
 	StatementEnd Pos
 	Partition    *PartitionClause
+	IsUnfreeze   bool           `json:",omitempty"`
+	WithName     *StringLiteral `json:",omitempty"`
 }
 
 func (a *AlterTableFreezePartition) Pos() Pos {
@@ -233,6 +268,11 @@ func (a *AlterTableFreezePartition) Accept(visitor ASTVisitor) error {
 	defer visitor.Leave(a)
 	if a.Partition != nil {
 		if err := a.Partition.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if a.WithName != nil {
+		if err := a.WithName.Accept(visitor); err != nil {
 			return err
 		}
 	}
