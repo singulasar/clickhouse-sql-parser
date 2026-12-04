@@ -136,6 +136,10 @@ type CreateDatabase struct {
 	OnCluster    *ClusterClause
 	Engine       *EngineExpr
 	Comment      *StringLiteral
+
+	// UUID is the UUID 'value' after the name, and Settings a SETTINGS clause after the comment.
+	UUID     *UUID           `json:",omitempty"`
+	Settings *SettingsClause `json:",omitempty"`
 }
 
 func (c *CreateDatabase) Pos() Pos {
@@ -158,6 +162,11 @@ func (c *CreateDatabase) Accept(visitor ASTVisitor) error {
 			return err
 		}
 	}
+	if c.UUID != nil {
+		if err := c.UUID.Accept(visitor); err != nil {
+			return err
+		}
+	}
 	if c.OnCluster != nil {
 		if err := c.OnCluster.Accept(visitor); err != nil {
 			return err
@@ -170,6 +179,11 @@ func (c *CreateDatabase) Accept(visitor ASTVisitor) error {
 	}
 	if c.Comment != nil {
 		if err := c.Comment.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if c.Settings != nil {
+		if err := c.Settings.Accept(visitor); err != nil {
 			return err
 		}
 	}

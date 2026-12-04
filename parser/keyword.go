@@ -116,6 +116,7 @@ const (
 	KeywordInterval     = "INTERVAL"
 	KeywordInterpolate  = "INTERPOLATE"
 	KeywordInto         = "INTO"
+	KeywordInvoker      = "INVOKER"
 	KeywordIp           = "IP"
 	KeywordIs           = "IS"
 	KeywordIs_object_id = "IS_OBJECT_ID"
@@ -453,6 +454,7 @@ var keywords = NewSet(
 	KeywordInterval,
 	KeywordInterpolate,
 	KeywordInto,
+	KeywordInvoker,
 	KeywordIp,
 	KeywordIs,
 	KeywordIs_object_id,

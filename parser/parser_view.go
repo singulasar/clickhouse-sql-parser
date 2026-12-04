@@ -1,6 +1,9 @@
 package parser
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 // parseCreateMaterializedView parses a CREATE MATERIALIZED VIEW statement.
 //
@@ -257,6 +260,24 @@ func (p *Parser) parseCreateView(pos Pos, orReplace bool) (*CreateView, error) {
 			return nil, err
 		}
 		createView.TableSchema = tableSchema
+	}
+
+	// DEFINER and SQL SECURITY come in either order, each at most once. The = after DEFINER is optional.
+	for {
+		if createView.Definer == nil && p.tryConsumeKeywords(KeywordDefiner) {
+			_, _ = p.tryConsumeTokenKind(TokenKindSingleEQ)
+			if createView.Definer, err = p.parseIdent(); err != nil {
+				return nil, err
+			}
+		} else if createView.SQLSecurity == "" && p.tryConsumeKeywords(KeywordSQL, KeywordSecurity) {
+			if !p.matchOneOfKeywords(KeywordDefiner, KeywordInvoker, KeywordNone) {
+				return nil, fmt.Errorf("expected DEFINER, INVOKER or NONE after SQL SECURITY, got %q", p.currentTokenKind())
+			}
+			createView.SQLSecurity = strings.ToUpper(p.current().String)
+			_ = p.lexer.consumeToken()
+		} else {
+			break
+		}
 	}
 
 	// parse COMMENT clause if exists (before AS SELECT)

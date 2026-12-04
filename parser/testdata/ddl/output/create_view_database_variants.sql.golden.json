@@ -1,0 +1,670 @@
+[
+  {
+    "CreatePos": 0,
+    "StatementEnd": 58,
+    "OrReplace": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "v",
+        "QuoteType": 1,
+        "NamePos": 12,
+        "NameEnd": 13
+      }
+    },
+    "IfNotExists": false,
+    "UUID": null,
+    "OnCluster": null,
+    "TableSchema": null,
+    "Comment": null,
+    "SubQuery": {
+      "HasParen": false,
+      "Select": {
+        "SelectPos": 50,
+        "StatementEnd": 58,
+        "With": null,
+        "Top": null,
+        "HasDistinct": false,
+        "DistinctOn": null,
+        "SelectItems": [
+          {
+            "Expr": {
+              "NumPos": 57,
+              "NumEnd": 58,
+              "Literal": "1",
+              "Base": 10
+            },
+            "Modifiers": [],
+            "Alias": null
+          }
+        ],
+        "From": null,
+        "Window": null,
+        "Prewhere": null,
+        "Where": null,
+        "GroupBy": null,
+        "WithTotal": false,
+        "Having": null,
+        "Qualify": null,
+        "OrderBy": null,
+        "LimitBy": null,
+        "Limit": null,
+        "Settings": null,
+        "Format": null,
+        "UnionAll": null,
+        "UnionDistinct": null,
+        "Except": null,
+        "Intersect": null
+      }
+    },
+    "Definer": {
+      "Name": "u",
+      "QuoteType": 1,
+      "NamePos": 24,
+      "NameEnd": 25
+    },
+    "SQLSecurity": "DEFINER"
+  },
+  {
+    "CreatePos": 60,
+    "StatementEnd": 108,
+    "OrReplace": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "v",
+        "QuoteType": 1,
+        "NamePos": 72,
+        "NameEnd": 73
+      }
+    },
+    "IfNotExists": false,
+    "UUID": null,
+    "OnCluster": null,
+    "TableSchema": null,
+    "Comment": null,
+    "SubQuery": {
+      "HasParen": false,
+      "Select": {
+        "SelectPos": 100,
+        "StatementEnd": 108,
+        "With": null,
+        "Top": null,
+        "HasDistinct": false,
+        "DistinctOn": null,
+        "SelectItems": [
+          {
+            "Expr": {
+              "NumPos": 107,
+              "NumEnd": 108,
+              "Literal": "1",
+              "Base": 10
+            },
+            "Modifiers": [],
+            "Alias": null
+          }
+        ],
+        "From": null,
+        "Window": null,
+        "Prewhere": null,
+        "Where": null,
+        "GroupBy": null,
+        "WithTotal": false,
+        "Having": null,
+        "Qualify": null,
+        "OrderBy": null,
+        "LimitBy": null,
+        "Limit": null,
+        "Settings": null,
+        "Format": null,
+        "UnionAll": null,
+        "UnionDistinct": null,
+        "Except": null,
+        "Intersect": null
+      }
+    },
+    "Definer": {
+      "Name": "CURRENT_USER",
+      "QuoteType": 1,
+      "NamePos": 84,
+      "NameEnd": 96
+    }
+  },
+  {
+    "CreatePos": 110,
+    "StatementEnd": 156,
+    "OrReplace": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "v",
+        "QuoteType": 1,
+        "NamePos": 122,
+        "NameEnd": 123
+      }
+    },
+    "IfNotExists": false,
+    "UUID": null,
+    "OnCluster": null,
+    "TableSchema": null,
+    "Comment": null,
+    "SubQuery": {
+      "HasParen": false,
+      "Select": {
+        "SelectPos": 148,
+        "StatementEnd": 156,
+        "With": null,
+        "Top": null,
+        "HasDistinct": false,
+        "DistinctOn": null,
+        "SelectItems": [
+          {
+            "Expr": {
+              "NumPos": 155,
+              "NumEnd": 156,
+              "Literal": "1",
+              "Base": 10
+            },
+            "Modifiers": [],
+            "Alias": null
+          }
+        ],
+        "From": null,
+        "Window": null,
+        "Prewhere": null,
+        "Where": null,
+        "GroupBy": null,
+        "WithTotal": false,
+        "Having": null,
+        "Qualify": null,
+        "OrderBy": null,
+        "LimitBy": null,
+        "Limit": null,
+        "Settings": null,
+        "Format": null,
+        "UnionAll": null,
+        "UnionDistinct": null,
+        "Except": null,
+        "Intersect": null
+      }
+    },
+    "SQLSecurity": "INVOKER"
+  },
+  {
+    "CreatePos": 158,
+    "StatementEnd": 201,
+    "OrReplace": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "v",
+        "QuoteType": 1,
+        "NamePos": 170,
+        "NameEnd": 171
+      }
+    },
+    "IfNotExists": false,
+    "UUID": null,
+    "OnCluster": null,
+    "TableSchema": null,
+    "Comment": null,
+    "SubQuery": {
+      "HasParen": false,
+      "Select": {
+        "SelectPos": 193,
+        "StatementEnd": 201,
+        "With": null,
+        "Top": null,
+        "HasDistinct": false,
+        "DistinctOn": null,
+        "SelectItems": [
+          {
+            "Expr": {
+              "NumPos": 200,
+              "NumEnd": 201,
+              "Literal": "1",
+              "Base": 10
+            },
+            "Modifiers": [],
+            "Alias": null
+          }
+        ],
+        "From": null,
+        "Window": null,
+        "Prewhere": null,
+        "Where": null,
+        "GroupBy": null,
+        "WithTotal": false,
+        "Having": null,
+        "Qualify": null,
+        "OrderBy": null,
+        "LimitBy": null,
+        "Limit": null,
+        "Settings": null,
+        "Format": null,
+        "UnionAll": null,
+        "UnionDistinct": null,
+        "Except": null,
+        "Intersect": null
+      }
+    },
+    "SQLSecurity": "NONE"
+  },
+  {
+    "CreatePos": 203,
+    "StatementEnd": 238,
+    "OrReplace": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "v",
+        "QuoteType": 1,
+        "NamePos": 215,
+        "NameEnd": 216
+      }
+    },
+    "IfNotExists": false,
+    "UUID": null,
+    "OnCluster": null,
+    "TableSchema": null,
+    "Comment": null,
+    "SubQuery": {
+      "HasParen": false,
+      "Select": {
+        "SelectPos": 230,
+        "StatementEnd": 238,
+        "With": null,
+        "Top": null,
+        "HasDistinct": false,
+        "DistinctOn": null,
+        "SelectItems": [
+          {
+            "Expr": {
+              "NumPos": 237,
+              "NumEnd": 238,
+              "Literal": "1",
+              "Base": 10
+            },
+            "Modifiers": [],
+            "Alias": null
+          }
+        ],
+        "From": null,
+        "Window": null,
+        "Prewhere": null,
+        "Where": null,
+        "GroupBy": null,
+        "WithTotal": false,
+        "Having": null,
+        "Qualify": null,
+        "OrderBy": null,
+        "LimitBy": null,
+        "Limit": null,
+        "Settings": null,
+        "Format": null,
+        "UnionAll": null,
+        "UnionDistinct": null,
+        "Except": null,
+        "Intersect": null
+      }
+    },
+    "Definer": {
+      "Name": "u",
+      "QuoteType": 1,
+      "NamePos": 225,
+      "NameEnd": 226
+    }
+  },
+  {
+    "CreatePos": 240,
+    "StatementEnd": 349,
+    "OrReplace": true,
+    "Name": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 263,
+        "NameEnd": 265
+      },
+      "Table": {
+        "Name": "v",
+        "QuoteType": 1,
+        "NamePos": 266,
+        "NameEnd": 267
+      }
+    },
+    "IfNotExists": false,
+    "UUID": null,
+    "OnCluster": {
+      "OnPos": 268,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 279,
+        "NameEnd": 289
+      }
+    },
+    "TableSchema": {
+      "SchemaPos": 290,
+      "SchemaEnd": 298,
+      "Columns": [
+        {
+          "NamePos": 291,
+          "ColumnEnd": 298,
+          "Name": {
+            "Ident": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 291,
+              "NameEnd": 292
+            },
+            "DotIdent": null
+          },
+          "Type": {
+            "Name": {
+              "Name": "UInt8",
+              "QuoteType": 1,
+              "NamePos": 293,
+              "NameEnd": 298
+            }
+          },
+          "NotNull": null,
+          "Nullable": null,
+          "DefaultExpr": null,
+          "MaterializedExpr": null,
+          "AliasExpr": null,
+          "Codec": null,
+          "TTL": null,
+          "Comment": null,
+          "CompressionCodec": null
+        }
+      ],
+      "AliasTable": null,
+      "TableFunction": null
+    },
+    "Comment": null,
+    "SubQuery": {
+      "HasParen": false,
+      "Select": {
+        "SelectPos": 336,
+        "StatementEnd": 349,
+        "With": null,
+        "Top": null,
+        "HasDistinct": false,
+        "DistinctOn": null,
+        "SelectItems": [
+          {
+            "Expr": {
+              "NumPos": 343,
+              "NumEnd": 344,
+              "Literal": "1",
+              "Base": 10
+            },
+            "Modifiers": [],
+            "Alias": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 348,
+              "NameEnd": 349
+            }
+          }
+        ],
+        "From": null,
+        "Window": null,
+        "Prewhere": null,
+        "Where": null,
+        "GroupBy": null,
+        "WithTotal": false,
+        "Having": null,
+        "Qualify": null,
+        "OrderBy": null,
+        "LimitBy": null,
+        "Limit": null,
+        "Settings": null,
+        "Format": null,
+        "UnionAll": null,
+        "UnionDistinct": null,
+        "Except": null,
+        "Intersect": null
+      }
+    },
+    "Definer": {
+      "Name": "u",
+      "QuoteType": 1,
+      "NamePos": 331,
+      "NameEnd": 332
+    },
+    "SQLSecurity": "INVOKER"
+  },
+  {
+    "CreatePos": 351,
+    "StatementEnd": 394,
+    "OrReplace": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "v",
+        "QuoteType": 1,
+        "NamePos": 363,
+        "NameEnd": 364
+      }
+    },
+    "IfNotExists": false,
+    "UUID": null,
+    "OnCluster": null,
+    "TableSchema": null,
+    "Comment": null,
+    "SubQuery": {
+      "HasParen": false,
+      "Select": {
+        "SelectPos": 386,
+        "StatementEnd": 394,
+        "With": null,
+        "Top": null,
+        "HasDistinct": false,
+        "DistinctOn": null,
+        "SelectItems": [
+          {
+            "Expr": {
+              "NumPos": 393,
+              "NumEnd": 394,
+              "Literal": "1",
+              "Base": 10
+            },
+            "Modifiers": [],
+            "Alias": null
+          }
+        ],
+        "From": null,
+        "Window": null,
+        "Prewhere": null,
+        "Where": null,
+        "GroupBy": null,
+        "WithTotal": false,
+        "Having": null,
+        "Qualify": null,
+        "OrderBy": null,
+        "LimitBy": null,
+        "Limit": null,
+        "Settings": null,
+        "Format": null,
+        "UnionAll": null,
+        "UnionDistinct": null,
+        "Except": null,
+        "Intersect": null
+      }
+    },
+    "SQLSecurity": "NONE"
+  },
+  {
+    "CreatePos": 396,
+    "StatementEnd": 457,
+    "Name": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 412,
+      "NameEnd": 413
+    },
+    "IfNotExists": false,
+    "OnCluster": null,
+    "Engine": null,
+    "Comment": null,
+    "UUID": {
+      "Value": {
+        "LiteralPos": 419,
+        "LiteralEnd": 457,
+        "Literal": "61f0c404-5cb3-11e7-907b-a6006ad3dba0"
+      }
+    }
+  },
+  {
+    "CreatePos": 459,
+    "StatementEnd": 584,
+    "Name": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 489,
+      "NameEnd": 490
+    },
+    "IfNotExists": true,
+    "OnCluster": {
+      "OnPos": 535,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 546,
+        "NameEnd": 556
+      }
+    },
+    "Engine": {
+      "EnginePos": 557,
+      "EngineEnd": 572,
+      "Name": "Atomic",
+      "Params": null,
+      "PrimaryKey": null,
+      "PartitionBy": null,
+      "SampleBy": null,
+      "TTL": null,
+      "Settings": null,
+      "OrderBy": null
+    },
+    "Comment": {
+      "LiteralPos": 581,
+      "LiteralEnd": 584,
+      "Literal": "x"
+    },
+    "UUID": {
+      "Value": {
+        "LiteralPos": 496,
+        "LiteralEnd": 534,
+        "Literal": "61f0c404-5cb3-11e7-907b-a6006ad3dba0"
+      }
+    }
+  },
+  {
+    "CreatePos": 586,
+    "StatementEnd": 628,
+    "Name": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 602,
+      "NameEnd": 603
+    },
+    "IfNotExists": false,
+    "OnCluster": null,
+    "Engine": null,
+    "Comment": null,
+    "Settings": {
+      "SettingsPos": 604,
+      "ListEnd": 628,
+      "Items": [
+        {
+          "SettingsPos": 613,
+          "Name": {
+            "Name": "max_threads",
+            "QuoteType": 1,
+            "NamePos": 613,
+            "NameEnd": 624
+          },
+          "Expr": {
+            "NumPos": 627,
+            "NumEnd": 628,
+            "Literal": "2",
+            "Base": 10
+          }
+        }
+      ]
+    }
+  },
+  {
+    "CreatePos": 630,
+    "StatementEnd": 700,
+    "Name": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 646,
+      "NameEnd": 647
+    },
+    "IfNotExists": false,
+    "OnCluster": null,
+    "Engine": {
+      "EnginePos": 648,
+      "EngineEnd": 663,
+      "Name": "Atomic",
+      "Params": null,
+      "PrimaryKey": null,
+      "PartitionBy": null,
+      "SampleBy": null,
+      "TTL": null,
+      "Settings": null,
+      "OrderBy": null
+    },
+    "Comment": {
+      "LiteralPos": 672,
+      "LiteralEnd": 675,
+      "Literal": "x"
+    },
+    "Settings": {
+      "SettingsPos": 676,
+      "ListEnd": 700,
+      "Items": [
+        {
+          "SettingsPos": 685,
+          "Name": {
+            "Name": "max_threads",
+            "QuoteType": 1,
+            "NamePos": 685,
+            "NameEnd": 696
+          },
+          "Expr": {
+            "NumPos": 699,
+            "NumEnd": 700,
+            "Literal": "2",
+            "Base": 10
+          }
+        }
+      ]
+    }
+  },
+  {
+    "CreatePos": 702,
+    "StatementEnd": 763,
+    "Name": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 718,
+      "NameEnd": 719
+    },
+    "IfNotExists": false,
+    "OnCluster": null,
+    "Engine": null,
+    "Comment": null,
+    "UUID": {
+      "Value": {
+        "LiteralPos": 725,
+        "LiteralEnd": 763,
+        "Literal": "61f0c404-5cb3-11e7-907b-a6006ad3dba0"
+      }
+    }
+  }
+]
