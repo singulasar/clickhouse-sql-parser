@@ -1091,6 +1091,7 @@ func (c *CreateUser) FormatSQL(formatter *Formatter) {
 	}
 	if len(c.Hosts) > 0 {
 		formatter.Break()
+		formatter.WriteString("HOST ")
 		for i, host := range c.Hosts {
 			if i > 0 {
 				formatter.WriteString(", ")
@@ -1113,6 +1114,11 @@ func (c *CreateUser) FormatSQL(formatter *Formatter) {
 	if c.Grantees != nil {
 		formatter.Break()
 		formatter.WriteExpr(c.Grantees)
+	}
+	if c.Storage != nil {
+		formatter.Break()
+		formatter.WriteString("IN ")
+		formatter.WriteExpr(c.Storage)
 	}
 	if len(c.Settings) > 0 {
 		formatter.Break()
@@ -1188,6 +1194,14 @@ func (d *DefaultRoleClause) FormatSQL(formatter *Formatter) {
 			}
 			formatter.WriteExpr(role)
 		}
+	}
+	for i, role := range d.Except {
+		if i == 0 {
+			formatter.WriteString(" EXCEPT ")
+		} else {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(role)
 	}
 }
 
@@ -1648,7 +1662,6 @@ func (q *QualifyClause) FormatSQL(formatter *Formatter) {
 }
 
 func (h *HostClause) FormatSQL(formatter *Formatter) {
-	formatter.WriteString("HOST ")
 	formatter.WriteString(h.HostType)
 	if h.HostValue != nil {
 		formatter.WriteByte(whitespace)
