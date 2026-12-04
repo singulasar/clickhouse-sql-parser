@@ -764,8 +764,16 @@ func (c *ConstraintClause) FormatSQL(formatter *Formatter) {
 	formatter.WriteExpr(c.Expr)
 }
 
+// createKeyword is CREATE, or ATTACH for a statement that was written as ATTACH.
+func createKeyword(isAttach bool) string {
+	if isAttach {
+		return "ATTACH"
+	}
+	return "CREATE"
+}
+
 func (c *CreateDatabase) FormatSQL(formatter *Formatter) {
-	formatter.WriteString("CREATE DATABASE ")
+	formatter.WriteString(createKeyword(c.IsAttach) + " DATABASE ")
 	if c.IfNotExists {
 		formatter.WriteString("IF NOT EXISTS ")
 	}
@@ -785,7 +793,7 @@ func (c *CreateDatabase) FormatSQL(formatter *Formatter) {
 }
 
 func (c *CreateDictionary) FormatSQL(formatter *Formatter) {
-	formatter.WriteString("CREATE ")
+	formatter.WriteString(createKeyword(c.IsAttach) + " ")
 	if c.OrReplace {
 		formatter.WriteString("OR REPLACE ")
 	}
@@ -878,7 +886,7 @@ func (c *CreateLiveView) FormatSQL(formatter *Formatter) {
 }
 
 func (c *CreateMaterializedView) FormatSQL(formatter *Formatter) {
-	formatter.WriteString("CREATE")
+	formatter.WriteString(createKeyword(c.IsAttach))
 	if c.OrReplace {
 		formatter.WriteString(" OR REPLACE")
 	}
@@ -1020,7 +1028,7 @@ func (c *CreateRole) FormatSQL(formatter *Formatter) {
 }
 
 func (c *CreateTable) FormatSQL(formatter *Formatter) {
-	formatter.WriteString("CREATE")
+	formatter.WriteString(createKeyword(c.IsAttach))
 	if c.OrReplace {
 		formatter.WriteString(" OR REPLACE")
 	}
@@ -1130,7 +1138,7 @@ func (c *CreateUser) FormatSQL(formatter *Formatter) {
 }
 
 func (c *CreateView) FormatSQL(formatter *Formatter) {
-	formatter.WriteString("CREATE")
+	formatter.WriteString(createKeyword(c.IsAttach))
 	if c.OrReplace {
 		formatter.WriteString(" OR REPLACE")
 	}

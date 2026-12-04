@@ -21,6 +21,7 @@ type CreateMaterializedView struct {
 	Comment      *StringLiteral
 	Definer      *Ident
 	SQLSecurity  string
+	IsAttach     bool `json:",omitempty"` // true if the statement is ATTACH MATERIALIZED VIEW rather than CREATE MATERIALIZED VIEW
 }
 
 func (c *CreateMaterializedView) Pos() Pos {
@@ -113,6 +114,7 @@ type CreateView struct {
 	TableSchema  *TableSchemaClause
 	Comment      *StringLiteral
 	SubQuery     *SubQuery
+	IsAttach     bool `json:",omitempty"` // true if the statement is ATTACH VIEW rather than CREATE VIEW
 }
 
 func (c *CreateView) Pos() Pos {

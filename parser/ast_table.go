@@ -132,6 +132,7 @@ type CreateDatabase struct {
 	CreatePos    Pos // position of CREATE keyword
 	StatementEnd Pos
 	Name         Expr
+	IsAttach     bool `json:",omitempty"` // true if the statement is ATTACH DATABASE rather than CREATE DATABASE
 	IfNotExists  bool // true if 'IF NOT EXISTS' is specified
 	OnCluster    *ClusterClause
 	Engine       *EngineExpr
@@ -190,6 +191,7 @@ type CreateTable struct {
 	TableFunction *TableFunctionExpr
 	HasTemporary  bool
 	Comment       *StringLiteral
+	IsAttach      bool `json:",omitempty"` // true if the statement is ATTACH TABLE rather than CREATE TABLE
 }
 
 func (c *CreateTable) Pos() Pos {
