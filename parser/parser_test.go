@@ -204,6 +204,11 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE (x",         // Missing closing paren
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE x AS x + 1", // Missing parens around column list
 		"ALTER TABLE foo_mv MODIFY QUERY AS SELECT * FROM baz",        // MODIFY QUERY followed by an invalid query
+		// CREATE USER: IDENTIFIED BY takes a string, NOT IDENTIFIED takes nothing, HOST names its type once per entry, and EXCEPT needs roles
+		"CREATE USER u IDENTIFIED BY x",
+		"CREATE USER u NOT IDENTIFIED BY 'x'",
+		"CREATE USER u HOST NAME 'a', HOST NAME 'b'",
+		"CREATE USER u DEFAULT ROLE EXCEPT r1",
 		// A sorting key is a single expression, so a key over several columns
 		// is written as a tuple. A comma starts the next engine clause in
 		// CREATE TABLE and the next clause in ALTER TABLE.

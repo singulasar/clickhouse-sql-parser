@@ -219,6 +219,9 @@ type DefaultRoleClause struct {
 	DefaultEnd Pos
 	Roles      []*RoleName
 	None       bool
+
+	// Except is the list after EXCEPT, which may follow ALL, NONE or a role list.
+	Except []*RoleName `json:",omitempty"`
 }
 
 func (d *DefaultRoleClause) Pos() Pos {
@@ -233,6 +236,11 @@ func (d *DefaultRoleClause) Accept(visitor ASTVisitor) error {
 	visitor.Enter(d)
 	defer visitor.Leave(d)
 	for _, role := range d.Roles {
+		if err := role.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	for _, role := range d.Except {
 		if err := role.Accept(visitor); err != nil {
 			return err
 		}
@@ -287,6 +295,9 @@ type CreateUser struct {
 	DefaultDbNone   bool
 	Grantees        *GranteesClause
 	Settings        []*RoleSetting
+
+	// Storage is the access storage of IN storage, a name or a string.
+	Storage Expr `json:",omitempty"`
 }
 
 func (c *CreateUser) Pos() Pos {
@@ -336,6 +347,11 @@ func (c *CreateUser) Accept(visitor ASTVisitor) error {
 	}
 	if c.Grantees != nil {
 		if err := c.Grantees.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if c.Storage != nil {
+		if err := c.Storage.Accept(visitor); err != nil {
 			return err
 		}
 	}

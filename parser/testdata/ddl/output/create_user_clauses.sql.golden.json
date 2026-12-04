@@ -1,0 +1,331 @@
+[
+  {
+    "CreatePos": 0,
+    "StatementEnd": 70,
+    "IfNotExists": false,
+    "OrReplace": false,
+    "UserNames": [
+      {
+        "Name": {
+          "Name": "u",
+          "QuoteType": 1,
+          "NamePos": 12,
+          "NameEnd": 13
+        },
+        "Scope": null,
+        "OnCluster": null
+      }
+    ],
+    "Authentication": {
+      "AuthPos": 14,
+      "AuthEnd": 36,
+      "NotIdentified": false,
+      "AuthType": "",
+      "AuthValue": {
+        "LiteralPos": 28,
+        "LiteralEnd": 36,
+        "Literal": "secret"
+      },
+      "LdapServer": null,
+      "KerberosRealm": null,
+      "IsKerberos": false
+    },
+    "ValidUntil": {
+      "LiteralPos": 49,
+      "LiteralEnd": 61,
+      "Literal": "2030-01-01"
+    },
+    "Hosts": [
+      {
+        "HostPos": 62,
+        "HostEnd": 70,
+        "HostType": "ANY",
+        "HostValue": null
+      }
+    ],
+    "DefaultRole": null,
+    "DefaultDatabase": null,
+    "DefaultDbNone": false,
+    "Grantees": null,
+    "Settings": null
+  },
+  {
+    "CreatePos": 72,
+    "StatementEnd": 136,
+    "IfNotExists": false,
+    "OrReplace": false,
+    "UserNames": [
+      {
+        "Name": {
+          "Name": "u",
+          "QuoteType": 1,
+          "NamePos": 84,
+          "NameEnd": 85
+        },
+        "Scope": null,
+        "OnCluster": null
+      }
+    ],
+    "Authentication": null,
+    "ValidUntil": null,
+    "Hosts": [
+      {
+        "HostPos": 86,
+        "HostEnd": 96,
+        "HostType": "LOCAL",
+        "HostValue": null
+      },
+      {
+        "HostPos": 98,
+        "HostEnd": 111,
+        "HostType": "IP",
+        "HostValue": {
+          "LiteralPos": 101,
+          "LiteralEnd": 111,
+          "Literal": "10.0.0.1"
+        }
+      },
+      {
+        "HostPos": 113,
+        "HostEnd": 136,
+        "HostType": "NAME",
+        "HostValue": {
+          "LiteralPos": 118,
+          "LiteralEnd": 136,
+          "Literal": "host.example.com"
+        }
+      }
+    ],
+    "DefaultRole": null,
+    "DefaultDatabase": null,
+    "DefaultDbNone": false,
+    "Grantees": null,
+    "Settings": null
+  },
+  {
+    "CreatePos": 138,
+    "StatementEnd": 182,
+    "IfNotExists": false,
+    "OrReplace": false,
+    "UserNames": [
+      {
+        "Name": {
+          "Name": "u",
+          "QuoteType": 1,
+          "NamePos": 150,
+          "NameEnd": 151
+        },
+        "Scope": null,
+        "OnCluster": null
+      }
+    ],
+    "Authentication": null,
+    "ValidUntil": null,
+    "Hosts": null,
+    "DefaultRole": {
+      "DefaultPos": 152,
+      "DefaultEnd": 182,
+      "Roles": [
+        {
+          "Name": {
+            "Name": "ALL",
+            "QuoteType": 1,
+            "NamePos": 165,
+            "NameEnd": 168
+          },
+          "Scope": null,
+          "OnCluster": null
+        }
+      ],
+      "None": false,
+      "Except": [
+        {
+          "Name": {
+            "Name": "r1",
+            "QuoteType": 1,
+            "NamePos": 176,
+            "NameEnd": 178
+          },
+          "Scope": null,
+          "OnCluster": null
+        },
+        {
+          "Name": {
+            "Name": "r2",
+            "QuoteType": 1,
+            "NamePos": 180,
+            "NameEnd": 182
+          },
+          "Scope": null,
+          "OnCluster": null
+        }
+      ]
+    },
+    "DefaultDatabase": null,
+    "DefaultDbNone": false,
+    "Grantees": null,
+    "Settings": null
+  },
+  {
+    "CreatePos": 184,
+    "StatementEnd": 227,
+    "IfNotExists": false,
+    "OrReplace": false,
+    "UserNames": [
+      {
+        "Name": {
+          "Name": "u",
+          "QuoteType": 1,
+          "NamePos": 196,
+          "NameEnd": 197
+        },
+        "Scope": null,
+        "OnCluster": null
+      }
+    ],
+    "Authentication": null,
+    "ValidUntil": null,
+    "Hosts": null,
+    "DefaultRole": {
+      "DefaultPos": 198,
+      "DefaultEnd": 227,
+      "Roles": [
+        {
+          "Name": {
+            "Name": "r1",
+            "QuoteType": 1,
+            "NamePos": 211,
+            "NameEnd": 213
+          },
+          "Scope": null,
+          "OnCluster": null
+        },
+        {
+          "Name": {
+            "Name": "r2",
+            "QuoteType": 1,
+            "NamePos": 215,
+            "NameEnd": 217
+          },
+          "Scope": null,
+          "OnCluster": null
+        }
+      ],
+      "None": false,
+      "Except": [
+        {
+          "Name": {
+            "Name": "r3",
+            "QuoteType": 1,
+            "NamePos": 225,
+            "NameEnd": 227
+          },
+          "Scope": null,
+          "OnCluster": null
+        }
+      ]
+    },
+    "DefaultDatabase": null,
+    "DefaultDbNone": false,
+    "Grantees": null,
+    "Settings": null
+  },
+  {
+    "CreatePos": 229,
+    "StatementEnd": 272,
+    "IfNotExists": false,
+    "OrReplace": false,
+    "UserNames": [
+      {
+        "Name": {
+          "Name": "u",
+          "QuoteType": 1,
+          "NamePos": 241,
+          "NameEnd": 242
+        },
+        "Scope": null,
+        "OnCluster": null
+      }
+    ],
+    "Authentication": null,
+    "ValidUntil": null,
+    "Hosts": [
+      {
+        "HostPos": 264,
+        "HostEnd": 272,
+        "HostType": "ANY",
+        "HostValue": null
+      }
+    ],
+    "DefaultRole": null,
+    "DefaultDatabase": null,
+    "DefaultDbNone": false,
+    "Grantees": null,
+    "Settings": null,
+    "Storage": {
+      "LiteralPos": 246,
+      "LiteralEnd": 263,
+      "Literal": "local_directory"
+    }
+  },
+  {
+    "CreatePos": 274,
+    "StatementEnd": 340,
+    "IfNotExists": false,
+    "OrReplace": false,
+    "UserNames": [
+      {
+        "Name": {
+          "Name": "u",
+          "QuoteType": 1,
+          "NamePos": 286,
+          "NameEnd": 287
+        },
+        "Scope": null,
+        "OnCluster": null
+      }
+    ],
+    "Authentication": null,
+    "ValidUntil": null,
+    "Hosts": [
+      {
+        "HostPos": 288,
+        "HostEnd": 296,
+        "HostType": "ANY",
+        "HostValue": null
+      }
+    ],
+    "DefaultRole": null,
+    "DefaultDatabase": null,
+    "DefaultDbNone": false,
+    "Grantees": null,
+    "Settings": [
+      {
+        "SettingPairs": [
+          {
+            "Name": {
+              "Name": "max_threads",
+              "QuoteType": 1,
+              "NamePos": 325,
+              "NameEnd": 336
+            },
+            "Operation": "=",
+            "Value": {
+              "NumPos": 339,
+              "NumEnd": 340,
+              "Literal": "1",
+              "Base": 10
+            }
+          }
+        ],
+        "Modifier": null
+      }
+    ],
+    "Storage": {
+      "Name": "local_directory",
+      "QuoteType": 1,
+      "NamePos": 300,
+      "NameEnd": 315
+    }
+  }
+]
