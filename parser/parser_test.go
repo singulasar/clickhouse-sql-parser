@@ -204,6 +204,16 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE (x",         // Missing closing paren
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE x AS x + 1", // Missing parens around column list
 		"ALTER TABLE foo_mv MODIFY QUERY AS SELECT * FROM baz",        // MODIFY QUERY followed by an invalid query
+		// BACKUP and RESTORE: elements are named by kind, TO goes with BACKUP and FROM with RESTORE, the destination is a name or a call, and EXCEPT follows what the element allows
+		"BACKUP t TO Null",
+		"BACKUP TABLE t FROM Null",
+		"RESTORE TABLE t TO Null",
+		"BACKUP TABLE t TO 'x'",
+		"BACKUP TABLE t ON CLUSTER c TO Null ON CLUSTER c",
+		"BACKUP TABLE t EXCEPT TABLES u TO Null",
+		"BACKUP DATABASE d EXCEPT TABLES a, db.b TO Null",
+		"BACKUP ALL EXCEPT TABLES a EXCEPT DATABASES b TO Null",
+		"BACKUP ALL AS e TO Null",
 		// A sorting key is a single expression, so a key over several columns
 		// is written as a tuple. A comma starts the next engine clause in
 		// CREATE TABLE and the next clause in ALTER TABLE.

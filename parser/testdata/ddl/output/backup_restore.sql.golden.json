@@ -1,0 +1,1033 @@
+[
+  {
+    "BackupPos": 0,
+    "StatementEnd": 46,
+    "IsRestore": false,
+    "Elements": [
+      {
+        "ElementPos": 7,
+        "ElementEnd": 25,
+        "Kind": "TABLE",
+        "Name": {
+          "Database": {
+            "Name": "db",
+            "QuoteType": 1,
+            "NamePos": 13,
+            "NameEnd": 15
+          },
+          "Table": {
+            "Name": "t",
+            "QuoteType": 1,
+            "NamePos": 16,
+            "NameEnd": 17
+          }
+        },
+        "NewName": {
+          "Database": {
+            "Name": "db",
+            "QuoteType": 1,
+            "NamePos": 21,
+            "NameEnd": 23
+          },
+          "Table": {
+            "Name": "u",
+            "QuoteType": 1,
+            "NamePos": 24,
+            "NameEnd": 25
+          }
+        },
+        "Partitions": null,
+        "Excepts": null
+      }
+    ],
+    "OnCluster": null,
+    "Destination": {
+      "Name": {
+        "Name": "File",
+        "QuoteType": 1,
+        "NamePos": 29,
+        "NameEnd": 33
+      },
+      "Args": {
+        "LeftParenPos": 33,
+        "RightParenPos": 46,
+        "Args": [
+          {
+            "LiteralPos": 34,
+            "LiteralEnd": 46,
+            "Literal": "backup.zip"
+          }
+        ]
+      }
+    },
+    "Settings": null,
+    "Mode": ""
+  },
+  {
+    "BackupPos": 49,
+    "StatementEnd": 99,
+    "IsRestore": false,
+    "Elements": [
+      {
+        "ElementPos": 56,
+        "ElementEnd": 63,
+        "Kind": "TABLE",
+        "Name": {
+          "Database": null,
+          "Table": {
+            "Name": "t",
+            "QuoteType": 1,
+            "NamePos": 62,
+            "NameEnd": 63
+          }
+        },
+        "NewName": null,
+        "Partitions": null,
+        "Excepts": null
+      },
+      {
+        "ElementPos": 65,
+        "ElementEnd": 72,
+        "Kind": "TABLE",
+        "Name": {
+          "Database": null,
+          "Table": {
+            "Name": "u",
+            "QuoteType": 1,
+            "NamePos": 71,
+            "NameEnd": 72
+          }
+        },
+        "NewName": null,
+        "Partitions": null,
+        "Excepts": null
+      }
+    ],
+    "OnCluster": null,
+    "Destination": {
+      "Name": {
+        "Name": "Disk",
+        "QuoteType": 1,
+        "NamePos": 76,
+        "NameEnd": 80
+      },
+      "Args": {
+        "LeftParenPos": 80,
+        "RightParenPos": 99,
+        "Args": [
+          {
+            "LiteralPos": 81,
+            "LiteralEnd": 90,
+            "Literal": "backups"
+          },
+          {
+            "LiteralPos": 92,
+            "LiteralEnd": 99,
+            "Literal": "b.zip"
+          }
+        ]
+      }
+    },
+    "Settings": null,
+    "Mode": ""
+  },
+  {
+    "BackupPos": 102,
+    "StatementEnd": 156,
+    "IsRestore": false,
+    "Elements": [
+      {
+        "ElementPos": 109,
+        "ElementEnd": 126,
+        "Kind": "TEMPORARY TABLE",
+        "Name": {
+          "Database": null,
+          "Table": {
+            "Name": "t",
+            "QuoteType": 1,
+            "NamePos": 125,
+            "NameEnd": 126
+          }
+        },
+        "NewName": null,
+        "Partitions": null,
+        "Excepts": null
+      },
+      {
+        "ElementPos": 128,
+        "ElementEnd": 134,
+        "Kind": "VIEW",
+        "Name": {
+          "Database": null,
+          "Table": {
+            "Name": "v",
+            "QuoteType": 1,
+            "NamePos": 133,
+            "NameEnd": 134
+          }
+        },
+        "NewName": null,
+        "Partitions": null,
+        "Excepts": null
+      },
+      {
+        "ElementPos": 136,
+        "ElementEnd": 148,
+        "Kind": "DICTIONARY",
+        "Name": {
+          "Database": null,
+          "Table": {
+            "Name": "d",
+            "QuoteType": 1,
+            "NamePos": 147,
+            "NameEnd": 148
+          }
+        },
+        "NewName": null,
+        "Partitions": null,
+        "Excepts": null
+      }
+    ],
+    "OnCluster": null,
+    "Destination": {
+      "Name": "Null",
+      "QuoteType": 1,
+      "NamePos": 152,
+      "NameEnd": 156
+    },
+    "Settings": null,
+    "Mode": ""
+  },
+  {
+    "BackupPos": 158,
+    "StatementEnd": 194,
+    "IsRestore": false,
+    "Elements": [
+      {
+        "ElementPos": 165,
+        "ElementEnd": 186,
+        "Kind": "TABLE",
+        "Name": {
+          "Database": null,
+          "Table": {
+            "Name": "t",
+            "QuoteType": 1,
+            "NamePos": 171,
+            "NameEnd": 172
+          }
+        },
+        "NewName": null,
+        "Partitions": [
+          {
+            "LiteralPos": 183,
+            "LiteralEnd": 186,
+            "Literal": "p"
+          }
+        ],
+        "Excepts": null
+      }
+    ],
+    "OnCluster": null,
+    "Destination": {
+      "Name": "Null",
+      "QuoteType": 1,
+      "NamePos": 190,
+      "NameEnd": 194
+    },
+    "Settings": null,
+    "Mode": ""
+  },
+  {
+    "BackupPos": 196,
+    "StatementEnd": 234,
+    "IsRestore": false,
+    "Elements": [
+      {
+        "ElementPos": 203,
+        "ElementEnd": 226,
+        "Kind": "TABLE",
+        "Name": {
+          "Database": null,
+          "Table": {
+            "Name": "t",
+            "QuoteType": 1,
+            "NamePos": 209,
+            "NameEnd": 210
+          }
+        },
+        "NewName": null,
+        "Partitions": [
+          {
+            "NumPos": 222,
+            "NumEnd": 223,
+            "Literal": "1",
+            "Base": 10
+          },
+          {
+            "NumPos": 225,
+            "NumEnd": 226,
+            "Literal": "2",
+            "Base": 10
+          }
+        ],
+        "Excepts": null
+      }
+    ],
+    "OnCluster": null,
+    "Destination": {
+      "Name": "Null",
+      "QuoteType": 1,
+      "NamePos": 230,
+      "NameEnd": 234
+    },
+    "Settings": null,
+    "Mode": ""
+  },
+  {
+    "BackupPos": 236,
+    "StatementEnd": 285,
+    "IsRestore": false,
+    "Elements": [
+      {
+        "ElementPos": 243,
+        "ElementEnd": 277,
+        "Kind": "DATABASE",
+        "Name": {
+          "Database": null,
+          "Table": {
+            "Name": "d",
+            "QuoteType": 1,
+            "NamePos": 252,
+            "NameEnd": 253
+          }
+        },
+        "NewName": {
+          "Database": null,
+          "Table": {
+            "Name": "e",
+            "QuoteType": 1,
+            "NamePos": 257,
+            "NameEnd": 258
+          }
+        },
+        "Partitions": null,
+        "Excepts": [
+          {
+            "ExceptPos": 259,
+            "ExceptEnd": 277,
+            "Kind": "TABLES",
+            "Names": [
+              {
+                "Database": null,
+                "Table": {
+                  "Name": "t",
+                  "QuoteType": 1,
+                  "NamePos": 273,
+                  "NameEnd": 274
+                }
+              },
+              {
+                "Database": null,
+                "Table": {
+                  "Name": "u",
+                  "QuoteType": 1,
+                  "NamePos": 276,
+                  "NameEnd": 277
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "OnCluster": null,
+    "Destination": {
+      "Name": "Null",
+      "QuoteType": 1,
+      "NamePos": 281,
+      "NameEnd": 285
+    },
+    "Settings": null,
+    "Mode": ""
+  },
+  {
+    "BackupPos": 287,
+    "StatementEnd": 321,
+    "IsRestore": false,
+    "Elements": [
+      {
+        "ElementPos": 294,
+        "ElementEnd": 304,
+        "Kind": "DATABASE",
+        "Name": {
+          "Database": null,
+          "Table": {
+            "Name": "d",
+            "QuoteType": 1,
+            "NamePos": 303,
+            "NameEnd": 304
+          }
+        },
+        "NewName": null,
+        "Partitions": null,
+        "Excepts": null
+      },
+      {
+        "ElementPos": 306,
+        "ElementEnd": 313,
+        "Kind": "TABLE",
+        "Name": {
+          "Database": null,
+          "Table": {
+            "Name": "t",
+            "QuoteType": 1,
+            "NamePos": 312,
+            "NameEnd": 313
+          }
+        },
+        "NewName": null,
+        "Partitions": null,
+        "Excepts": null
+      }
+    ],
+    "OnCluster": null,
+    "Destination": {
+      "Name": "Null",
+      "QuoteType": 1,
+      "NamePos": 317,
+      "NameEnd": 321
+    },
+    "Settings": null,
+    "Mode": ""
+  },
+  {
+    "BackupPos": 323,
+    "StatementEnd": 341,
+    "IsRestore": false,
+    "Elements": [
+      {
+        "ElementPos": 330,
+        "ElementEnd": 333,
+        "Kind": "ALL",
+        "Name": null,
+        "NewName": null,
+        "Partitions": null,
+        "Excepts": null
+      }
+    ],
+    "OnCluster": null,
+    "Destination": {
+      "Name": "Null",
+      "QuoteType": 1,
+      "NamePos": 337,
+      "NameEnd": 341
+    },
+    "Settings": null,
+    "Mode": ""
+  },
+  {
+    "BackupPos": 343,
+    "StatementEnd": 408,
+    "IsRestore": false,
+    "Elements": [
+      {
+        "ElementPos": 350,
+        "ElementEnd": 400,
+        "Kind": "ALL",
+        "Name": null,
+        "NewName": null,
+        "Partitions": null,
+        "Excepts": [
+          {
+            "ExceptPos": 354,
+            "ExceptEnd": 375,
+            "Kind": "DATABASES",
+            "Names": [
+              {
+                "Database": null,
+                "Table": {
+                  "Name": "d",
+                  "QuoteType": 1,
+                  "NamePos": 371,
+                  "NameEnd": 372
+                }
+              },
+              {
+                "Database": null,
+                "Table": {
+                  "Name": "e",
+                  "QuoteType": 1,
+                  "NamePos": 374,
+                  "NameEnd": 375
+                }
+              }
+            ]
+          },
+          {
+            "ExceptPos": 376,
+            "ExceptEnd": 400,
+            "Kind": "TABLES",
+            "Names": [
+              {
+                "Database": {
+                  "Name": "db",
+                  "QuoteType": 1,
+                  "NamePos": 390,
+                  "NameEnd": 392
+                },
+                "Table": {
+                  "Name": "t",
+                  "QuoteType": 1,
+                  "NamePos": 393,
+                  "NameEnd": 394
+                }
+              },
+              {
+                "Database": {
+                  "Name": "db",
+                  "QuoteType": 1,
+                  "NamePos": 396,
+                  "NameEnd": 398
+                },
+                "Table": {
+                  "Name": "u",
+                  "QuoteType": 1,
+                  "NamePos": 399,
+                  "NameEnd": 400
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "OnCluster": null,
+    "Destination": {
+      "Name": "Null",
+      "QuoteType": 1,
+      "NamePos": 404,
+      "NameEnd": 408
+    },
+    "Settings": null,
+    "Mode": ""
+  },
+  {
+    "BackupPos": 410,
+    "StatementEnd": 464,
+    "IsRestore": false,
+    "Elements": [
+      {
+        "ElementPos": 417,
+        "ElementEnd": 456,
+        "Kind": "ALL",
+        "Name": null,
+        "NewName": null,
+        "Partitions": null,
+        "Excepts": [
+          {
+            "ExceptPos": 421,
+            "ExceptEnd": 438,
+            "Kind": "DATABASES",
+            "Names": [
+              {
+                "Database": null,
+                "Table": {
+                  "Name": "d",
+                  "QuoteType": 1,
+                  "NamePos": 437,
+                  "NameEnd": 438
+                }
+              }
+            ]
+          },
+          {
+            "ExceptPos": 439,
+            "ExceptEnd": 456,
+            "Kind": "TABLES",
+            "Names": [
+              {
+                "Database": {
+                  "Name": "db",
+                  "QuoteType": 1,
+                  "NamePos": 452,
+                  "NameEnd": 454
+                },
+                "Table": {
+                  "Name": "t",
+                  "QuoteType": 1,
+                  "NamePos": 455,
+                  "NameEnd": 456
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "OnCluster": null,
+    "Destination": {
+      "Name": "Null",
+      "QuoteType": 1,
+      "NamePos": 460,
+      "NameEnd": 464
+    },
+    "Settings": null,
+    "Mode": ""
+  },
+  {
+    "BackupPos": 466,
+    "StatementEnd": 552,
+    "IsRestore": false,
+    "Elements": [
+      {
+        "ElementPos": 473,
+        "ElementEnd": 480,
+        "Kind": "TABLE",
+        "Name": {
+          "Database": null,
+          "Table": {
+            "Name": "t",
+            "QuoteType": 1,
+            "NamePos": 479,
+            "NameEnd": 480
+          }
+        },
+        "NewName": null,
+        "Partitions": null,
+        "Excepts": null
+      }
+    ],
+    "OnCluster": {
+      "OnPos": 481,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 492,
+        "NameEnd": 502
+      }
+    },
+    "Destination": {
+      "Name": {
+        "Name": "S3",
+        "QuoteType": 1,
+        "NamePos": 506,
+        "NameEnd": 508
+      },
+      "Args": {
+        "LeftParenPos": 508,
+        "RightParenPos": 552,
+        "Args": [
+          {
+            "LiteralPos": 509,
+            "LiteralEnd": 535,
+            "Literal": "https://host/bucket/path"
+          },
+          {
+            "LiteralPos": 537,
+            "LiteralEnd": 542,
+            "Literal": "key"
+          },
+          {
+            "LiteralPos": 544,
+            "LiteralEnd": 552,
+            "Literal": "secret"
+          }
+        ]
+      }
+    },
+    "Settings": null,
+    "Mode": ""
+  },
+  {
+    "BackupPos": 555,
+    "StatementEnd": 639,
+    "IsRestore": false,
+    "Elements": [
+      {
+        "ElementPos": 562,
+        "ElementEnd": 569,
+        "Kind": "TABLE",
+        "Name": {
+          "Database": null,
+          "Table": {
+            "Name": "t",
+            "QuoteType": 1,
+            "NamePos": 568,
+            "NameEnd": 569
+          }
+        },
+        "NewName": null,
+        "Partitions": null,
+        "Excepts": null
+      }
+    ],
+    "OnCluster": null,
+    "Destination": {
+      "Name": "Null",
+      "QuoteType": 1,
+      "NamePos": 573,
+      "NameEnd": 577
+    },
+    "Settings": {
+      "SettingsPos": 578,
+      "ListEnd": 639,
+      "Items": [
+        {
+          "SettingsPos": 587,
+          "Name": {
+            "Name": "async",
+            "QuoteType": 1,
+            "NamePos": 587,
+            "NameEnd": 592
+          },
+          "Expr": {
+            "NumPos": 595,
+            "NumEnd": 596,
+            "Literal": "1",
+            "Base": 10
+          }
+        },
+        {
+          "SettingsPos": 598,
+          "Name": {
+            "Name": "base_backup",
+            "QuoteType": 1,
+            "NamePos": 598,
+            "NameEnd": 609
+          },
+          "Expr": {
+            "Name": {
+              "Name": "Disk",
+              "QuoteType": 1,
+              "NamePos": 612,
+              "NameEnd": 616
+            },
+            "Params": {
+              "LeftParenPos": 616,
+              "RightParenPos": 638,
+              "Items": {
+                "ListPos": 617,
+                "ListEnd": 638,
+                "HasDistinct": false,
+                "Items": [
+                  {
+                    "Expr": {
+                      "LiteralPos": 617,
+                      "LiteralEnd": 626,
+                      "Literal": "backups"
+                    },
+                    "Alias": null
+                  },
+                  {
+                    "Expr": {
+                      "LiteralPos": 628,
+                      "LiteralEnd": 638,
+                      "Literal": "base.zip"
+                    },
+                    "Alias": null
+                  }
+                ]
+              },
+              "ColumnArgList": null
+            }
+          }
+        }
+      ]
+    },
+    "Mode": ""
+  },
+  {
+    "BackupPos": 641,
+    "StatementEnd": 669,
+    "IsRestore": false,
+    "Elements": [
+      {
+        "ElementPos": 648,
+        "ElementEnd": 655,
+        "Kind": "TABLE",
+        "Name": {
+          "Database": null,
+          "Table": {
+            "Name": "t",
+            "QuoteType": 1,
+            "NamePos": 654,
+            "NameEnd": 655
+          }
+        },
+        "NewName": null,
+        "Partitions": null,
+        "Excepts": null
+      }
+    ],
+    "OnCluster": null,
+    "Destination": {
+      "Name": "Null",
+      "QuoteType": 1,
+      "NamePos": 659,
+      "NameEnd": 663
+    },
+    "Settings": null,
+    "Mode": "ASYNC"
+  },
+  {
+    "BackupPos": 671,
+    "StatementEnd": 729,
+    "IsRestore": false,
+    "Elements": [
+      {
+        "ElementPos": 678,
+        "ElementEnd": 685,
+        "Kind": "TABLE",
+        "Name": {
+          "Database": null,
+          "Table": {
+            "Name": "t",
+            "QuoteType": 1,
+            "NamePos": 684,
+            "NameEnd": 685
+          }
+        },
+        "NewName": null,
+        "Partitions": null,
+        "Excepts": null
+      }
+    ],
+    "OnCluster": null,
+    "Destination": {
+      "Name": "Null",
+      "QuoteType": 1,
+      "NamePos": 689,
+      "NameEnd": 693
+    },
+    "Settings": {
+      "SettingsPos": 694,
+      "ListEnd": 724,
+      "Items": [
+        {
+          "SettingsPos": 703,
+          "Name": {
+            "Name": "compression_level",
+            "QuoteType": 1,
+            "NamePos": 703,
+            "NameEnd": 720
+          },
+          "Expr": {
+            "NumPos": 723,
+            "NumEnd": 724,
+            "Literal": "3",
+            "Base": 10
+          }
+        }
+      ]
+    },
+    "Mode": "SYNC"
+  },
+  {
+    "BackupPos": 731,
+    "StatementEnd": 767,
+    "IsRestore": false,
+    "Elements": [
+      {
+        "ElementPos": 738,
+        "ElementEnd": 745,
+        "Kind": "TABLE",
+        "Name": {
+          "Database": null,
+          "Table": {
+            "Name": "t",
+            "QuoteType": 1,
+            "NamePos": 744,
+            "NameEnd": 745
+          }
+        },
+        "NewName": null,
+        "Partitions": null,
+        "Excepts": null
+      }
+    ],
+    "OnCluster": null,
+    "Destination": {
+      "Name": "backup_destination",
+      "QuoteType": 1,
+      "NamePos": 749,
+      "NameEnd": 767
+    },
+    "Settings": null,
+    "Mode": ""
+  },
+  {
+    "BackupPos": 769,
+    "StatementEnd": 818,
+    "IsRestore": true,
+    "Elements": [
+      {
+        "ElementPos": 777,
+        "ElementEnd": 789,
+        "Kind": "TABLE",
+        "Name": {
+          "Database": null,
+          "Table": {
+            "Name": "t",
+            "QuoteType": 1,
+            "NamePos": 783,
+            "NameEnd": 784
+          }
+        },
+        "NewName": {
+          "Database": null,
+          "Table": {
+            "Name": "u",
+            "QuoteType": 1,
+            "NamePos": 788,
+            "NameEnd": 789
+          }
+        },
+        "Partitions": null,
+        "Excepts": null
+      }
+    ],
+    "OnCluster": null,
+    "Destination": {
+      "Name": {
+        "Name": "Disk",
+        "QuoteType": 1,
+        "NamePos": 795,
+        "NameEnd": 799
+      },
+      "Args": {
+        "LeftParenPos": 799,
+        "RightParenPos": 818,
+        "Args": [
+          {
+            "LiteralPos": 800,
+            "LiteralEnd": 809,
+            "Literal": "backups"
+          },
+          {
+            "LiteralPos": 811,
+            "LiteralEnd": 818,
+            "Literal": "b.zip"
+          }
+        ]
+      }
+    },
+    "Settings": null,
+    "Mode": ""
+  },
+  {
+    "BackupPos": 821,
+    "StatementEnd": 904,
+    "IsRestore": true,
+    "Elements": [
+      {
+        "ElementPos": 829,
+        "ElementEnd": 844,
+        "Kind": "DATABASE",
+        "Name": {
+          "Database": null,
+          "Table": {
+            "Name": "d",
+            "QuoteType": 1,
+            "NamePos": 838,
+            "NameEnd": 839
+          }
+        },
+        "NewName": {
+          "Database": null,
+          "Table": {
+            "Name": "e",
+            "QuoteType": 1,
+            "NamePos": 843,
+            "NameEnd": 844
+          }
+        },
+        "Partitions": null,
+        "Excepts": null
+      }
+    ],
+    "OnCluster": null,
+    "Destination": {
+      "Name": {
+        "Name": "File",
+        "QuoteType": 1,
+        "NamePos": 850,
+        "NameEnd": 854
+      },
+      "Args": {
+        "LeftParenPos": 854,
+        "RightParenPos": 867,
+        "Args": [
+          {
+            "LiteralPos": 855,
+            "LiteralEnd": 867,
+            "Literal": "backup.zip"
+          }
+        ]
+      }
+    },
+    "Settings": {
+      "SettingsPos": 869,
+      "ListEnd": 904,
+      "Items": [
+        {
+          "SettingsPos": 878,
+          "Name": {
+            "Name": "allow_non_empty_tables",
+            "QuoteType": 1,
+            "NamePos": 878,
+            "NameEnd": 900
+          },
+          "Expr": {
+            "NumPos": 903,
+            "NumEnd": 904,
+            "Literal": "1",
+            "Base": 10
+          }
+        }
+      ]
+    },
+    "Mode": ""
+  },
+  {
+    "BackupPos": 906,
+    "StatementEnd": 952,
+    "IsRestore": true,
+    "Elements": [
+      {
+        "ElementPos": 914,
+        "ElementEnd": 936,
+        "Kind": "ALL",
+        "Name": null,
+        "NewName": null,
+        "Partitions": null,
+        "Excepts": [
+          {
+            "ExceptPos": 918,
+            "ExceptEnd": 936,
+            "Kind": "DATABASES",
+            "Names": [
+              {
+                "Database": null,
+                "Table": {
+                  "Name": "d",
+                  "QuoteType": 1,
+                  "NamePos": 935,
+                  "NameEnd": 936
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "OnCluster": null,
+    "Destination": {
+      "Name": "Null",
+      "QuoteType": 1,
+      "NamePos": 942,
+      "NameEnd": 946
+    },
+    "Settings": null,
+    "Mode": "ASYNC"
+  }
+]
