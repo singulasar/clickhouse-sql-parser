@@ -279,10 +279,12 @@ func (d *DestinationClause) Accept(visitor ASTVisitor) error {
 	return visitor.VisitDestinationExpr(d)
 }
 
+// ConstraintClause is CONSTRAINT name CHECK expr, or CONSTRAINT name ASSUME expr when IsAssume is set.
 type ConstraintClause struct {
 	ConstraintPos Pos
 	Constraint    *Ident
 	Expr          Expr
+	IsAssume      bool `json:",omitempty"`
 }
 
 func (c *ConstraintClause) Pos() Pos {
