@@ -20,6 +20,7 @@ const (
 	KeywordAst          = "AST"
 	KeywordAsync        = "ASYNC"
 	KeywordAttach       = "ATTACH"
+	KeywordBegin        = "BEGIN"
 	KeywordBetween      = "BETWEEN"
 	KeywordBoth         = "BOTH"
 	KeywordBy           = "BY"
@@ -35,6 +36,7 @@ const (
 	KeywordColumn       = "COLUMN"
 	KeywordColumns      = "COLUMNS"
 	KeywordComment      = "COMMENT"
+	KeywordCommit       = "COMMIT"
 	KeywordCompiled     = "COMPILED"
 	KeywordConfig       = "CONFIG"
 	KeywordConstraint   = "CONSTRAINT"
@@ -201,6 +203,7 @@ const (
 	KeywordRestart      = "RESTART"
 	KeywordRight        = "RIGHT"
 	KeywordRole         = "ROLE"
+	KeywordRollback     = "ROLLBACK"
 	KeywordRollup       = "ROLLUP"
 	KeywordRow          = "ROW"
 	KeywordRows         = "ROWS"
@@ -217,6 +220,7 @@ const (
 	KeywordShow         = "SHOW"
 	KeywordShutdown     = "SHUTDOWN"
 	KeywordSkip         = "SKIP"
+	KeywordSnapshot     = "SNAPSHOT"
 	KeywordSource       = "SOURCE"
 	KeywordStart        = "START"
 	KeywordStaleness    = "STALENESS"
@@ -238,6 +242,7 @@ const (
 	KeywordTop          = "TOP"
 	KeywordTotals       = "TOTALS"
 	KeywordTrailing     = "TRAILING"
+	KeywordTransaction  = "TRANSACTION"
 	KeywordTrim         = "TRIM"
 	KeywordTrue         = "TRUE"
 	KeywordTruncate     = "TRUNCATE"
@@ -356,6 +361,7 @@ var keywords = NewSet(
 	KeywordAst,
 	KeywordAsync,
 	KeywordAttach,
+	KeywordBegin,
 	KeywordBetween,
 	KeywordBoth,
 	KeywordBy,
@@ -371,6 +377,7 @@ var keywords = NewSet(
 	KeywordColumn,
 	KeywordColumns,
 	KeywordComment,
+	KeywordCommit,
 	KeywordCompiled,
 	KeywordConfig,
 	KeywordConstraint,
@@ -538,6 +545,7 @@ var keywords = NewSet(
 	KeywordRestart,
 	KeywordRight,
 	KeywordRole,
+	KeywordRollback,
 	KeywordRollup,
 	KeywordRow,
 	KeywordRows,
@@ -554,6 +562,7 @@ var keywords = NewSet(
 	KeywordShow,
 	KeywordShutdown,
 	KeywordSkip,
+	KeywordSnapshot,
 	KeywordSource,
 	KeywordStart,
 	KeywordStaleness,
@@ -575,6 +584,7 @@ var keywords = NewSet(
 	KeywordTop,
 	KeywordTotals,
 	KeywordTrailing,
+	KeywordTransaction,
 	KeywordTrim,
 	KeywordTrue,
 	KeywordTruncate,

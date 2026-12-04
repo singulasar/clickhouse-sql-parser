@@ -19,6 +19,51 @@ func (p *Parser) parseSetStmt(pos Pos) (*SetStmt, error) {
 	}, nil
 }
 
+func (p *Parser) parseTransactionControlStmt(pos Pos) (*TransactionControlStmt, error) {
+	statementEnd := p.End()
+	var action string
+	var snapshot *NumberLiteral
+
+	switch {
+	case p.matchOneOfKeywords(KeywordBegin, KeywordStart):
+		action = strings.ToUpper(p.current().String) + " " + KeywordTransaction
+		_ = p.lexer.consumeToken()
+		statementEnd = p.End()
+		if err := p.expectKeyword(KeywordTransaction); err != nil {
+			return nil, err
+		}
+	case p.matchOneOfKeywords(KeywordCommit, KeywordRollback):
+		action = strings.ToUpper(p.current().String)
+		_ = p.lexer.consumeToken()
+	case p.matchKeyword(KeywordSet):
+		action = KeywordSet + " " + KeywordTransaction + " " + KeywordSnapshot
+		_ = p.lexer.consumeToken()
+		if err := p.expectKeyword(KeywordTransaction); err != nil {
+			return nil, err
+		}
+		if err := p.expectKeyword(KeywordSnapshot); err != nil {
+			return nil, err
+		}
+		if !p.matchTokenKind(TokenKindInt) {
+			return nil, fmt.Errorf("expected <int>, but got %q", p.currentTokenKind())
+		}
+		var err error
+		if snapshot, err = p.parseNumber(p.Pos()); err != nil {
+			return nil, err
+		}
+		statementEnd = snapshot.End()
+	default:
+		return nil, fmt.Errorf("expected BEGIN, START, COMMIT, ROLLBACK or SET, got %s", p.currentTokenKind())
+	}
+
+	return &TransactionControlStmt{
+		TransactionControlPos: pos,
+		StatementEnd:          statementEnd,
+		Action:                action,
+		Snapshot:              snapshot,
+	}, nil
+}
+
 func (p *Parser) parseSettingsStmt(pos Pos) (*SetStmt, error) {
 	if err := p.expectKeyword(KeywordSettings); err != nil {
 		return nil, err

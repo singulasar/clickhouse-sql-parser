@@ -180,6 +180,7 @@ type ASTVisitor interface {
 	VisitUseExpr(expr *UseStmt) error
 	VisitCTEExpr(expr *CTEStmt) error
 	VisitSetExpr(expr *SetStmt) error
+	VisitTransactionControlExpr(expr *TransactionControlStmt) error
 	VisitFormatExpr(expr *FormatClause) error
 	VisitOptimizeExpr(expr *OptimizeStmt) error
 	VisitDeduplicateExpr(expr *DeduplicateClause) error
@@ -1466,6 +1467,13 @@ func (v *DefaultASTVisitor) VisitCTEExpr(expr *CTEStmt) error {
 }
 
 func (v *DefaultASTVisitor) VisitSetExpr(expr *SetStmt) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitTransactionControlExpr(expr *TransactionControlStmt) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}

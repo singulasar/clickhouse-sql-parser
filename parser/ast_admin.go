@@ -155,6 +155,34 @@ func (s *SetStmt) Accept(visitor ASTVisitor) error {
 	return visitor.VisitSetExpr(s)
 }
 
+// TransactionControlStmt is BEGIN TRANSACTION, START TRANSACTION, COMMIT, ROLLBACK or SET TRANSACTION SNAPSHOT n.
+// Action holds the upper-cased keywords, and Snapshot is set only for SET TRANSACTION SNAPSHOT.
+type TransactionControlStmt struct {
+	TransactionControlPos Pos
+	StatementEnd          Pos
+	Action                string
+	Snapshot              *NumberLiteral
+}
+
+func (t *TransactionControlStmt) Pos() Pos {
+	return t.TransactionControlPos
+}
+
+func (t *TransactionControlStmt) End() Pos {
+	return t.StatementEnd
+}
+
+func (t *TransactionControlStmt) Accept(visitor ASTVisitor) error {
+	visitor.Enter(t)
+	defer visitor.Leave(t)
+	if t.Snapshot != nil {
+		if err := t.Snapshot.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	return visitor.VisitTransactionControlExpr(t)
+}
+
 type OptimizeStmt struct {
 	OptimizePos  Pos
 	StatementEnd Pos

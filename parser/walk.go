@@ -572,6 +572,10 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Database, fn) {
 			return false
 		}
+	case *TransactionControlStmt:
+		if !Walk(n.Snapshot, fn) {
+			return false
+		}
 	case *SetStmt:
 		if !Walk(n.Settings, fn) {
 			return false

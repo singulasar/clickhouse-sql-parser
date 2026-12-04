@@ -1697,6 +1697,9 @@ func (p *Parser) parseStmt(pos Pos) (Expr, error) {
 		expr, err = p.parseInsertStmt(p.Pos())
 	case p.matchKeyword(KeywordUse):
 		expr, err = p.parseUseStmt(pos)
+	case p.matchOneOfKeywords(KeywordBegin, KeywordStart, KeywordCommit, KeywordRollback),
+		p.matchKeyword(KeywordSet) && p.peekKeyword(KeywordTransaction):
+		expr, err = p.parseTransactionControlStmt(pos)
 	case p.matchKeyword(KeywordSet):
 		expr, err = p.parseSetStmt(pos)
 	case p.matchKeyword(KeywordSettings):
