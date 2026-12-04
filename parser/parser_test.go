@@ -204,6 +204,9 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE (x",         // Missing closing paren
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE x AS x + 1", // Missing parens around column list
 		"ALTER TABLE foo_mv MODIFY QUERY AS SELECT * FROM baz",        // MODIFY QUERY followed by an invalid query
+		// ON CLUSTER comes last in EXCHANGE and UNDROP, after the UUID
+		"EXCHANGE TABLES a ON CLUSTER c AND b",
+		"UNDROP TABLE t ON CLUSTER c UUID '61f0c404-5cb3-11e7-907b-a6006ad3dba0'",
 		// A sorting key is a single expression, so a key over several columns
 		// is written as a tuple. A comma starts the next engine clause in
 		// CREATE TABLE and the next clause in ALTER TABLE.
