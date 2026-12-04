@@ -156,6 +156,72 @@ func (p *BinaryOperation) writeOperatorPrefix(formatter *Formatter) {
 	}
 }
 
+func (b *BackupElement) FormatSQL(formatter *Formatter) {
+	formatter.WriteString(b.Kind)
+	if b.Name != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(b.Name)
+	}
+	if b.NewName != nil {
+		formatter.WriteString(" AS ")
+		formatter.WriteExpr(b.NewName)
+	}
+	for i, partition := range b.Partitions {
+		if i == 0 {
+			formatter.WriteString(" PARTITIONS ")
+		} else {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(partition)
+	}
+	for _, except := range b.Excepts {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(except)
+	}
+}
+
+func (b *BackupExcept) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("EXCEPT " + b.Kind + " ")
+	for i, name := range b.Names {
+		if i > 0 {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(name)
+	}
+}
+
+func (b *BackupStmt) FormatSQL(formatter *Formatter) {
+	if b.IsRestore {
+		formatter.WriteString("RESTORE ")
+	} else {
+		formatter.WriteString("BACKUP ")
+	}
+	for i, element := range b.Elements {
+		if i > 0 {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(element)
+	}
+	if b.OnCluster != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(b.OnCluster)
+	}
+	if b.IsRestore {
+		formatter.WriteString(" FROM ")
+	} else {
+		formatter.WriteString(" TO ")
+	}
+	formatter.WriteExpr(b.Destination)
+	if b.Settings != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(b.Settings)
+	}
+	if b.Mode != "" {
+		formatter.WriteByte(whitespace)
+		formatter.WriteString(b.Mode)
+	}
+}
+
 func (p *BinaryOperation) FormatSQL(formatter *Formatter) {
 	if p.isLogicalOp() && formatter.mode == FormatModeBeautify {
 		p.writeLogicalOperand(formatter, p.LeftExpr)

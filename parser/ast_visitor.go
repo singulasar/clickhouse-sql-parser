@@ -198,6 +198,9 @@ type ASTVisitor interface {
 	VisitValuesExpr(expr *AssignmentValues) error
 	VisitInsertExpr(expr *InsertStmt) error
 	VisitCheckExpr(expr *CheckStmt) error
+	VisitBackupStmt(expr *BackupStmt) error
+	VisitBackupElement(expr *BackupElement) error
+	VisitBackupExcept(expr *BackupExcept) error
 	VisitUnaryExpr(expr *UnaryExpr) error
 	VisitRenameStmt(expr *RenameStmt) error
 	VisitExplainExpr(expr *ExplainStmt) error
@@ -1593,6 +1596,27 @@ func (v *DefaultASTVisitor) VisitInsertExpr(expr *InsertStmt) error {
 }
 
 func (v *DefaultASTVisitor) VisitCheckExpr(expr *CheckStmt) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitBackupStmt(expr *BackupStmt) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitBackupElement(expr *BackupElement) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitBackupExcept(expr *BackupExcept) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}
