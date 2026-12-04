@@ -626,11 +626,23 @@ func (c *CastExpr) FormatSQL(formatter *Formatter) {
 }
 
 func (c *CheckStmt) FormatSQL(formatter *Formatter) {
-	formatter.WriteString("CHECK TABLE ")
-	formatter.WriteExpr(c.Table)
+	if c.AllTables {
+		formatter.WriteString("CHECK ALL TABLES")
+	} else {
+		formatter.WriteString("CHECK TABLE ")
+		formatter.WriteExpr(c.Table)
+	}
 	if c.Partition != nil {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(c.Partition)
+	}
+	if c.Part != nil {
+		formatter.WriteString(" PART ")
+		formatter.WriteExpr(c.Part)
+	}
+	if c.Settings != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(c.Settings)
 	}
 }
 

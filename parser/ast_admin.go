@@ -381,10 +381,16 @@ func (s *SystemDropExpr) Accept(visitor ASTVisitor) error {
 	return visitor.VisitSystemDropExpr(s)
 }
 
+// CheckStmt is CHECK TABLE table [PARTITION partition | PART 'name'] [SETTINGS ...], or CHECK ALL TABLES [SETTINGS ...]
+// when AllTables is set, which has no Table.
 type CheckStmt struct {
-	CheckPos  Pos
-	Table     *TableIdentifier
-	Partition *PartitionClause
+	CheckPos     Pos
+	Table        *TableIdentifier
+	Partition    *PartitionClause
+	StatementEnd Pos
+	AllTables    bool            `json:",omitempty"`
+	Part         *StringLiteral  `json:",omitempty"`
+	Settings     *SettingsClause `json:",omitempty"`
 }
 
 func (c *CheckStmt) Pos() Pos {
@@ -392,20 +398,30 @@ func (c *CheckStmt) Pos() Pos {
 }
 
 func (c *CheckStmt) End() Pos {
-	if c.Partition == nil {
-		return c.Table.End()
-	}
-	return c.Partition.End()
+	return c.StatementEnd
+
 }
 
 func (c *CheckStmt) Accept(visitor ASTVisitor) error {
 	visitor.Enter(c)
 	defer visitor.Leave(c)
-	if err := c.Table.Accept(visitor); err != nil {
-		return err
+	if c.Table != nil {
+		if err := c.Table.Accept(visitor); err != nil {
+			return err
+		}
 	}
 	if c.Partition != nil {
 		if err := c.Partition.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if c.Part != nil {
+		if err := c.Part.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if c.Settings != nil {
+		if err := c.Settings.Accept(visitor); err != nil {
 			return err
 		}
 	}

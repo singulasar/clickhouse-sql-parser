@@ -363,22 +363,49 @@ func (p *Parser) parseCheckStmt(pos Pos) (*CheckStmt, error) {
 	if err := p.expectKeyword(KeywordCheck); err != nil {
 		return nil, err
 	}
-	if err := p.expectKeyword(KeywordTable); err != nil {
-		return nil, err
+
+	stmt := &CheckStmt{CheckPos: pos}
+	if p.tryConsumeKeywords(KeywordAll) {
+		stmt.AllTables = true
+		stmt.StatementEnd = p.End()
+		if err := p.expectKeyword(KeywordTables); err != nil {
+			return nil, err
+		}
+	} else {
+		if err := p.expectKeyword(KeywordTable); err != nil {
+			return nil, err
+		}
+		table, err := p.parseTableIdentifier(p.Pos())
+		if err != nil {
+			return nil, err
+		}
+		stmt.Table = table
+		stmt.StatementEnd = table.End()
+
+		partition, err := p.tryParsePartitionClause(p.Pos())
+		if err != nil {
+			return nil, err
+		}
+		stmt.Partition = partition
+		if partition != nil {
+			stmt.StatementEnd = partition.End()
+		} else if p.tryConsumeKeywords(KeywordPart) {
+			if stmt.Part, err = p.parseString(p.Pos()); err != nil {
+				return nil, err
+			}
+			stmt.StatementEnd = stmt.Part.End()
+		}
 	}
-	table, err := p.parseTableIdentifier(p.Pos())
+
+	settings, err := p.tryParseSettingsClause(p.Pos())
 	if err != nil {
 		return nil, err
 	}
-	partition, err := p.tryParsePartitionClause(p.Pos())
-	if err != nil {
-		return nil, err
+	if settings != nil {
+		stmt.Settings = settings
+		stmt.StatementEnd = settings.End()
 	}
-	return &CheckStmt{
-		CheckPos:  pos,
-		Table:     table,
-		Partition: partition,
-	}, nil
+	return stmt, nil
 }
 
 func (p *Parser) parseRoleName(_ Pos) (*RoleName, error) {
