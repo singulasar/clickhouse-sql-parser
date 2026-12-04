@@ -1052,7 +1052,49 @@ func Walk(node Expr, fn WalkFunc) bool {
 			return false
 		}
 	case *AlterTableDelete:
+		if !Walk(n.Partition, fn) {
+			return false
+		}
 		if !Walk(n.WhereClause, fn) {
+			return false
+		}
+	case *AlterTableFetch:
+		if !Walk(n.Partition, fn) {
+			return false
+		}
+		if !Walk(n.Part, fn) {
+			return false
+		}
+		if !Walk(n.From, fn) {
+			return false
+		}
+	case *AlterTableMove:
+		if !Walk(n.Partition, fn) {
+			return false
+		}
+		if !Walk(n.Part, fn) {
+			return false
+		}
+		if !Walk(n.Target, fn) {
+			return false
+		}
+	case *AlterTableForgetPartition:
+		if !Walk(n.Partition, fn) {
+			return false
+		}
+	case *AlterTableApplyDeletedMask:
+		if !Walk(n.Partition, fn) {
+			return false
+		}
+	case *AlterTableMaterializeTTL:
+		if !Walk(n.Partition, fn) {
+			return false
+		}
+	case *AlterTableMaterializeColumn:
+		if !Walk(n.ColumnName, fn) {
+			return false
+		}
+		if !Walk(n.Partition, fn) {
 			return false
 		}
 	case *AlterTableUpdate:

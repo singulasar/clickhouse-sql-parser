@@ -35,6 +35,12 @@ type ASTVisitor interface {
 	VisitAlterTableReplacePartition(expr *AlterTableReplacePartition) error
 	VisitAlterTableDelete(expr *AlterTableDelete) error
 	VisitAlterTableUpdate(expr *AlterTableUpdate) error
+	VisitAlterTableFetch(expr *AlterTableFetch) error
+	VisitAlterTableMove(expr *AlterTableMove) error
+	VisitAlterTableForgetPartition(expr *AlterTableForgetPartition) error
+	VisitAlterTableApplyDeletedMask(expr *AlterTableApplyDeletedMask) error
+	VisitAlterTableMaterializeTTL(expr *AlterTableMaterializeTTL) error
+	VisitAlterTableMaterializeColumn(expr *AlterTableMaterializeColumn) error
 	VisitUpdateAssignment(expr *UpdateAssignment) error
 	VisitRemovePropertyType(expr *RemovePropertyType) error
 	VisitTableIndex(expr *TableIndex) error
@@ -458,6 +464,48 @@ func (v *DefaultASTVisitor) VisitAlterTableDelete(expr *AlterTableDelete) error 
 }
 
 func (v *DefaultASTVisitor) VisitAlterTableUpdate(expr *AlterTableUpdate) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitAlterTableFetch(expr *AlterTableFetch) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitAlterTableMove(expr *AlterTableMove) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitAlterTableForgetPartition(expr *AlterTableForgetPartition) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitAlterTableApplyDeletedMask(expr *AlterTableApplyDeletedMask) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitAlterTableMaterializeTTL(expr *AlterTableMaterializeTTL) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitAlterTableMaterializeColumn(expr *AlterTableMaterializeColumn) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}
