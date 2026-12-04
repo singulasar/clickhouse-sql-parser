@@ -159,3 +159,15 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestCreateViewAndDatabaseEnd(t *testing.T) {
+	for _, sql := range []string{
+		"CREATE VIEW v DEFINER = u SQL SECURITY INVOKER AS SELECT 1",
+		"CREATE DATABASE d UUID '61f0c404-5cb3-11e7-907b-a6006ad3dba0'",
+		"CREATE DATABASE d ENGINE = Atomic COMMENT 'x'",
+		"CREATE DATABASE d SETTINGS max_threads = 2",
+		"CREATE DATABASE d ENGINE = Atomic COMMENT 'x' SETTINGS max_threads = 2",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}

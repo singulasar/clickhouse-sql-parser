@@ -113,6 +113,10 @@ type CreateView struct {
 	TableSchema  *TableSchemaClause
 	Comment      *StringLiteral
 	SubQuery     *SubQuery
+
+	// Definer is DEFINER = user, and SQLSecurity is the DEFINER, INVOKER or NONE of SQL SECURITY.
+	Definer     *Ident `json:",omitempty"`
+	SQLSecurity string `json:",omitempty"`
 }
 
 func (c *CreateView) Pos() Pos {
@@ -140,6 +144,11 @@ func (c *CreateView) Accept(visitor ASTVisitor) error {
 	}
 	if c.OnCluster != nil {
 		if err := c.OnCluster.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if c.Definer != nil {
+		if err := c.Definer.Accept(visitor); err != nil {
 			return err
 		}
 	}

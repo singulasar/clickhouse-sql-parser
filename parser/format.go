@@ -770,6 +770,10 @@ func (c *CreateDatabase) FormatSQL(formatter *Formatter) {
 		formatter.WriteString("IF NOT EXISTS ")
 	}
 	formatter.WriteExpr(c.Name)
+	if c.UUID != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(c.UUID)
+	}
 	if c.OnCluster != nil {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(c.OnCluster)
@@ -781,6 +785,10 @@ func (c *CreateDatabase) FormatSQL(formatter *Formatter) {
 	if c.Comment != nil {
 		formatter.WriteString(" COMMENT ")
 		formatter.WriteExpr(c.Comment)
+	}
+	if c.Settings != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(c.Settings)
 	}
 }
 
@@ -1154,6 +1162,13 @@ func (c *CreateView) FormatSQL(formatter *Formatter) {
 		formatter.WriteExpr(c.TableSchema)
 	}
 
+	if c.Definer != nil {
+		formatter.WriteString(" DEFINER = ")
+		formatter.WriteExpr(c.Definer)
+	}
+	if c.SQLSecurity != "" {
+		formatter.WriteString(" SQL SECURITY " + c.SQLSecurity)
+	}
 	if c.Comment != nil {
 		formatter.WriteString(" COMMENT ")
 		formatter.WriteExpr(c.Comment)

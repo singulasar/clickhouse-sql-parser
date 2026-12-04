@@ -627,6 +627,9 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Name, fn) {
 			return false
 		}
+		if !Walk(n.UUID, fn) {
+			return false
+		}
 		if !Walk(n.OnCluster, fn) {
 			return false
 		}
@@ -634,6 +637,9 @@ func Walk(node Expr, fn WalkFunc) bool {
 			return false
 		}
 		if !Walk(n.Comment, fn) {
+			return false
+		}
+		if !Walk(n.Settings, fn) {
 			return false
 		}
 	case *CreateTable:
@@ -669,6 +675,9 @@ func Walk(node Expr, fn WalkFunc) bool {
 			return false
 		}
 		if !Walk(n.OnCluster, fn) {
+			return false
+		}
+		if !Walk(n.Definer, fn) {
 			return false
 		}
 		if !Walk(n.TableSchema, fn) {

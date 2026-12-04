@@ -114,6 +114,13 @@ func (p *Parser) parseCreateDatabase(pos Pos) (*CreateDatabase, error) {
 		return nil, err
 	}
 	StatementEnd := name.End()
+	uuid, err := p.tryParseUUID()
+	if err != nil {
+		return nil, err
+	}
+	if uuid != nil {
+		StatementEnd = uuid.End()
+	}
 	onCluster, err := p.tryParseClusterClause(p.Pos())
 	if err != nil {
 		return nil, err
@@ -132,6 +139,16 @@ func (p *Parser) parseCreateDatabase(pos Pos) (*CreateDatabase, error) {
 	if err != nil {
 		return nil, err
 	}
+	if commentExpr != nil {
+		StatementEnd = commentExpr.End()
+	}
+	settings, err := p.tryParseSettingsClause(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	if settings != nil {
+		StatementEnd = settings.End()
+	}
 	return &CreateDatabase{
 		CreatePos:    pos,
 		StatementEnd: StatementEnd,
@@ -140,6 +157,8 @@ func (p *Parser) parseCreateDatabase(pos Pos) (*CreateDatabase, error) {
 		OnCluster:    onCluster,
 		Engine:       engineExpr,
 		Comment:      commentExpr,
+		UUID:         uuid,
+		Settings:     settings,
 	}, nil
 }
 
