@@ -27,6 +27,7 @@ const (
 	KeywordCase         = "CASE"
 	KeywordCast         = "CAST"
 	KeywordCheck        = "CHECK"
+	KeywordCleanup      = "CLEANUP"
 	KeywordClear        = "CLEAR"
 	KeywordCluster      = "CLUSTER"
 	KeywordCodec        = "CODEC"
@@ -64,6 +65,7 @@ const (
 	KeywordDistributed  = "DISTRIBUTED"
 	KeywordDrop         = "DROP"
 	KeywordDNS          = "DNS"
+	KeywordDry          = "DRY"
 	KeywordElse         = "ELSE"
 	KeywordEmbedded     = "EMBEDDED"
 	KeywordEmpty        = "EMPTY"
@@ -168,6 +170,7 @@ const (
 	KeywordOverlay      = "OVERLAY"
 	KeywordOverlayUTF8  = "OVERLAYUTF8"
 	KeywordPartition    = "PARTITION"
+	KeywordParts        = "PARTS"
 	KeywordPlacing      = "PLACING"
 	KeywordPipeline     = "PIPELINE"
 	KeywordPolicy       = "POLICY"
@@ -204,6 +207,7 @@ const (
 	KeywordRollup       = "ROLLUP"
 	KeywordRow          = "ROW"
 	KeywordRows         = "ROWS"
+	KeywordRun          = "RUN"
 	KeywordSample       = "SAMPLE"
 	KeywordSecond       = "SECOND"
 	KeywordSelect       = "SELECT"
@@ -363,6 +367,7 @@ var keywords = NewSet(
 	KeywordCase,
 	KeywordCast,
 	KeywordCheck,
+	KeywordCleanup,
 	KeywordClear,
 	KeywordCluster,
 	KeywordCodec,
@@ -401,6 +406,7 @@ var keywords = NewSet(
 	KeywordDistributed,
 	KeywordDrop,
 	KeywordDNS,
+	KeywordDry,
 	KeywordElse,
 	KeywordEnd,
 	KeywordEngine,
@@ -505,6 +511,7 @@ var keywords = NewSet(
 	KeywordOverlay,
 	KeywordOverlayUTF8,
 	KeywordPartition,
+	KeywordParts,
 	KeywordPipeline,
 	KeywordPlacing,
 	KeywordPolicy,
@@ -541,6 +548,7 @@ var keywords = NewSet(
 	KeywordRollup,
 	KeywordRow,
 	KeywordRows,
+	KeywordRun,
 	KeywordSample,
 	KeywordSecond,
 	KeywordSelect,

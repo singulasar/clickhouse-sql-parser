@@ -2060,11 +2060,27 @@ func (o *OptimizeStmt) FormatSQL(formatter *Formatter) {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(o.Partition)
 	}
+	if len(o.DryRunParts) > 0 {
+		formatter.WriteString(" DRY RUN PARTS ")
+		for i, part := range o.DryRunParts {
+			if i > 0 {
+				formatter.WriteString(", ")
+			}
+			formatter.WriteExpr(part)
+		}
+	}
 	if o.HasFinal {
 		formatter.WriteString(" FINAL")
 	}
 	if o.Deduplicate != nil {
 		formatter.WriteExpr(o.Deduplicate)
+	}
+	if o.HasCleanup {
+		formatter.WriteString(" CLEANUP")
+	}
+	if o.Settings != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(o.Settings)
 	}
 }
 
