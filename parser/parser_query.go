@@ -1524,22 +1524,43 @@ func (p *Parser) parseExplainStmt(pos Pos) (*ExplainStmt, error) {
 
 	var explainType string
 	switch {
-	case p.matchKeyword(KeywordSyntax),
-		p.matchKeyword(KeywordPipeline),
-		p.matchKeyword(KeywordEstimate),
-		p.matchKeyword(KeywordAst):
-		explainType = p.current().String
+	case p.matchOneOfKeywords(KeywordAst, KeywordSyntax, KeywordPlan, KeywordPipeline, KeywordEstimate):
+		explainType = strings.ToUpper(p.current().String)
 		_ = p.lexer.consumeToken()
-	default:
-		return nil, fmt.Errorf("expected SYNTAX, PIPELINE, ESTIMATE or AST, got %s", p.currentTokenKind())
+	case p.tryConsumeKeywords(KeywordQuery, KeywordTree):
+		explainType = KeywordQuery + " " + KeywordTree
+	case p.matchKeyword(KeywordCurrent):
+		_ = p.lexer.consumeToken()
+		transactionEnd := p.End()
+		if err := p.expectKeyword(KeywordTransaction); err != nil {
+			return nil, err
+		}
+		return &ExplainStmt{
+			ExplainPos: pos,
+			TypeEnd:    transactionEnd,
+			Type:       KeywordCurrent + " " + KeywordTransaction,
+		}, nil
 	}
-	stmt, err := p.parseSelectQuery(p.Pos())
+
+	var options []*SettingExpr
+	if p.matchTokenKind(TokenKindIdent) && p.peekTokenKind(TokenKindSingleEQ) {
+		var err error
+		if options, err = p.parseSettingsList(p.Pos()); err != nil {
+			return nil, err
+		}
+	}
+
+	if p.matchKeyword(KeywordExplain) {
+		return nil, fmt.Errorf("EXPLAIN cannot explain another EXPLAIN")
+	}
+	stmt, err := p.parseStatement(p.Pos())
 	if err != nil {
 		return nil, err
 	}
 	return &ExplainStmt{
 		ExplainPos: pos,
 		Type:       explainType,
+		Options:    options,
 		Statement:  stmt,
 	}, nil
 }

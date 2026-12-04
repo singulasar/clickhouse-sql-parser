@@ -1678,6 +1678,24 @@ func (p *Parser) parseEngineExpr(pos Pos) (*EngineExpr, error) {
 }
 
 func (p *Parser) parseStmt(pos Pos) (Expr, error) {
+	expr, err := p.parseStatement(pos)
+	if err != nil {
+		return nil, err
+	}
+	_, err = p.tryParseFormat(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+
+	// Statement can be terminated by ';' or EOF
+	if p.current() != nil && !p.matchTokenKind(";") {
+		return nil, fmt.Errorf("<EOF> or ';' was expected, but got: %q", p.currentTokenString())
+	}
+	return expr, nil
+}
+
+// parseStatement parses one statement, without its trailing FORMAT clause or terminator.
+func (p *Parser) parseStatement(pos Pos) (Expr, error) {
 	var err error
 	var expr Expr
 	switch {
@@ -1723,15 +1741,6 @@ func (p *Parser) parseStmt(pos Pos) (Expr, error) {
 	}
 	if err != nil {
 		return nil, err
-	}
-	_, err = p.tryParseFormat(p.Pos())
-	if err != nil {
-		return nil, err
-	}
-
-	// Statement can be terminated by ';' or EOF
-	if p.current() != nil && !p.matchTokenKind(";") {
-		return nil, fmt.Errorf("<EOF> or ';' was expected, but got: %q", p.currentTokenString())
 	}
 	return expr, nil
 }
