@@ -928,6 +928,9 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Grantees, fn) {
 			return false
 		}
+		if !Walk(n.Storage, fn) {
+			return false
+		}
 		for _, setting := range n.Settings {
 			if !Walk(setting, fn) {
 				return false
@@ -1368,6 +1371,11 @@ func Walk(node Expr, fn WalkFunc) bool {
 		}
 	case *DefaultRoleClause:
 		for _, role := range n.Roles {
+			if !Walk(role, fn) {
+				return false
+			}
+		}
+		for _, role := range n.Except {
 			if !Walk(role, fn) {
 				return false
 			}
