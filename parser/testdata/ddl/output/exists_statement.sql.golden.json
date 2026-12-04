@@ -1,0 +1,90 @@
+[
+  {
+    "ExistsPos": 0,
+    "Kind": "",
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 7,
+        "NameEnd": 8
+      }
+    }
+  },
+  {
+    "ExistsPos": 10,
+    "Kind": "TEMPORARY TABLE",
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 33,
+        "NameEnd": 34
+      }
+    }
+  },
+  {
+    "ExistsPos": 36,
+    "Kind": "TEMPORARY",
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 53,
+        "NameEnd": 54
+      }
+    }
+  },
+  {
+    "ExistsPos": 56,
+    "Kind": "VIEW",
+    "Name": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 68,
+        "NameEnd": 70
+      },
+      "Table": {
+        "Name": "v",
+        "QuoteType": 1,
+        "NamePos": 71,
+        "NameEnd": 72
+      }
+    }
+  },
+  {
+    "ExistsPos": 74,
+    "Kind": "DICTIONARY",
+    "Name": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 92,
+        "NameEnd": 94
+      },
+      "Table": {
+        "Name": "dict",
+        "QuoteType": 1,
+        "NamePos": 95,
+        "NameEnd": 99
+      }
+    }
+  },
+  {
+    "ExistsPos": 101,
+    "Kind": "DATABASE",
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "d",
+        "QuoteType": 1,
+        "NamePos": 117,
+        "NameEnd": 118
+      }
+    }
+  }
+]
