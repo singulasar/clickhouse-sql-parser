@@ -716,6 +716,12 @@ func (c *ColumnNamesExpr) FormatSQL(formatter *Formatter) {
 		columnExpr := column
 		formatter.WriteExpr(&columnExpr)
 	}
+	for i, item := range c.Items {
+		if i > 0 {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(item)
+	}
 	formatter.WriteByte(')')
 }
 
