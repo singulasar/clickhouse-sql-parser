@@ -28,6 +28,7 @@ const (
 	KeywordCast         = "CAST"
 	KeywordCheck        = "CHECK"
 	KeywordClear        = "CLEAR"
+	KeywordClone        = "CLONE"
 	KeywordCluster      = "CLUSTER"
 	KeywordCodec        = "CODEC"
 	KeywordCollate      = "COLLATE"
@@ -364,6 +365,7 @@ var keywords = NewSet(
 	KeywordCast,
 	KeywordCheck,
 	KeywordClear,
+	KeywordClone,
 	KeywordCluster,
 	KeywordCodec,
 	KeywordCollate,

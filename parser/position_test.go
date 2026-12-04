@@ -159,3 +159,15 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestCreateTableCloneAndEmptyEnd(t *testing.T) {
+	for _, sql := range []string{
+		"CREATE TABLE t CLONE AS u",
+		"CREATE TABLE t CLONE AS db.u",
+		"CREATE TABLE t EMPTY AS SELECT 1 AS a",
+		"CREATE TABLE t ENGINE = Memory AS db.u",
+		"CREATE TABLE t ENGINE = Memory EMPTY AS u",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}

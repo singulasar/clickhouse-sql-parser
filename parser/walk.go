@@ -646,6 +646,9 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.OnCluster, fn) {
 			return false
 		}
+		if !Walk(n.CloneAs, fn) {
+			return false
+		}
 		if !Walk(n.TableSchema, fn) {
 			return false
 		}
@@ -656,6 +659,9 @@ func Walk(node Expr, fn WalkFunc) bool {
 			return false
 		}
 		if !Walk(n.TableFunction, fn) {
+			return false
+		}
+		if !Walk(n.AsTable, fn) {
 			return false
 		}
 		if !Walk(n.Comment, fn) {

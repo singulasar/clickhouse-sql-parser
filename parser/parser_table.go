@@ -365,6 +365,13 @@ func (p *Parser) parseCreateTable(pos Pos, orReplace bool) (*CreateTable, error)
 	}
 	createTable.OnCluster = onCluster
 
+	if p.tryConsumeKeywords(KeywordClone, KeywordAs) {
+		if createTable.CloneAs, err = p.parseTableIdentifier(p.Pos()); err != nil {
+			return nil, err
+		}
+		createTable.StatementEnd = createTable.CloneAs.End()
+	}
+
 	tableSchema, err := p.parseTableSchemaClause(p.Pos())
 	if err != nil {
 		return nil, err
@@ -380,7 +387,11 @@ func (p *Parser) parseCreateTable(pos Pos, orReplace bool) (*CreateTable, error)
 		createTable.StatementEnd = engineExpr.End()
 	}
 
-	if p.tryConsumeKeywords(KeywordAs) {
+	createTable.IsEmpty = p.tryConsumeKeywords(KeywordEmpty)
+	if createTable.IsEmpty || p.matchKeyword(KeywordAs) {
+		if err := p.expectKeyword(KeywordAs); err != nil {
+			return nil, err
+		}
 		// After AS, we can have: SELECT/WITH (with or without parens), or table_function(...)
 		// Check if it's a SELECT/WITH query (explicitly check keywords/paren before ident)
 		if p.matchKeyword(KeywordSelect) || p.matchKeyword(KeywordWith) || p.matchTokenKind(TokenKindLParen) {
@@ -391,6 +402,14 @@ func (p *Parser) parseCreateTable(pos Pos, orReplace bool) (*CreateTable, error)
 			}
 			createTable.SubQuery = subQuery
 			createTable.StatementEnd = subQuery.End()
+		} else if p.matchTokenKind(TokenKindIdent) && !p.peekTokenKind(TokenKindLParen) {
+			// It's a table, as in AS other_table.
+			asTable, err := p.parseTableIdentifier(p.Pos())
+			if err != nil {
+				return nil, err
+			}
+			createTable.AsTable = asTable
+			createTable.StatementEnd = asTable.End()
 		} else if p.matchTokenKind(TokenKindIdent) {
 			// It's a table function: remote(...), remoteSecure(...), etc.
 			ident, err := p.parseIdent()
