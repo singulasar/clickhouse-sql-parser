@@ -204,6 +204,12 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE (x",         // Missing closing paren
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE x AS x + 1", // Missing parens around column list
 		"ALTER TABLE foo_mv MODIFY QUERY AS SELECT * FROM baz",        // MODIFY QUERY followed by an invalid query
+		// SYSTEM: a command takes only the target and ON CLUSTER it is defined with, ON CLUSTER comes before the target, and a name has no database
+		"SYSTEM STOP MERGES t ON CLUSTER c",
+		"SYSTEM STOP VIEW",
+		"SYSTEM CLEAR MARK CACHE t",
+		"SYSTEM ENABLE FAILPOINT d.x",
+		"SYSTEM NO SUCH COMMAND",
 		// A sorting key is a single expression, so a key over several columns
 		// is written as a tuple. A comma starts the next engine clause in
 		// CREATE TABLE and the next clause in ALTER TABLE.

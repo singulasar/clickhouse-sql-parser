@@ -159,3 +159,14 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestSystemCommandEnd(t *testing.T) {
+	for _, sql := range []string{
+		"SYSTEM RELOAD CONFIG",
+		"SYSTEM RELOAD USERS ON CLUSTER c",
+		"SYSTEM STOP MERGES ON CLUSTER c db.t",
+		"SYSTEM ENABLE FAILPOINT x",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}
