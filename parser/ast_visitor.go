@@ -35,6 +35,11 @@ type ASTVisitor interface {
 	VisitAlterTableReplacePartition(expr *AlterTableReplacePartition) error
 	VisitAlterTableDelete(expr *AlterTableDelete) error
 	VisitAlterTableUpdate(expr *AlterTableUpdate) error
+	VisitAlterTableAddConstraint(expr *AlterTableAddConstraint) error
+	VisitAlterTableDropConstraint(expr *AlterTableDropConstraint) error
+	VisitAlterTableModifyComment(expr *AlterTableModifyComment) error
+	VisitAlterTableSampleBy(expr *AlterTableSampleBy) error
+	VisitAlterTableStatistics(expr *AlterTableStatistics) error
 	VisitUpdateAssignment(expr *UpdateAssignment) error
 	VisitRemovePropertyType(expr *RemovePropertyType) error
 	VisitTableIndex(expr *TableIndex) error
@@ -458,6 +463,41 @@ func (v *DefaultASTVisitor) VisitAlterTableDelete(expr *AlterTableDelete) error 
 }
 
 func (v *DefaultASTVisitor) VisitAlterTableUpdate(expr *AlterTableUpdate) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitAlterTableAddConstraint(expr *AlterTableAddConstraint) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitAlterTableDropConstraint(expr *AlterTableDropConstraint) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitAlterTableModifyComment(expr *AlterTableModifyComment) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitAlterTableSampleBy(expr *AlterTableSampleBy) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitAlterTableStatistics(expr *AlterTableStatistics) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}

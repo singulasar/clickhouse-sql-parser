@@ -1,0 +1,547 @@
+[
+  {
+    "AlterPos": 0,
+    "StatementEnd": 49,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 12,
+        "NameEnd": 13
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "AddPos": 14,
+        "IfNotExists": false,
+        "Constraint": {
+          "ConstraintPos": 18,
+          "Constraint": {
+            "Name": "positive",
+            "QuoteType": 1,
+            "NamePos": 29,
+            "NameEnd": 37
+          },
+          "Expr": {
+            "LeftExpr": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 44,
+              "NameEnd": 45
+            },
+            "Operation": "\u003e",
+            "RightExpr": {
+              "NumPos": 48,
+              "NumEnd": 49,
+              "Literal": "0",
+              "Base": 10
+            },
+            "HasGlobal": false,
+            "HasNot": false
+          },
+          "IsAssume": false
+        }
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 51,
+    "StatementEnd": 114,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 63,
+        "NameEnd": 64
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "AddPos": 65,
+        "IfNotExists": true,
+        "Constraint": {
+          "ConstraintPos": 69,
+          "Constraint": {
+            "Name": "ordered",
+            "QuoteType": 1,
+            "NamePos": 94,
+            "NameEnd": 101
+          },
+          "Expr": {
+            "LeftExpr": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 109,
+              "NameEnd": 110
+            },
+            "Operation": "\u003c",
+            "RightExpr": {
+              "Name": "b",
+              "QuoteType": 1,
+              "NamePos": 113,
+              "NameEnd": 114
+            },
+            "HasGlobal": false,
+            "HasNot": false
+          },
+          "IsAssume": true
+        }
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 116,
+    "StatementEnd": 164,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 128,
+        "NameEnd": 129
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "DropPos": 130,
+        "IfExists": true,
+        "Name": {
+          "Name": "positive",
+          "QuoteType": 1,
+          "NamePos": 156,
+          "NameEnd": 164
+        }
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 166,
+    "StatementEnd": 210,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 178,
+        "NameEnd": 179
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "ModifyPos": 180,
+        "Comment": {
+          "LiteralPos": 195,
+          "LiteralEnd": 210,
+          "Literal": "table comment"
+        }
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 212,
+    "StatementEnd": 256,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 224,
+        "NameEnd": 225
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "AlterPos": 226,
+        "StatementEnd": 256,
+        "Expr": {
+          "Name": {
+            "Name": "cityHash64",
+            "QuoteType": 1,
+            "NamePos": 243,
+            "NameEnd": 253
+          },
+          "Params": {
+            "LeftParenPos": 253,
+            "RightParenPos": 255,
+            "Items": {
+              "ListPos": 254,
+              "ListEnd": 255,
+              "HasDistinct": false,
+              "Items": [
+                {
+                  "Expr": {
+                    "Name": "a",
+                    "QuoteType": 1,
+                    "NamePos": 254,
+                    "NameEnd": 255
+                  },
+                  "Alias": null
+                }
+              ]
+            },
+            "ColumnArgList": null
+          }
+        }
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 258,
+    "StatementEnd": 288,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 270,
+        "NameEnd": 271
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "AlterPos": 272,
+        "StatementEnd": 288,
+        "IsRemove": true,
+        "Expr": null
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 290,
+    "StatementEnd": 356,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 302,
+        "NameEnd": 303
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "AlterPos": 304,
+        "StatementEnd": 356,
+        "Action": "ADD",
+        "IfNotExists": true,
+        "Columns": [
+          {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 333,
+            "NameEnd": 334
+          },
+          {
+            "Name": "b",
+            "QuoteType": 1,
+            "NamePos": 336,
+            "NameEnd": 337
+          }
+        ],
+        "Types": [
+          {
+            "Name": "tdigest",
+            "QuoteType": 1,
+            "NamePos": 343,
+            "NameEnd": 350
+          },
+          {
+            "Name": "uniq",
+            "QuoteType": 1,
+            "NamePos": 352,
+            "NameEnd": 356
+          }
+        ],
+        "Partition": null
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 358,
+    "StatementEnd": 406,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 370,
+        "NameEnd": 371
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "AlterPos": 372,
+        "StatementEnd": 406,
+        "Action": "ADD",
+        "All": true,
+        "Columns": null,
+        "Types": [
+          {
+            "Name": {
+              "Name": "tdigest",
+              "QuoteType": 1,
+              "NamePos": 396,
+              "NameEnd": 403
+            },
+            "Params": {
+              "LeftParenPos": 403,
+              "RightParenPos": 405,
+              "Items": {
+                "ListPos": 404,
+                "ListEnd": 405,
+                "HasDistinct": false,
+                "Items": [
+                  {
+                    "Expr": {
+                      "NumPos": 404,
+                      "NumEnd": 405,
+                      "Literal": "1",
+                      "Base": 10
+                    },
+                    "Alias": null
+                  }
+                ]
+              },
+              "ColumnArgList": null
+            }
+          }
+        ],
+        "Partition": null
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 408,
+    "StatementEnd": 455,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 420,
+        "NameEnd": 421
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "AlterPos": 422,
+        "StatementEnd": 455,
+        "Action": "MODIFY",
+        "Columns": [
+          {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 440,
+            "NameEnd": 441
+          }
+        ],
+        "Types": [
+          {
+            "Name": "countmin",
+            "QuoteType": 1,
+            "NamePos": 447,
+            "NameEnd": 455
+          }
+        ],
+        "Partition": null
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 457,
+    "StatementEnd": 500,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 469,
+        "NameEnd": 470
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "AlterPos": 471,
+        "StatementEnd": 500,
+        "Action": "DROP",
+        "IfExists": true,
+        "All": true,
+        "Columns": null,
+        "Types": null,
+        "Partition": null
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 502,
+    "StatementEnd": 556,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 514,
+        "NameEnd": 515
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "AlterPos": 516,
+        "StatementEnd": 556,
+        "Action": "CLEAR",
+        "Columns": [
+          {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 533,
+            "NameEnd": 534
+          }
+        ],
+        "Types": null,
+        "Partition": {
+          "PartitionPos": 538,
+          "Expr": {
+            "LiteralPos": 548,
+            "LiteralEnd": 556,
+            "Literal": "202601"
+          },
+          "ID": null,
+          "All": false
+        }
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 558,
+    "StatementEnd": 622,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 570,
+        "NameEnd": 571
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "AlterPos": 572,
+        "StatementEnd": 622,
+        "Action": "MATERIALIZE",
+        "Columns": [
+          {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 595,
+            "NameEnd": 596
+          },
+          {
+            "Name": "b",
+            "QuoteType": 1,
+            "NamePos": 598,
+            "NameEnd": 599
+          }
+        ],
+        "Types": null,
+        "Partition": {
+          "PartitionPos": 603,
+          "Expr": {
+            "LiteralPos": 613,
+            "LiteralEnd": 622,
+            "Literal": "2026-01"
+          },
+          "ID": null,
+          "All": false
+        }
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 624,
+    "StatementEnd": 704,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 636,
+        "NameEnd": 637
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "AddPos": 638,
+        "IfNotExists": false,
+        "Constraint": {
+          "ConstraintPos": 642,
+          "Constraint": {
+            "Name": "c",
+            "QuoteType": 1,
+            "NamePos": 653,
+            "NameEnd": 654
+          },
+          "Expr": {
+            "LeftExpr": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 661,
+              "NameEnd": 662
+            },
+            "Operation": "\u003e",
+            "RightExpr": {
+              "NumPos": 665,
+              "NumEnd": 666,
+              "Literal": "0",
+              "Base": 10
+            },
+            "HasGlobal": false,
+            "HasNot": false
+          },
+          "IsAssume": false
+        }
+      },
+      {
+        "ModifyPos": 668,
+        "Comment": {
+          "LiteralPos": 683,
+          "LiteralEnd": 686,
+          "Literal": "x"
+        }
+      },
+      {
+        "AlterPos": 688,
+        "StatementEnd": 704,
+        "IsRemove": true,
+        "Expr": null
+      }
+    ],
+    "Settings": null
+  }
+]

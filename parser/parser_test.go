@@ -204,6 +204,14 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE (x",         // Missing closing paren
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE x AS x + 1", // Missing parens around column list
 		"ALTER TABLE foo_mv MODIFY QUERY AS SELECT * FROM baz",        // MODIFY QUERY followed by an invalid query
+		// ALTER TABLE: statistics take TYPE when added or modified and IN PARTITION only with columns, a constraint needs CHECK or ASSUME, and SAMPLE BY takes one expression
+		"ALTER TABLE t ADD STATISTICS a",
+		"ALTER TABLE t DROP STATISTICS",
+		"ALTER TABLE t MODIFY STATISTICS IF EXISTS a TYPE tdigest",
+		"ALTER TABLE t CLEAR STATISTICS ALL IN PARTITION 'p'",
+		"ALTER TABLE t DROP STATISTICS a IN PARTITION 'p'",
+		"ALTER TABLE t ADD CONSTRAINT c a > 0",
+		"ALTER TABLE t MODIFY SAMPLE BY a, b",
 		// A CONSTRAINT needs CHECK or ASSUME and an expression, and has a name
 		"CREATE TABLE t (a UInt8, CONSTRAINT c ASSUME) ENGINE = MergeTree ORDER BY a",
 		"CREATE TABLE t (a UInt8, CONSTRAINT c a > 0) ENGINE = MergeTree ORDER BY a",

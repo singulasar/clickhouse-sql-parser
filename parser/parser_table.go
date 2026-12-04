@@ -648,26 +648,11 @@ func (p *Parser) parseTableColumns() ([]Expr, error) {
 		case p.matchKeyword(KeywordConstraint):
 			constraintPos := p.Pos()
 			_ = p.lexer.consumeToken()
-			ident, err := p.parseIdent()
+			constraint, err := p.parseConstraintBody(constraintPos)
 			if err != nil {
 				return nil, err
 			}
-			isAssume := p.tryConsumeKeywords(KeywordAssume)
-			if !isAssume {
-				if err := p.expectKeyword(KeywordCheck); err != nil {
-					return nil, err
-				}
-			}
-			expr, err := p.parseExpr(p.Pos())
-			if err != nil {
-				return nil, err
-			}
-			columns = append(columns, &ConstraintClause{
-				ConstraintPos: constraintPos,
-				Constraint:    ident,
-				Expr:          expr,
-				IsAssume:      isAssume,
-			})
+			columns = append(columns, constraint)
 		case p.matchKeyword(KeywordProjection):
 			projection, err := p.parseTableProjection(p.Pos(), true)
 			if err != nil {
