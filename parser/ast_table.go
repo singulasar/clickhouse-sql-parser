@@ -644,6 +644,32 @@ func (t *TTLClause) Accept(visitor ASTVisitor) error {
 	return visitor.VisitTTLExprList(t)
 }
 
+// StatisticsClause is the STATISTICS(type, ...) of a column.
+type StatisticsClause struct {
+	StatisticsPos Pos
+	RightParenPos Pos
+	Types         []Expr
+}
+
+func (s *StatisticsClause) Pos() Pos {
+	return s.StatisticsPos
+}
+
+func (s *StatisticsClause) End() Pos {
+	return s.RightParenPos
+}
+
+func (s *StatisticsClause) Accept(visitor ASTVisitor) error {
+	visitor.Enter(s)
+	defer visitor.Leave(s)
+	for _, statisticsType := range s.Types {
+		if err := statisticsType.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	return visitor.VisitStatisticsClause(s)
+}
+
 type ColumnDef struct {
 	NamePos   Pos
 	ColumnEnd Pos
@@ -661,6 +687,12 @@ type ColumnDef struct {
 
 	Comment          *StringLiteral
 	CompressionCodec *Ident
+
+	// IsEphemeral is EPHEMERAL, with its optional default in EphemeralExpr. PrimaryKey is a PRIMARY KEY after the column.
+	IsEphemeral   bool              `json:",omitempty"`
+	EphemeralExpr Expr              `json:",omitempty"`
+	PrimaryKey    bool              `json:",omitempty"`
+	Statistics    *StatisticsClause `json:",omitempty"`
 }
 
 func (c *ColumnDef) Pos() Pos {
@@ -704,6 +736,16 @@ func (c *ColumnDef) Accept(visitor ASTVisitor) error {
 	}
 	if c.AliasExpr != nil {
 		if err := c.AliasExpr.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if c.EphemeralExpr != nil {
+		if err := c.EphemeralExpr.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if c.Statistics != nil {
+		if err := c.Statistics.Accept(visitor); err != nil {
 			return err
 		}
 	}

@@ -664,6 +664,12 @@ func (p *Parser) parseTableColumns() ([]Expr, error) {
 				Constraint:    ident,
 				Expr:          expr,
 			})
+		case p.matchKeyword(KeywordPrimary) && p.peekKeyword(KeywordKey):
+			primaryKey, err := p.tryParsePrimaryKeyClause(p.Pos())
+			if err != nil {
+				return nil, err
+			}
+			columns = append(columns, primaryKey)
 		case p.matchKeyword(KeywordProjection):
 			projection, err := p.parseTableProjection(p.Pos(), true)
 			if err != nil {
@@ -708,7 +714,8 @@ func (p *Parser) parseTableColumnExpr(pos Pos) (*ColumnDef, error) {
 	column.Name = name
 	columnEnd := name.End()
 
-	if p.matchTokenKind(TokenKindIdent) && !p.matchOneOfKeywords(KeywordRemove, KeywordDefault, KeywordMaterialized, KeywordAlias, KeywordComment, KeywordCodec, KeywordTtl) {
+	if p.matchTokenKind(TokenKindIdent) &&
+		!p.matchOneOfKeywords(KeywordRemove, KeywordDefault, KeywordMaterialized, KeywordAlias, KeywordEphemeral, KeywordComment, KeywordCodec, KeywordTtl) {
 		columnType, err := p.parseColumnType(p.Pos())
 		if err != nil {
 			return nil, err
@@ -740,6 +747,15 @@ func (p *Parser) parseTableColumnExpr(pos Pos) (*ColumnDef, error) {
 	case p.tryConsumeKeywords(KeywordAlias):
 		column.AliasExpr, err = p.parseExpr(p.Pos())
 		valueExpr = column.AliasExpr
+	case p.matchKeyword(KeywordEphemeral):
+		// EPHEMERAL takes an optional default, so it ends where the next property or the column does.
+		column.IsEphemeral = true
+		columnEnd = p.End()
+		_ = p.lexer.consumeToken()
+		if !p.matchTokenKind(TokenKindComma) && !p.matchTokenKind(TokenKindRParen) && !p.matchOneOfKeywords(KeywordComment, KeywordCodec, KeywordStatistics) {
+			column.EphemeralExpr, err = p.parseExpr(p.Pos())
+			valueExpr = column.EphemeralExpr
+		}
 	}
 	if err != nil {
 		return nil, err
@@ -755,6 +771,33 @@ func (p *Parser) parseTableColumnExpr(pos Pos) (*ColumnDef, error) {
 		return nil, err
 	}
 	return column, nil
+}
+
+func (p *Parser) parseStatisticsClause(pos Pos) (*StatisticsClause, error) {
+	if err := p.expectKeyword(KeywordStatistics); err != nil {
+		return nil, err
+	}
+	if err := p.expectTokenKind(TokenKindLParen); err != nil {
+		return nil, err
+	}
+	var types []Expr
+	for {
+		statisticsType, err := p.parseExpr(p.Pos())
+		if err != nil {
+			return nil, err
+		}
+		types = append(types, statisticsType)
+		if token, err := p.tryConsumeTokenKind(TokenKindComma); err != nil {
+			return nil, err
+		} else if token == nil {
+			break
+		}
+	}
+	rightParenPos := p.End()
+	if err := p.expectTokenKind(TokenKindRParen); err != nil {
+		return nil, err
+	}
+	return &StatisticsClause{StatisticsPos: pos, RightParenPos: rightParenPos, Types: types}, nil
 }
 
 func (p *Parser) parseColumnModifiers(column *ColumnDef) error {
@@ -780,6 +823,21 @@ func (p *Parser) parseColumnModifiers(column *ColumnDef) error {
 			}
 			column.TTL, err = p.tryParseTTLClause(p.Pos(), false)
 			modifier = column.TTL
+		case p.matchKeyword(KeywordStatistics):
+			if column.Statistics != nil {
+				return fmt.Errorf("duplicate STATISTICS clause")
+			}
+			column.Statistics, err = p.parseStatisticsClause(p.Pos())
+			modifier = column.Statistics
+		case p.matchKeyword(KeywordPrimary) && p.peekKeyword(KeywordKey):
+			if column.PrimaryKey {
+				return fmt.Errorf("duplicate PRIMARY KEY clause")
+			}
+			_ = p.lexer.consumeToken()
+			column.ColumnEnd = p.End()
+			_ = p.lexer.consumeToken()
+			column.PrimaryKey = true
+			continue
 		default:
 			return nil
 		}
