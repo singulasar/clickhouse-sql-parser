@@ -10,7 +10,8 @@
         "NameEnd": 22
       }
     },
-    "Partition": null
+    "Partition": null,
+    "StatementEnd": 22
   },
   {
     "CheckPos": 24,
@@ -32,6 +33,7 @@
       },
       "ID": null,
       "All": false
-    }
+    },
+    "StatementEnd": 62
   }
 ]

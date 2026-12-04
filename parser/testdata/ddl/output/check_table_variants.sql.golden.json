@@ -1,0 +1,241 @@
+[
+  {
+    "CheckPos": 0,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 12,
+        "NameEnd": 13
+      }
+    },
+    "Partition": null,
+    "StatementEnd": 13
+  },
+  {
+    "CheckPos": 15,
+    "Table": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 27,
+        "NameEnd": 29
+      },
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 30,
+        "NameEnd": 31
+      }
+    },
+    "Partition": {
+      "PartitionPos": 32,
+      "Expr": {
+        "LiteralPos": 42,
+        "LiteralEnd": 51,
+        "Literal": "2026-01"
+      },
+      "ID": null,
+      "All": false
+    },
+    "StatementEnd": 51
+  },
+  {
+    "CheckPos": 53,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 65,
+        "NameEnd": 66
+      }
+    },
+    "Partition": {
+      "PartitionPos": 67,
+      "Expr": null,
+      "ID": {
+        "LiteralPos": 80,
+        "LiteralEnd": 88,
+        "Literal": "202601"
+      },
+      "All": false
+    },
+    "StatementEnd": 88
+  },
+  {
+    "CheckPos": 90,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 102,
+        "NameEnd": 103
+      }
+    },
+    "Partition": null,
+    "StatementEnd": 120,
+    "Part": {
+      "LiteralPos": 109,
+      "LiteralEnd": 120,
+      "Literal": "all_1_1_0"
+    }
+  },
+  {
+    "CheckPos": 122,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 134,
+        "NameEnd": 135
+      }
+    },
+    "Partition": null,
+    "StatementEnd": 180,
+    "Settings": {
+      "SettingsPos": 136,
+      "ListEnd": 180,
+      "Items": [
+        {
+          "SettingsPos": 145,
+          "Name": {
+            "Name": "check_query_single_value_result",
+            "QuoteType": 1,
+            "NamePos": 145,
+            "NameEnd": 176
+          },
+          "Expr": {
+            "NumPos": 179,
+            "NumEnd": 180,
+            "Literal": "0",
+            "Base": 10
+          }
+        }
+      ]
+    }
+  },
+  {
+    "CheckPos": 182,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 194,
+        "NameEnd": 195
+      }
+    },
+    "Partition": {
+      "PartitionPos": 196,
+      "Expr": {
+        "LiteralPos": 206,
+        "LiteralEnd": 209,
+        "Literal": "p"
+      },
+      "ID": null,
+      "All": false
+    },
+    "StatementEnd": 271,
+    "Settings": {
+      "SettingsPos": 210,
+      "ListEnd": 271,
+      "Items": [
+        {
+          "SettingsPos": 219,
+          "Name": {
+            "Name": "check_query_single_value_result",
+            "QuoteType": 1,
+            "NamePos": 219,
+            "NameEnd": 250
+          },
+          "Expr": {
+            "NumPos": 253,
+            "NumEnd": 254,
+            "Literal": "0",
+            "Base": 10
+          }
+        },
+        {
+          "SettingsPos": 256,
+          "Name": {
+            "Name": "max_threads",
+            "QuoteType": 1,
+            "NamePos": 256,
+            "NameEnd": 267
+          },
+          "Expr": {
+            "NumPos": 270,
+            "NumEnd": 271,
+            "Literal": "2",
+            "Base": 10
+          }
+        }
+      ]
+    }
+  },
+  {
+    "CheckPos": 273,
+    "Table": null,
+    "Partition": null,
+    "StatementEnd": 289,
+    "AllTables": true
+  },
+  {
+    "CheckPos": 291,
+    "Table": null,
+    "Partition": null,
+    "StatementEnd": 352,
+    "AllTables": true,
+    "Settings": {
+      "SettingsPos": 308,
+      "ListEnd": 352,
+      "Items": [
+        {
+          "SettingsPos": 317,
+          "Name": {
+            "Name": "check_query_single_value_result",
+            "QuoteType": 1,
+            "NamePos": 317,
+            "NameEnd": 348
+          },
+          "Expr": {
+            "NumPos": 351,
+            "NumEnd": 352,
+            "Literal": "0",
+            "Base": 10
+          }
+        }
+      ]
+    }
+  },
+  {
+    "CheckPos": 354,
+    "Table": null,
+    "Partition": null,
+    "StatementEnd": 370,
+    "AllTables": true
+  },
+  {
+    "CheckPos": 372,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 384,
+        "NameEnd": 385
+      }
+    },
+    "Partition": null,
+    "StatementEnd": 394,
+    "Part": {
+      "LiteralPos": 391,
+      "LiteralEnd": 394,
+      "Literal": "x"
+    }
+  }
+]

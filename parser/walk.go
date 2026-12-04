@@ -523,6 +523,12 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Partition, fn) {
 			return false
 		}
+		if !Walk(n.Part, fn) {
+			return false
+		}
+		if !Walk(n.Settings, fn) {
+			return false
+		}
 	case *OptimizeStmt:
 		if !Walk(n.Table, fn) {
 			return false
