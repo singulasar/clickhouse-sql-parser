@@ -1,0 +1,486 @@
+[
+  {
+    "GrantPos": 0,
+    "StatementEnd": 13,
+    "OnCluster": null,
+    "Roles": [
+      {
+        "Name": "r1",
+        "QuoteType": 1,
+        "NamePos": 6,
+        "NameEnd": 8
+      }
+    ],
+    "To": [
+      {
+        "Name": "u",
+        "QuoteType": 1,
+        "NamePos": 12,
+        "NameEnd": 13
+      }
+    ]
+  },
+  {
+    "GrantPos": 15,
+    "StatementEnd": 53,
+    "OnCluster": null,
+    "Roles": [
+      {
+        "Name": "r1",
+        "QuoteType": 1,
+        "NamePos": 21,
+        "NameEnd": 23
+      },
+      {
+        "Name": "r2",
+        "QuoteType": 1,
+        "NamePos": 25,
+        "NameEnd": 27
+      }
+    ],
+    "To": [
+      {
+        "Name": "u",
+        "QuoteType": 1,
+        "NamePos": 31,
+        "NameEnd": 32
+      },
+      {
+        "Name": "v",
+        "QuoteType": 1,
+        "NamePos": 34,
+        "NameEnd": 35
+      }
+    ],
+    "WithAdminOption": true
+  },
+  {
+    "GrantPos": 55,
+    "StatementEnd": 121,
+    "OnCluster": {
+      "OnPos": 61,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 72,
+        "NameEnd": 82
+      }
+    },
+    "Roles": [
+      {
+        "Name": "r1",
+        "QuoteType": 1,
+        "NamePos": 83,
+        "NameEnd": 85
+      }
+    ],
+    "To": [
+      {
+        "Name": "CURRENT_USER",
+        "QuoteType": 1,
+        "NamePos": 89,
+        "NameEnd": 101
+      }
+    ],
+    "WithReplaceOption": true
+  },
+  {
+    "RevokePos": 123,
+    "StatementEnd": 139,
+    "OnCluster": null,
+    "OptionFor": "",
+    "Privileges": null,
+    "On": null,
+    "Roles": [
+      {
+        "Name": "r1",
+        "QuoteType": 1,
+        "NamePos": 130,
+        "NameEnd": 132
+      }
+    ],
+    "From": [
+      {
+        "Name": "u",
+        "QuoteType": 1,
+        "NamePos": 138,
+        "NameEnd": 139
+      }
+    ]
+  },
+  {
+    "RevokePos": 141,
+    "StatementEnd": 161,
+    "OnCluster": null,
+    "OptionFor": "",
+    "Privileges": null,
+    "On": null,
+    "Roles": [
+      {
+        "Name": "r1",
+        "QuoteType": 1,
+        "NamePos": 148,
+        "NameEnd": 150
+      },
+      {
+        "Name": "r2",
+        "QuoteType": 1,
+        "NamePos": 152,
+        "NameEnd": 154
+      }
+    ],
+    "From": [
+      {
+        "Name": "u",
+        "QuoteType": 1,
+        "NamePos": 160,
+        "NameEnd": 161
+      }
+    ]
+  },
+  {
+    "RevokePos": 163,
+    "StatementEnd": 196,
+    "OnCluster": null,
+    "OptionFor": "ADMIN",
+    "Privileges": null,
+    "On": null,
+    "Roles": [
+      {
+        "Name": "r1",
+        "QuoteType": 1,
+        "NamePos": 187,
+        "NameEnd": 189
+      }
+    ],
+    "From": [
+      {
+        "Name": "u",
+        "QuoteType": 1,
+        "NamePos": 195,
+        "NameEnd": 196
+      }
+    ]
+  },
+  {
+    "RevokePos": 198,
+    "StatementEnd": 247,
+    "OnCluster": {
+      "OnPos": 205,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 216,
+        "NameEnd": 226
+      }
+    },
+    "OptionFor": "",
+    "Privileges": null,
+    "On": null,
+    "Roles": [
+      {
+        "Name": "r1",
+        "QuoteType": 1,
+        "NamePos": 227,
+        "NameEnd": 229
+      }
+    ],
+    "From": [
+      {
+        "Name": "CURRENT_USER",
+        "QuoteType": 1,
+        "NamePos": 235,
+        "NameEnd": 247
+      }
+    ]
+  },
+  {
+    "RevokePos": 249,
+    "StatementEnd": 291,
+    "OnCluster": null,
+    "OptionFor": "",
+    "Privileges": [
+      {
+        "PrivilegePos": 256,
+        "PrivilegeEnd": 0,
+        "Keywords": [
+          "SELECT"
+        ],
+        "Params": {
+          "LeftParenPos": 262,
+          "RightParenPos": 264,
+          "Items": {
+            "ListPos": 263,
+            "ListEnd": 264,
+            "HasDistinct": false,
+            "Items": [
+              {
+                "Expr": {
+                  "Name": "a",
+                  "QuoteType": 1,
+                  "NamePos": 263,
+                  "NameEnd": 264
+                },
+                "Alias": null
+              }
+            ]
+          },
+          "ColumnArgList": null
+        }
+      },
+      {
+        "PrivilegePos": 267,
+        "PrivilegeEnd": 0,
+        "Keywords": [
+          "INSERT"
+        ],
+        "Params": null
+      }
+    ],
+    "On": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 277,
+        "NameEnd": 279
+      },
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 280,
+        "NameEnd": 281
+      }
+    },
+    "Roles": null,
+    "From": [
+      {
+        "Name": "u",
+        "QuoteType": 1,
+        "NamePos": 287,
+        "NameEnd": 288
+      },
+      {
+        "Name": "v",
+        "QuoteType": 1,
+        "NamePos": 290,
+        "NameEnd": 291
+      }
+    ]
+  },
+  {
+    "RevokePos": 293,
+    "StatementEnd": 330,
+    "OnCluster": null,
+    "OptionFor": "",
+    "Privileges": [
+      {
+        "PrivilegePos": 300,
+        "PrivilegeEnd": 0,
+        "Keywords": [
+          "ALL"
+        ],
+        "Params": null
+      }
+    ],
+    "On": {
+      "Database": {
+        "Name": "*",
+        "QuoteType": 0,
+        "NamePos": 318,
+        "NameEnd": 319
+      },
+      "Table": {
+        "Name": "*",
+        "QuoteType": 0,
+        "NamePos": 320,
+        "NameEnd": 321
+      }
+    },
+    "Roles": null,
+    "From": null,
+    "FromAll": true
+  },
+  {
+    "RevokePos": 332,
+    "StatementEnd": 377,
+    "OnCluster": null,
+    "OptionFor": "GRANT",
+    "Privileges": [
+      {
+        "PrivilegePos": 356,
+        "PrivilegeEnd": 0,
+        "Keywords": [
+          "SELECT"
+        ],
+        "Params": null
+      }
+    ],
+    "On": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 366,
+        "NameEnd": 368
+      },
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 369,
+        "NameEnd": 370
+      }
+    },
+    "Roles": null,
+    "From": [
+      {
+        "Name": "u",
+        "QuoteType": 1,
+        "NamePos": 376,
+        "NameEnd": 377
+      }
+    ]
+  },
+  {
+    "RevokePos": 379,
+    "StatementEnd": 406,
+    "OnCluster": null,
+    "OptionFor": "",
+    "Privileges": null,
+    "On": null,
+    "Roles": [
+      {
+        "Name": "r1",
+        "QuoteType": 1,
+        "NamePos": 386,
+        "NameEnd": 388
+      }
+    ],
+    "From": null,
+    "FromAll": true,
+    "FromExcept": [
+      {
+        "Name": "u",
+        "QuoteType": 1,
+        "NamePos": 405,
+        "NameEnd": 406
+      }
+    ]
+  },
+  {
+    "RevokePos": 408,
+    "StatementEnd": 438,
+    "OnCluster": null,
+    "OptionFor": "",
+    "Privileges": [
+      {
+        "PrivilegePos": 415,
+        "PrivilegeEnd": 0,
+        "Keywords": [
+          "SELECT"
+        ],
+        "Params": null
+      }
+    ],
+    "On": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 425,
+        "NameEnd": 427
+      },
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 428,
+        "NameEnd": 429
+      }
+    },
+    "Roles": null,
+    "From": null,
+    "FromAll": true
+  },
+  {
+    "RevokePos": 440,
+    "StatementEnd": 459,
+    "OnCluster": null,
+    "OptionFor": "",
+    "Privileges": null,
+    "On": null,
+    "Roles": [
+      {
+        "Name": "admin",
+        "QuoteType": 1,
+        "NamePos": 447,
+        "NameEnd": 452
+      }
+    ],
+    "From": [
+      {
+        "Name": "u",
+        "QuoteType": 1,
+        "NamePos": 458,
+        "NameEnd": 459
+      }
+    ]
+  },
+  {
+    "GrantPos": 461,
+    "StatementEnd": 496,
+    "OnCluster": {
+      "OnPos": 475,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 486,
+        "NameEnd": 496
+      }
+    },
+    "Roles": [
+      {
+        "Name": "r1",
+        "QuoteType": 1,
+        "NamePos": 467,
+        "NameEnd": 469
+      }
+    ],
+    "To": [
+      {
+        "Name": "u",
+        "QuoteType": 1,
+        "NamePos": 473,
+        "NameEnd": 474
+      }
+    ]
+  },
+  {
+    "RevokePos": 498,
+    "StatementEnd": 536,
+    "OnCluster": {
+      "OnPos": 515,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 526,
+        "NameEnd": 536
+      }
+    },
+    "OptionFor": "",
+    "Privileges": null,
+    "On": null,
+    "Roles": [
+      {
+        "Name": "r1",
+        "QuoteType": 1,
+        "NamePos": 505,
+        "NameEnd": 507
+      }
+    ],
+    "From": [
+      {
+        "Name": "u",
+        "QuoteType": 1,
+        "NamePos": 513,
+        "NameEnd": 514
+      }
+    ]
+  }
+]
