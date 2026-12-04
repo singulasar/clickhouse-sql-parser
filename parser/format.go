@@ -2769,12 +2769,36 @@ func (t *TopClause) FormatSQL(formatter *Formatter) {
 	}
 }
 
+func (t *TruncateDatabase) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("TRUNCATE " + t.Form + " ")
+	if t.IfExists {
+		formatter.WriteString("IF EXISTS ")
+	}
+	formatter.WriteExpr(t.Name)
+	if t.LikePattern != nil {
+		if t.NotLike {
+			formatter.WriteString(" NOT")
+		}
+		formatter.WriteString(" " + t.LikeType + " ")
+		formatter.WriteExpr(t.LikePattern)
+	}
+	if t.OnCluster != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(t.OnCluster)
+	}
+	if t.Modifier != "" {
+		formatter.WriteString(" " + t.Modifier)
+	}
+}
+
 func (t *TruncateTable) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("TRUNCATE ")
 	if t.IsTemporary {
 		formatter.WriteString("TEMPORARY ")
 	}
-	formatter.WriteString("TABLE ")
+	if t.Target != "" {
+		formatter.WriteString(t.Target + " ")
+	}
 	if t.IfExists {
 		formatter.WriteString("IF EXISTS ")
 	}
@@ -2782,6 +2806,9 @@ func (t *TruncateTable) FormatSQL(formatter *Formatter) {
 	if t.OnCluster != nil {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(t.OnCluster)
+	}
+	if t.Modifier != "" {
+		formatter.WriteString(" " + t.Modifier)
 	}
 }
 

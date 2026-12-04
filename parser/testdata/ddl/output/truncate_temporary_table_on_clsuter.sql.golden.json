@@ -25,6 +25,7 @@
         "LiteralEnd": 79,
         "Literal": "default_cluster"
       }
-    }
+    },
+    "Target": "TABLE"
   }
 ]

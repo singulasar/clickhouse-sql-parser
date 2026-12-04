@@ -18,6 +18,7 @@
         "NameEnd": 40
       }
     },
-    "OnCluster": null
+    "OnCluster": null,
+    "Target": "TABLE"
   }
 ]

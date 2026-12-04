@@ -177,3 +177,14 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestTruncateEnd(t *testing.T) {
+	for _, sql := range []string{
+		"TRUNCATE TABLE IF EXISTS t ON CLUSTER c SYNC",
+		"TRUNCATE DATABASE d",
+		"TRUNCATE ALL TABLES FROM d",
+		"TRUNCATE ALL TABLES FROM d NOT LIKE 'a%'",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}
