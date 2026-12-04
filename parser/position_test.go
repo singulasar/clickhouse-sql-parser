@@ -177,3 +177,16 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.Union.End(), root.End())
 }
+
+func TestAlterTableActionsEnd(t *testing.T) {
+	for _, sql := range []string{
+		"ALTER TABLE t FETCH PART 'a' FROM '/z'",
+		"ALTER TABLE t MOVE PART 'a' TO DISK 'd'",
+		"ALTER TABLE t FORGET PARTITION 'a'",
+		"ALTER TABLE t APPLY DELETED MASK IN PARTITION 'a'",
+		"ALTER TABLE t DELETE IN PARTITION 'a' WHERE a = 1",
+		"ALTER TABLE t MATERIALIZE COLUMN b IN PARTITION 'a'",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}
