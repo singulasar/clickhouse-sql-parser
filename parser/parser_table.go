@@ -1774,130 +1774,114 @@ func (p *Parser) parseUseStmt(pos Pos) (*UseStmt, error) {
 	}, nil
 }
 
+// showClauses are the clauses a kind of SHOW takes after its object, in the order they are written.
+type showClauses struct {
+	from    bool // FROM | IN database
+	like    bool // LIKE | ILIKE pattern
+	notLike bool // NOT before LIKE | ILIKE
+	where   bool // WHERE condition, as an alternative to LIKE
+	limit   bool // LIMIT n
+}
+
 func (p *Parser) parseShowStmt(pos Pos) (*ShowStmt, error) {
 	if err := p.expectKeyword(KeywordShow); err != nil {
 		return nil, err
 	}
 
-	var showType string
-	var target *TableIdentifier
+	stmt := &ShowStmt{ShowPos: pos}
 
-	// Parse the type of SHOW statement
+	// EXTENDED, FULL, TEMPORARY and CHANGED come before the object being shown.
+	for p.matchOneOfKeywords(KeywordExtended, KeywordFull, KeywordTemporary, KeywordChanged) {
+		stmt.Modifiers = append(stmt.Modifiers, strings.ToUpper(p.current().String))
+		_ = p.lexer.consumeToken()
+	}
+
+	var clauses showClauses
+	var err error
 	switch {
 	case p.matchKeyword(KeywordCreate):
-		// SHOW CREATE TABLE table_name
-		showType = "CREATE"
-		_ = p.lexer.consumeToken()
-
-		if err := p.expectKeyword(KeywordTable); err != nil {
+		if err = p.parseShowCreate(stmt); err != nil {
 			return nil, err
 		}
-		showType += " TABLE"
 
-		tableIdent, err := p.parseTableIdentifier(p.Pos())
+	case p.matchKeyword(KeywordDatabases):
+		stmt.ShowType = KeywordDatabases
+		_ = p.lexer.consumeToken()
+		clauses = showClauses{like: true, notLike: true, limit: true}
+
+	case p.matchKeyword(KeywordTables):
+		stmt.ShowType = KeywordTables
+		_ = p.lexer.consumeToken()
+		clauses = showClauses{from: true, like: true, notLike: true, where: true, limit: true}
+
+	case p.matchKeyword(KeywordDictionaries):
+		stmt.ShowType = KeywordDictionaries
+		_ = p.lexer.consumeToken()
+		clauses = showClauses{from: true, like: true, notLike: true, where: true, limit: true}
+
+	case p.matchOneOfKeywords(KeywordColumns, KeywordFields):
+		stmt.ShowType = strings.ToUpper(p.current().String)
+		_ = p.lexer.consumeToken()
+		if err = p.parseShowTable(stmt); err != nil {
+			return nil, err
+		}
+		clauses = showClauses{like: true, notLike: true, where: true, limit: true}
+
+	case p.matchOneOfKeywords(KeywordIndexes, KeywordIndex, KeywordKeys):
+		stmt.ShowType = strings.ToUpper(p.current().String)
+		_ = p.lexer.consumeToken()
+		if err = p.parseShowTable(stmt); err != nil {
+			return nil, err
+		}
+		clauses = showClauses{where: true}
+
+	case p.matchOneOfKeywords(KeywordProcesslist, KeywordEngines, KeywordPrivileges),
+		strings.EqualFold(p.currentTokenString(), "ACCESS"):
+		// These have no arguments or optional clauses.
+		stmt.ShowType = strings.ToUpper(p.current().String)
+		_ = p.lexer.consumeToken()
+
+	case p.matchKeyword(KeywordClusters):
+		stmt.ShowType = KeywordClusters
+		_ = p.lexer.consumeToken()
+		clauses = showClauses{like: true, notLike: true, limit: true}
+
+	case p.matchKeyword(KeywordCluster):
+		stmt.ShowType = KeywordCluster
+		_ = p.lexer.consumeToken()
+		if p.matchTokenKind(TokenKindString) {
+			stmt.ClusterName, err = p.parseString(p.Pos())
+		} else {
+			stmt.ClusterName, err = p.parseIdent()
+		}
 		if err != nil {
 			return nil, err
 		}
-		target = tableIdent
 
-	case p.matchKeyword(KeywordDatabases):
-		// SHOW DATABASES [optional clauses]
-		showType = "DATABASES"
+	case p.matchKeyword(KeywordSettings):
+		stmt.ShowType = KeywordSettings
 		_ = p.lexer.consumeToken()
+		clauses = showClauses{like: true}
 
-	case p.matchKeyword(KeywordTables):
-		// SHOW TABLES
-		showType = "TABLES"
+	case p.matchKeyword(KeywordMerges):
+		stmt.ShowType = KeywordMerges
 		_ = p.lexer.consumeToken()
+		clauses = showClauses{like: true, notLike: true, limit: true}
 
-	case strings.EqualFold(p.currentTokenString(), "ACCESS"):
-		// SHOW ACCESS has no arguments or optional clauses.
-		showType = "ACCESS"
+	case p.matchKeyword(KeywordFunctions):
+		stmt.ShowType = KeywordFunctions
 		_ = p.lexer.consumeToken()
+		clauses = showClauses{like: true}
 
 	default:
-		return nil, fmt.Errorf("expected ACCESS, CREATE, DATABASES, or TABLES after SHOW, got %q", p.currentTokenString())
+		return nil, fmt.Errorf("expected a SHOW target such as CREATE, DATABASES, TABLES or COLUMNS, got %q", p.currentTokenString())
 	}
 
-	stmt := &ShowStmt{
-		ShowPos:  pos,
-		ShowType: showType,
-		Target:   target,
+	if err = checkShowModifiers(stmt); err != nil {
+		return nil, err
 	}
-
-	// Parse optional clauses for SHOW DATABASES
-	if showType == "DATABASES" {
-		// Parse [[NOT] LIKE | ILIKE '<pattern>']
-		if p.matchKeyword(KeywordNot) {
-			stmt.NotLike = true
-			_ = p.lexer.consumeToken()
-		}
-
-		if p.matchKeyword(KeywordLike) || p.matchKeyword(KeywordIlike) {
-			if p.matchKeyword(KeywordLike) {
-				stmt.LikeType = "LIKE"
-			} else {
-				stmt.LikeType = "ILIKE"
-			}
-			_ = p.lexer.consumeToken()
-
-			// Parse pattern expression
-			pattern, err := p.parseExpr(p.Pos())
-			if err != nil {
-				return nil, err
-			}
-			stmt.LikePattern = pattern
-		}
-
-		// Parse [LIMIT <N>]
-		if p.matchKeyword(KeywordLimit) {
-			_ = p.lexer.consumeToken()
-			limit, err := p.parseExpr(p.Pos())
-			if err != nil {
-				return nil, err
-			}
-			stmt.Limit = limit
-		}
-
-		// Parse [INTO OUTFILE filename]
-		if p.matchKeyword(KeywordInto) {
-			_ = p.lexer.consumeToken()
-			if err := p.expectKeyword(KeywordOutfile); err != nil {
-				return nil, err
-			}
-
-			// Parse filename as a string literal
-			outFile, err := p.parseString(p.Pos())
-			if err != nil {
-				return nil, err
-			}
-			stmt.OutFile = outFile
-		}
-
-		// Parse [FORMAT format]
-		if p.matchKeyword(KeywordFormat) {
-			_ = p.lexer.consumeToken()
-
-			// Format can be an identifier or a string
-			if p.matchTokenKind(TokenKindString) {
-				format, err := p.parseString(p.Pos())
-				if err != nil {
-					return nil, err
-				}
-				stmt.Format = format
-			} else if p.matchTokenKind(TokenKindIdent) {
-				// Handle format as identifier (like JSON, CSV, etc.)
-				token := p.current()
-				_ = p.lexer.consumeToken()
-				stmt.Format = &StringLiteral{
-					LiteralPos: token.Pos,
-					LiteralEnd: token.End,
-					Literal:    token.String,
-				}
-			} else {
-				return nil, fmt.Errorf("expected format specification after FORMAT, got %q", p.currentTokenString())
-			}
-		}
+	if err = p.parseShowClauses(stmt, clauses); err != nil {
+		return nil, err
 	}
 
 	// Set statement end position
@@ -1906,6 +1890,189 @@ func (p *Parser) parseShowStmt(pos Pos) (*ShowStmt, error) {
 	return stmt, nil
 }
 
+// checkShowModifiers checks that the modifiers before the object are ones its kind of SHOW takes, in the order
+// they must be written, for example SHOW [FULL] [TEMPORARY] TABLES, SHOW [EXTENDED] [FULL] COLUMNS, SHOW [EXTENDED] INDEXES
+// and SHOW [CHANGED] SETTINGS. The kinds that are not listed (PROCESSLIST, FUNCTIONS and so on) take none.
+func checkShowModifiers(stmt *ShowStmt) error {
+	var allowed []string
+	switch stmt.ShowType {
+	case KeywordTables:
+		allowed = []string{KeywordFull, KeywordTemporary}
+	case KeywordDatabases, KeywordDictionaries, KeywordClusters, KeywordCluster, KeywordMerges:
+		allowed = []string{KeywordFull}
+	case KeywordColumns, KeywordFields:
+		allowed = []string{KeywordExtended, KeywordFull}
+	case KeywordIndexes, KeywordIndex, KeywordKeys:
+		allowed = []string{KeywordExtended}
+	case KeywordSettings:
+		allowed = []string{KeywordFull, KeywordChanged}
+	}
+	next := 0
+	for _, modifier := range stmt.Modifiers {
+		for next < len(allowed) && allowed[next] != modifier {
+			next++
+		}
+		if next == len(allowed) {
+			return fmt.Errorf("SHOW %s does not take %s here", stmt.ShowType, modifier)
+		}
+		next++
+	}
+	return nil
+}
+
+// parseShowCreate parses what follows SHOW: CREATE [TABLE | TEMPORARY TABLE | VIEW | DICTIONARY | DATABASE] name.
+// SHOW CREATE name, with no kind, is a table.
+func (p *Parser) parseShowCreate(stmt *ShowStmt) error {
+	stmt.ShowType = KeywordCreate
+	_ = p.lexer.consumeToken()
+
+	switch {
+	case p.tryConsumeKeywords(KeywordTemporary):
+		stmt.ShowType += " " + KeywordTemporary
+		if p.tryConsumeKeywords(KeywordTable) {
+			stmt.ShowType += " " + KeywordTable
+		}
+	case p.matchOneOfKeywords(KeywordTable, KeywordView, KeywordDictionary):
+		stmt.ShowType += " " + strings.ToUpper(p.current().String)
+		_ = p.lexer.consumeToken()
+	case p.matchKeyword(KeywordDatabase):
+		stmt.ShowType += " " + KeywordDatabase
+		_ = p.lexer.consumeToken()
+		name, err := p.parseIdent()
+		if err != nil {
+			return err
+		}
+		stmt.Target = &TableIdentifier{Table: name}
+		return nil
+	}
+
+	table, err := p.parseTableIdentifier(p.Pos())
+	if err != nil {
+		return err
+	}
+	stmt.Target = table
+	return nil
+}
+
+// parseShowTable parses the FROM | IN table [FROM | IN database] of SHOW COLUMNS and SHOW INDEXES.
+func (p *Parser) parseShowTable(stmt *ShowStmt) error {
+	if !p.matchOneOfKeywords(KeywordFrom, KeywordIn) {
+		return fmt.Errorf("expected FROM or IN after SHOW %s, got %q", stmt.ShowType, p.currentTokenString())
+	}
+	_ = p.lexer.consumeToken()
+	table, err := p.parseTableIdentifier(p.Pos())
+	if err != nil {
+		return err
+	}
+	stmt.Target = table
+	return p.tryParseShowDatabase(stmt)
+}
+
+func (p *Parser) tryParseShowDatabase(stmt *ShowStmt) error {
+	if !p.matchOneOfKeywords(KeywordFrom, KeywordIn) {
+		return nil
+	}
+	_ = p.lexer.consumeToken()
+	database, err := p.parseIdent()
+	if err != nil {
+		return err
+	}
+	stmt.Database = database
+	return nil
+}
+
+// parseShowClauses parses the optional clauses that follow the object of a SHOW statement.
+func (p *Parser) parseShowClauses(stmt *ShowStmt, clauses showClauses) error {
+	if clauses.from {
+		if err := p.tryParseShowDatabase(stmt); err != nil {
+			return err
+		}
+	}
+
+	// Parse [[NOT] LIKE | ILIKE '<pattern>']
+	if clauses.like {
+		stmt.NotLike = clauses.notLike && p.matchKeyword(KeywordNot)
+		if stmt.NotLike {
+			_ = p.lexer.consumeToken()
+		}
+		if p.matchOneOfKeywords(KeywordLike, KeywordIlike) {
+			stmt.LikeType = strings.ToUpper(p.current().String)
+			_ = p.lexer.consumeToken()
+
+			// Parse pattern expression
+			pattern, err := p.parseExpr(p.Pos())
+			if err != nil {
+				return err
+			}
+			stmt.LikePattern = pattern
+		} else if stmt.NotLike {
+			return fmt.Errorf("expected LIKE or ILIKE after NOT, got %q", p.currentTokenString())
+		}
+	}
+	if stmt.ShowType == KeywordSettings && stmt.LikePattern == nil {
+		return fmt.Errorf("expected LIKE or ILIKE after SHOW SETTINGS, got %q", p.currentTokenString())
+	}
+
+	// Parse [WHERE <condition>], which replaces LIKE
+	if clauses.where && stmt.LikePattern == nil && p.tryConsumeKeywords(KeywordWhere) {
+		where, err := p.parseExpr(p.Pos())
+		if err != nil {
+			return err
+		}
+		stmt.Where = where
+	}
+
+	// Parse [LIMIT <N>]
+	if clauses.limit && p.matchKeyword(KeywordLimit) {
+		_ = p.lexer.consumeToken()
+		limit, err := p.parseExpr(p.Pos())
+		if err != nil {
+			return err
+		}
+		stmt.Limit = limit
+	}
+
+	// Parse [INTO OUTFILE filename]
+	if p.matchKeyword(KeywordInto) {
+		_ = p.lexer.consumeToken()
+		if err := p.expectKeyword(KeywordOutfile); err != nil {
+			return err
+		}
+
+		// Parse filename as a string literal
+		outFile, err := p.parseString(p.Pos())
+		if err != nil {
+			return err
+		}
+		stmt.OutFile = outFile
+	}
+
+	// Parse [FORMAT format]
+	if p.matchKeyword(KeywordFormat) {
+		_ = p.lexer.consumeToken()
+
+		// Format can be an identifier or a string
+		if p.matchTokenKind(TokenKindString) {
+			format, err := p.parseString(p.Pos())
+			if err != nil {
+				return err
+			}
+			stmt.Format = format
+		} else if p.matchTokenKind(TokenKindIdent) {
+			// Handle format as identifier (like JSON, CSV, etc.)
+			token := p.current()
+			_ = p.lexer.consumeToken()
+			stmt.Format = &StringLiteral{
+				LiteralPos: token.Pos,
+				LiteralEnd: token.End,
+				Literal:    token.String,
+			}
+		} else {
+			return fmt.Errorf("expected format specification after FORMAT, got %q", p.currentTokenString())
+		}
+	}
+	return nil
+}
 func (p *Parser) parseDescribeStmt(pos Pos) (*DescribeStmt, error) {
 	// DESC and DESCRIBE are both supported
 	if !p.matchKeyword(KeywordDesc) && !p.matchKeyword(KeywordDescribe) {
