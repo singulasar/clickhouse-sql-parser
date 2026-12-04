@@ -163,6 +163,11 @@ type OptimizeStmt struct {
 	Partition    *PartitionClause
 	HasFinal     bool
 	Deduplicate  *DeduplicateClause
+
+	// DryRunParts is the list of DRY RUN PARTS 'name', ..., HasCleanup is CLEANUP, and Settings a trailing SETTINGS.
+	DryRunParts []*StringLiteral `json:",omitempty"`
+	HasCleanup  bool             `json:",omitempty"`
+	Settings    *SettingsClause  `json:",omitempty"`
 }
 
 func (o *OptimizeStmt) Pos() Pos {
@@ -189,8 +194,18 @@ func (o *OptimizeStmt) Accept(visitor ASTVisitor) error {
 			return err
 		}
 	}
+	for _, part := range o.DryRunParts {
+		if err := part.Accept(visitor); err != nil {
+			return err
+		}
+	}
 	if o.Deduplicate != nil {
 		if err := o.Deduplicate.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if o.Settings != nil {
+		if err := o.Settings.Accept(visitor); err != nil {
 			return err
 		}
 	}

@@ -1,0 +1,296 @@
+[
+  {
+    "OptimizePos": 0,
+    "StatementEnd": 24,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 15,
+        "NameEnd": 16
+      }
+    },
+    "OnCluster": null,
+    "Partition": null,
+    "HasFinal": false,
+    "Deduplicate": null,
+    "HasCleanup": true
+  },
+  {
+    "OptimizePos": 26,
+    "StatementEnd": 56,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 41,
+        "NameEnd": 42
+      }
+    },
+    "OnCluster": null,
+    "Partition": null,
+    "HasFinal": true,
+    "Deduplicate": null,
+    "HasCleanup": true
+  },
+  {
+    "OptimizePos": 58,
+    "StatementEnd": 145,
+    "Table": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 73,
+        "NameEnd": 75
+      },
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 76,
+        "NameEnd": 77
+      }
+    },
+    "OnCluster": {
+      "OnPos": 78,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 89,
+        "NameEnd": 99
+      }
+    },
+    "Partition": {
+      "PartitionPos": 100,
+      "Expr": {
+        "LiteralPos": 110,
+        "LiteralEnd": 119,
+        "Literal": "2026-01"
+      },
+      "ID": null,
+      "All": false
+    },
+    "HasFinal": true,
+    "Deduplicate": {
+      "DeduplicatePos": 126,
+      "By": null,
+      "Except": null
+    },
+    "HasCleanup": true
+  },
+  {
+    "OptimizePos": 147,
+    "StatementEnd": 189,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 162,
+        "NameEnd": 163
+      }
+    },
+    "OnCluster": null,
+    "Partition": null,
+    "HasFinal": false,
+    "Deduplicate": null,
+    "DryRunParts": [
+      {
+        "LiteralPos": 178,
+        "LiteralEnd": 189,
+        "Literal": "all_1_1_0"
+      }
+    ]
+  },
+  {
+    "OptimizePos": 191,
+    "StatementEnd": 246,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 206,
+        "NameEnd": 207
+      }
+    },
+    "OnCluster": null,
+    "Partition": null,
+    "HasFinal": false,
+    "Deduplicate": null,
+    "DryRunParts": [
+      {
+        "LiteralPos": 222,
+        "LiteralEnd": 233,
+        "Literal": "all_1_1_0"
+      },
+      {
+        "LiteralPos": 235,
+        "LiteralEnd": 246,
+        "Literal": "all_2_2_0"
+      }
+    ]
+  },
+  {
+    "OptimizePos": 248,
+    "StatementEnd": 305,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 263,
+        "NameEnd": 264
+      }
+    },
+    "OnCluster": null,
+    "Partition": {
+      "PartitionPos": 265,
+      "Expr": {
+        "LiteralPos": 275,
+        "LiteralEnd": 278,
+        "Literal": "p"
+      },
+      "ID": null,
+      "All": false
+    },
+    "HasFinal": true,
+    "Deduplicate": null,
+    "DryRunParts": [
+      {
+        "LiteralPos": 293,
+        "LiteralEnd": 304,
+        "Literal": "all_1_1_0"
+      }
+    ]
+  },
+  {
+    "OptimizePos": 312,
+    "StatementEnd": 364,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 327,
+        "NameEnd": 328
+      }
+    },
+    "OnCluster": null,
+    "Partition": null,
+    "HasFinal": false,
+    "Deduplicate": null,
+    "Settings": {
+      "SettingsPos": 329,
+      "ListEnd": 364,
+      "Items": [
+        {
+          "SettingsPos": 338,
+          "Name": {
+            "Name": "optimize_throw_if_noop",
+            "QuoteType": 1,
+            "NamePos": 338,
+            "NameEnd": 360
+          },
+          "Expr": {
+            "NumPos": 363,
+            "NumEnd": 364,
+            "Literal": "0",
+            "Base": 10
+          }
+        }
+      ]
+    }
+  },
+  {
+    "OptimizePos": 366,
+    "StatementEnd": 458,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 381,
+        "NameEnd": 382
+      }
+    },
+    "OnCluster": null,
+    "Partition": null,
+    "HasFinal": true,
+    "Deduplicate": {
+      "DeduplicatePos": 389,
+      "By": {
+        "ListPos": 404,
+        "ListEnd": 405,
+        "HasDistinct": false,
+        "Items": [
+          {
+            "Expr": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 404,
+              "NameEnd": 405
+            },
+            "Alias": null
+          }
+        ]
+      },
+      "Except": null
+    },
+    "Settings": {
+      "SettingsPos": 406,
+      "ListEnd": 458,
+      "Items": [
+        {
+          "SettingsPos": 415,
+          "Name": {
+            "Name": "optimize_throw_if_noop",
+            "QuoteType": 1,
+            "NamePos": 415,
+            "NameEnd": 437
+          },
+          "Expr": {
+            "NumPos": 440,
+            "NumEnd": 441,
+            "Literal": "0",
+            "Base": 10
+          }
+        },
+        {
+          "SettingsPos": 443,
+          "Name": {
+            "Name": "max_threads",
+            "QuoteType": 1,
+            "NamePos": 443,
+            "NameEnd": 454
+          },
+          "Expr": {
+            "NumPos": 457,
+            "NumEnd": 458,
+            "Literal": "2",
+            "Base": 10
+          }
+        }
+      ]
+    }
+  },
+  {
+    "OptimizePos": 460,
+    "StatementEnd": 490,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 475,
+        "NameEnd": 476
+      }
+    },
+    "OnCluster": null,
+    "Partition": null,
+    "HasFinal": true,
+    "Deduplicate": null,
+    "HasCleanup": true
+  }
+]

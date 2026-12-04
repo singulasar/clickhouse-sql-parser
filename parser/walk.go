@@ -533,7 +533,15 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Partition, fn) {
 			return false
 		}
+		for _, part := range n.DryRunParts {
+			if !Walk(part, fn) {
+				return false
+			}
+		}
 		if !Walk(n.Deduplicate, fn) {
+			return false
+		}
+		if !Walk(n.Settings, fn) {
 			return false
 		}
 	case *DeduplicateClause:

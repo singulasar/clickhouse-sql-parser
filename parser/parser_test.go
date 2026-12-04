@@ -204,6 +204,12 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE (x",         // Missing closing paren
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE x AS x + 1", // Missing parens around column list
 		"ALTER TABLE foo_mv MODIFY QUERY AS SELECT * FROM baz",        // MODIFY QUERY followed by an invalid query
+		// OPTIMIZE: CLEANUP comes after FINAL and not after DEDUPLICATE BY, DRY RUN PARTS comes before FINAL and takes part names
+		"OPTIMIZE TABLE t CLEANUP FINAL",
+		"OPTIMIZE TABLE t FINAL DEDUPLICATE BY a CLEANUP",
+		"OPTIMIZE TABLE t FINAL DRY RUN PARTS 'x'",
+		"OPTIMIZE TABLE t DRY RUN PARTS x",
+		"OPTIMIZE TABLE t DRY RUN",
 		// A sorting key is a single expression, so a key over several columns
 		// is written as a tuple. A comma starts the next engine clause in
 		// CREATE TABLE and the next clause in ALTER TABLE.

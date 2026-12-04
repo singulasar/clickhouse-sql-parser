@@ -159,3 +159,15 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestOptimizeStmtEnd(t *testing.T) {
+	for _, sql := range []string{
+		"OPTIMIZE TABLE t CLEANUP",
+		"OPTIMIZE TABLE t FINAL CLEANUP",
+		"OPTIMIZE TABLE t DRY RUN PARTS 'a', 'b'",
+		"OPTIMIZE TABLE t SETTINGS a = 1",
+		"OPTIMIZE TABLE t FINAL DEDUPLICATE CLEANUP",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}

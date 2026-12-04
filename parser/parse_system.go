@@ -303,6 +303,23 @@ func (p *Parser) parseOptimizeStmt(pos Pos) (*OptimizeStmt, error) {
 		statementEnd = partition.End()
 	}
 
+	var dryRunParts []*StringLiteral
+	if p.tryConsumeKeywords(KeywordDry, KeywordRun, KeywordParts) {
+		for {
+			part, err := p.parseString(p.Pos())
+			if err != nil {
+				return nil, err
+			}
+			dryRunParts = append(dryRunParts, part)
+			statementEnd = part.End()
+			if token, err := p.tryConsumeTokenKind(TokenKindComma); err != nil {
+				return nil, err
+			} else if token == nil {
+				break
+			}
+		}
+	}
+
 	hasFinal := false
 	lastPos := p.Pos()
 	if p.tryConsumeKeywords(KeywordFinal) {
@@ -318,6 +335,22 @@ func (p *Parser) parseOptimizeStmt(pos Pos) (*OptimizeStmt, error) {
 		statementEnd = deduplicate.End()
 	}
 
+	// CLEANUP follows FINAL or a plain DEDUPLICATE, but not DEDUPLICATE BY ...
+	hasCleanup := false
+	if (deduplicate == nil || (deduplicate.By == nil && deduplicate.Except == nil)) && p.matchKeyword(KeywordCleanup) {
+		hasCleanup = true
+		statementEnd = p.End()
+		_ = p.lexer.consumeToken()
+	}
+
+	settings, err := p.tryParseSettingsClause(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	if settings != nil {
+		statementEnd = settings.End()
+	}
+
 	return &OptimizeStmt{
 		OptimizePos:  pos,
 		StatementEnd: statementEnd,
@@ -326,6 +359,9 @@ func (p *Parser) parseOptimizeStmt(pos Pos) (*OptimizeStmt, error) {
 		Partition:    partition,
 		HasFinal:     hasFinal,
 		Deduplicate:  deduplicate,
+		DryRunParts:  dryRunParts,
+		HasCleanup:   hasCleanup,
+		Settings:     settings,
 	}, nil
 }
 
