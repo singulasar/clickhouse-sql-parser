@@ -1404,6 +1404,18 @@ func (d *DropDatabase) FormatSQL(formatter *Formatter) {
 	}
 }
 
+func (d *DropObject) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("DROP " + d.Target + " ")
+	if d.IfExists {
+		formatter.WriteString("IF EXISTS ")
+	}
+	formatter.WriteExpr(d.Name)
+	if d.OnCluster != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(d.OnCluster)
+	}
+}
+
 func (d *DropStmt) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("DROP ")
 	if d.IsTemporary {

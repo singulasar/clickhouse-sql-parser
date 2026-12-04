@@ -1,5 +1,7 @@
 package parser
 
+import "strings"
+
 func (p *Parser) parseDropDatabase(pos Pos) (*DropDatabase, error) {
 	if err := p.expectKeyword(KeywordDatabase); err != nil {
 		return nil, err
@@ -40,6 +42,43 @@ func (p *Parser) parseDropDatabase(pos Pos) (*DropDatabase, error) {
 		OnCluster:    onCluster,
 		Modifier:     modifier,
 		StatementEnd: statementEnd,
+	}, nil
+}
+
+func (p *Parser) parseDropObject(pos Pos) (*DropObject, error) {
+	var target string
+	if p.tryConsumeKeywords(KeywordNamed, KeywordCollection) {
+		target = KeywordNamed + " " + KeywordCollection
+	} else {
+		target = strings.ToUpper(p.current().String)
+		_ = p.lexer.consumeToken()
+	}
+
+	ifExists, err := p.tryParseIfExists()
+	if err != nil {
+		return nil, err
+	}
+	name, err := p.parseIdent()
+	if err != nil {
+		return nil, err
+	}
+	statementEnd := name.End()
+
+	onCluster, err := p.tryParseClusterClause(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	if onCluster != nil {
+		statementEnd = onCluster.End()
+	}
+
+	return &DropObject{
+		DropPos:      pos,
+		StatementEnd: statementEnd,
+		Target:       target,
+		IfExists:     ifExists,
+		Name:         name,
+		OnCluster:    onCluster,
 	}, nil
 }
 
