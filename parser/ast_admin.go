@@ -114,6 +114,7 @@ type UseStmt struct {
 	UsePos       Pos
 	StatementEnd Pos
 	Database     *Ident
+	HasDatabase  bool `json:",omitempty"`
 }
 
 func (u *UseStmt) Pos() Pos {
@@ -502,11 +503,16 @@ func (s *ShowStmt) Accept(visitor ASTVisitor) error {
 	return visitor.VisitShowExpr(s)
 }
 
+// DescribeStmt describes a table (Target), or a query (SubQuery, with or without parentheses), or a table function
+// (TableFunction), and may end with SETTINGS. Exactly one of Target, SubQuery and TableFunction is set.
 type DescribeStmt struct {
-	DescribePos  Pos
-	StatementEnd Pos
-	DescribeType string // e.g., "TABLE", empty if not used
-	Target       *TableIdentifier
+	DescribePos   Pos
+	StatementEnd  Pos
+	DescribeType  string // e.g., "TABLE", empty if not used
+	Target        *TableIdentifier
+	SubQuery      *SubQuery          `json:",omitempty"`
+	TableFunction *TableFunctionExpr `json:",omitempty"`
+	Settings      *SettingsClause    `json:",omitempty"`
 }
 
 func (d *DescribeStmt) Pos() Pos {
@@ -514,14 +520,31 @@ func (d *DescribeStmt) Pos() Pos {
 }
 
 func (d *DescribeStmt) End() Pos {
-	return d.Target.End()
+	return d.StatementEnd
 }
 
 func (d *DescribeStmt) Accept(visitor ASTVisitor) error {
 	visitor.Enter(d)
 	defer visitor.Leave(d)
-	if err := d.Target.Accept(visitor); err != nil {
-		return err
+	if d.Target != nil {
+		if err := d.Target.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if d.SubQuery != nil {
+		if err := d.SubQuery.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if d.TableFunction != nil {
+		if err := d.TableFunction.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if d.Settings != nil {
+		if err := d.Settings.Accept(visitor); err != nil {
+			return err
+		}
 	}
 	return visitor.VisitDescribeExpr(d)
 }

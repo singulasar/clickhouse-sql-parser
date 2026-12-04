@@ -1210,7 +1210,18 @@ func (d *DescribeStmt) FormatSQL(formatter *Formatter) {
 		formatter.WriteString(d.DescribeType)
 		formatter.WriteByte(whitespace)
 	}
-	formatter.WriteExpr(d.Target)
+	switch {
+	case d.SubQuery != nil:
+		formatter.WriteExpr(d.SubQuery)
+	case d.TableFunction != nil:
+		formatter.WriteExpr(d.TableFunction)
+	default:
+		formatter.WriteExpr(d.Target)
+	}
+	if d.Settings != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(d.Settings)
+	}
 }
 
 func (d *DestinationClause) FormatSQL(formatter *Formatter) {
@@ -2842,6 +2853,9 @@ func (u *UpdateAssignment) FormatSQL(formatter *Formatter) {
 
 func (u *UseStmt) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("USE ")
+	if u.HasDatabase {
+		formatter.WriteString("DATABASE ")
+	}
 	formatter.WriteExpr(u.Database)
 }
 
