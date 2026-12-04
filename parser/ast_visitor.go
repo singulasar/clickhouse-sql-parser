@@ -202,6 +202,8 @@ type ASTVisitor interface {
 	VisitExplainExpr(expr *ExplainStmt) error
 	VisitPrivilegeExpr(expr *PrivilegeClause) error
 	VisitGrantPrivilegeExpr(expr *GrantPrivilegeStmt) error
+	VisitGrantRoleStmt(expr *GrantRoleStmt) error
+	VisitRevokeStmt(expr *RevokeStmt) error
 	VisitShowExpr(expr *ShowStmt) error
 	VisitDescribeExpr(expr *DescribeStmt) error
 	VisitSelectItem(expr *SelectItem) error
@@ -1620,6 +1622,20 @@ func (v *DefaultASTVisitor) VisitPrivilegeExpr(expr *PrivilegeClause) error {
 }
 
 func (v *DefaultASTVisitor) VisitGrantPrivilegeExpr(expr *GrantPrivilegeStmt) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitGrantRoleStmt(expr *GrantRoleStmt) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitRevokeStmt(expr *RevokeStmt) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}

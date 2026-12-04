@@ -1285,6 +1285,10 @@ func (p *Parser) parsePrivilegeClause(pos Pos) (*PrivilegeClause, error) {
 		return p.parsePrivilegeShow(pos)
 	case p.matchKeyword(KeywordAll), p.matchTokenKind(KeywordNone):
 		_ = p.lexer.consumeToken()
+		// ALL PRIVILEGES is ALL.
+		if p.matchTokenKind(TokenKindIdent) && strings.EqualFold(p.current().String, "PRIVILEGES") {
+			_ = p.lexer.consumeToken()
+		}
 		return &PrivilegeClause{
 			PrivilegePos: pos,
 			Keywords:     []string{KeywordAll},
@@ -1350,32 +1354,36 @@ func (p *Parser) parsePrivilegeRoles(_ Pos) ([]*Ident, error) {
 	return roles, nil
 }
 
-func (p *Parser) parseGrantOptions(_ Pos) ([]string, error) {
+// parseGrantOptions parses the WITH ... OPTION clauses, and returns where the last one ends.
+func (p *Parser) parseGrantOptions(_ Pos) ([]string, Pos, error) {
 	options := make([]string, 0)
+	var end Pos
 	for p.matchKeyword(KeywordWith) {
-		option, err := p.parseGrantOption(p.Pos())
+		option, optionEnd, err := p.parseGrantOption(p.Pos())
 		if err != nil {
-			return nil, err
+			return nil, 0, err
 		}
 		options = append(options, option)
+		end = optionEnd
 	}
-	return options, nil
+	return options, end, nil
 }
 
-func (p *Parser) parseGrantOption(_ Pos) (string, error) {
+func (p *Parser) parseGrantOption(_ Pos) (string, Pos, error) {
 	if err := p.expectKeyword(KeywordWith); err != nil {
-		return "", err
+		return "", 0, err
 	}
 	// Between WITH and OPTION the token can only be the option name, which may
 	// be a reserved keyword (e.g. `WITH GRANT OPTION`).
 	ident, err := p.parseAnyKeyword()
 	if err != nil {
-		return "", err
+		return "", 0, err
 	}
+	end := p.End()
 	if err := p.expectKeyword(KeywordOption); err != nil {
-		return "", err
+		return "", 0, err
 	}
-	return ident.Name, nil
+	return ident.Name, end, nil
 }
 
 func (p *Parser) parseGrantSource(_ Pos) (*TableIdentifier, error) {
@@ -1447,19 +1455,17 @@ func (p *Parser) parseGrantPrivilegeStmt(pos Pos) (*GrantPrivilegeStmt, error) {
 	if err := p.expectKeyword(KeywordTo); err != nil {
 		return nil, err
 	}
-	toRoles, err := p.parsePrivilegeRoles(p.Pos())
+	toRoles, toAll, toExcept, toEnd, err := p.parseGrantTargets()
 	if err != nil {
 		return nil, err
 	}
-	if len(toRoles) != 0 {
-		statementEnd = toRoles[len(toRoles)-1].NameEnd
-	}
-	options, err := p.parseGrantOptions(p.Pos())
+	statementEnd = toEnd
+	options, optionsEnd, err := p.parseGrantOptions(p.Pos())
 	if err != nil {
 		return nil, err
 	}
 	if len(options) != 0 {
-		statementEnd = p.End()
+		statementEnd = optionsEnd
 	}
 
 	return &GrantPrivilegeStmt{
@@ -1469,6 +1475,8 @@ func (p *Parser) parseGrantPrivilegeStmt(pos Pos) (*GrantPrivilegeStmt, error) {
 		Privileges:   privileges,
 		On:           on,
 		To:           toRoles,
+		ToAll:        toAll,
+		ToExcept:     toExcept,
 		WithOptions:  options,
 	}, nil
 }
