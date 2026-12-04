@@ -204,6 +204,10 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE (x",         // Missing closing paren
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE x AS x + 1", // Missing parens around column list
 		"ALTER TABLE foo_mv MODIFY QUERY AS SELECT * FROM baz",        // MODIFY QUERY followed by an invalid query
+		// PARTITION BY belongs to INSERT INTO FUNCTION only; SETTINGS comes once, after it
+		"INSERT INTO t PARTITION BY a SELECT 1",
+		"INSERT INTO t SETTINGS a = 1 SETTINGS b = 2 VALUES (1)",
+		"INSERT INTO FUNCTION file('x.csv') SETTINGS a = 1 PARTITION BY a SELECT 1",
 		// A sorting key is a single expression, so a key over several columns
 		// is written as a tuple. A comma starts the next engine clause in
 		// CREATE TABLE and the next clause in ALTER TABLE.
