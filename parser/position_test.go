@@ -171,3 +171,15 @@ func TestGrantRevokeEnd(t *testing.T) {
 		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
 	}
 }
+
+func TestAccessStatementsEnd(t *testing.T) {
+	for _, sql := range []string{
+		"SET ROLE ALL EXCEPT r1, r2",
+		"SET DEFAULT ROLE ALL EXCEPT r1 TO ALL EXCEPT v",
+		"EXECUTE AS u",
+		"EXECUTE AS u SELECT 1",
+		"MOVE ROLE r1, r2 TO 'x'",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}

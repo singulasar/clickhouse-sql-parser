@@ -1,0 +1,371 @@
+[
+  {
+    "SetPos": 0,
+    "StatementEnd": 15,
+    "Mode": "",
+    "Roles": [
+      {
+        "Name": "r1",
+        "QuoteType": 1,
+        "NamePos": 9,
+        "NameEnd": 11
+      },
+      {
+        "Name": "r2",
+        "QuoteType": 1,
+        "NamePos": 13,
+        "NameEnd": 15
+      }
+    ]
+  },
+  {
+    "SetPos": 17,
+    "StatementEnd": 38,
+    "Mode": "",
+    "Roles": [
+      {
+        "Name": "r1",
+        "QuoteType": 1,
+        "NamePos": 26,
+        "NameEnd": 28
+      }
+    ],
+    "Except": [
+      {
+        "Name": "r2",
+        "QuoteType": 1,
+        "NamePos": 36,
+        "NameEnd": 38
+      }
+    ]
+  },
+  {
+    "SetPos": 40,
+    "StatementEnd": 56,
+    "Mode": "DEFAULT",
+    "Roles": null
+  },
+  {
+    "SetPos": 58,
+    "StatementEnd": 71,
+    "Mode": "NONE",
+    "Roles": null
+  },
+  {
+    "SetPos": 73,
+    "StatementEnd": 99,
+    "Mode": "ALL",
+    "Roles": null,
+    "Except": [
+      {
+        "Name": "r1",
+        "QuoteType": 1,
+        "NamePos": 93,
+        "NameEnd": 95
+      },
+      {
+        "Name": "r2",
+        "QuoteType": 1,
+        "NamePos": 97,
+        "NameEnd": 99
+      }
+    ]
+  },
+  {
+    "SetPos": 101,
+    "StatementEnd": 142,
+    "OnCluster": null,
+    "Mode": "",
+    "Roles": [
+      {
+        "Name": "r1",
+        "QuoteType": 1,
+        "NamePos": 118,
+        "NameEnd": 120
+      },
+      {
+        "Name": "r2",
+        "QuoteType": 1,
+        "NamePos": 122,
+        "NameEnd": 124
+      }
+    ],
+    "Except": [
+      {
+        "Name": "r3",
+        "QuoteType": 1,
+        "NamePos": 132,
+        "NameEnd": 134
+      }
+    ],
+    "To": [
+      {
+        "Name": "u",
+        "QuoteType": 1,
+        "NamePos": 138,
+        "NameEnd": 139
+      },
+      {
+        "Name": "v",
+        "QuoteType": 1,
+        "NamePos": 141,
+        "NameEnd": 142
+      }
+    ]
+  },
+  {
+    "SetPos": 144,
+    "StatementEnd": 181,
+    "OnCluster": null,
+    "Mode": "NONE",
+    "Roles": null,
+    "To": [
+      {
+        "Name": "CURRENT_USER",
+        "QuoteType": 1,
+        "NamePos": 169,
+        "NameEnd": 181
+      }
+    ]
+  },
+  {
+    "SetPos": 183,
+    "StatementEnd": 229,
+    "OnCluster": null,
+    "Mode": "ALL",
+    "Roles": null,
+    "Except": [
+      {
+        "Name": "r1",
+        "QuoteType": 1,
+        "NamePos": 211,
+        "NameEnd": 213
+      }
+    ],
+    "To": null,
+    "ToAll": true,
+    "ToExcept": [
+      {
+        "Name": "v",
+        "QuoteType": 1,
+        "NamePos": 228,
+        "NameEnd": 229
+      }
+    ]
+  },
+  {
+    "SetPos": 231,
+    "StatementEnd": 277,
+    "OnCluster": {
+      "OnPos": 248,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 259,
+        "NameEnd": 269
+      }
+    },
+    "Mode": "",
+    "Roles": [
+      {
+        "Name": "r1",
+        "QuoteType": 1,
+        "NamePos": 270,
+        "NameEnd": 272
+      }
+    ],
+    "To": [
+      {
+        "Name": "u",
+        "QuoteType": 1,
+        "NamePos": 276,
+        "NameEnd": 277
+      }
+    ]
+  },
+  {
+    "SetPos": 279,
+    "Settings": {
+      "SettingsPos": 283,
+      "ListEnd": 293,
+      "Items": [
+        {
+          "SettingsPos": 283,
+          "Name": {
+            "Name": "role",
+            "QuoteType": 1,
+            "NamePos": 283,
+            "NameEnd": 287
+          },
+          "Expr": {
+            "LiteralPos": 290,
+            "LiteralEnd": 293,
+            "Literal": "x"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "ExecutePos": 295,
+    "User": {
+      "Name": "u",
+      "QuoteType": 1,
+      "NamePos": 306,
+      "NameEnd": 307
+    },
+    "Statement": {
+      "SelectPos": 308,
+      "StatementEnd": 316,
+      "With": null,
+      "Top": null,
+      "HasDistinct": false,
+      "DistinctOn": null,
+      "SelectItems": [
+        {
+          "Expr": {
+            "NumPos": 315,
+            "NumEnd": 316,
+            "Literal": "1",
+            "Base": 10
+          },
+          "Modifiers": [],
+          "Alias": null
+        }
+      ],
+      "From": null,
+      "Window": null,
+      "Prewhere": null,
+      "Where": null,
+      "GroupBy": null,
+      "WithTotal": false,
+      "Having": null,
+      "Qualify": null,
+      "OrderBy": null,
+      "LimitBy": null,
+      "Limit": null,
+      "Settings": null,
+      "Format": null,
+      "UnionAll": null,
+      "UnionDistinct": null,
+      "Except": null,
+      "Intersect": null
+    }
+  },
+  {
+    "ExecutePos": 318,
+    "User": {
+      "LiteralPos": 329,
+      "LiteralEnd": 332,
+      "Literal": "u"
+    },
+    "Statement": {
+      "SelectPos": 333,
+      "StatementEnd": 353,
+      "With": {
+        "WithPos": 333,
+        "EndPos": 339,
+        "CTEs": [
+          {
+            "CTEPos": 338,
+            "Expr": {
+              "NumPos": 338,
+              "NumEnd": 339,
+              "Literal": "1",
+              "Base": 10
+            },
+            "Alias": {
+              "Name": "x",
+              "QuoteType": 1,
+              "NamePos": 343,
+              "NameEnd": 344
+            }
+          }
+        ]
+      },
+      "Top": null,
+      "HasDistinct": false,
+      "DistinctOn": null,
+      "SelectItems": [
+        {
+          "Expr": {
+            "Name": "x",
+            "QuoteType": 1,
+            "NamePos": 352,
+            "NameEnd": 353
+          },
+          "Modifiers": [],
+          "Alias": null
+        }
+      ],
+      "From": null,
+      "Window": null,
+      "Prewhere": null,
+      "Where": null,
+      "GroupBy": null,
+      "WithTotal": false,
+      "Having": null,
+      "Qualify": null,
+      "OrderBy": null,
+      "LimitBy": null,
+      "Limit": null,
+      "Settings": null,
+      "Format": null,
+      "UnionAll": null,
+      "UnionDistinct": null,
+      "Except": null,
+      "Intersect": null
+    }
+  },
+  {
+    "ExecutePos": 355,
+    "User": {
+      "Name": "u",
+      "QuoteType": 1,
+      "NamePos": 366,
+      "NameEnd": 367
+    },
+    "Statement": null
+  },
+  {
+    "MovePos": 369,
+    "Kind": "USER",
+    "Names": [
+      {
+        "Name": "u",
+        "QuoteType": 1,
+        "NamePos": 379,
+        "NameEnd": 380
+      },
+      {
+        "Name": "v",
+        "QuoteType": 1,
+        "NamePos": 382,
+        "NameEnd": 383
+      }
+    ],
+    "Storage": {
+      "LiteralPos": 387,
+      "LiteralEnd": 404,
+      "Literal": "local_directory"
+    }
+  },
+  {
+    "MovePos": 406,
+    "Kind": "SETTINGS PROFILE",
+    "Names": [
+      {
+        "Name": "p",
+        "QuoteType": 1,
+        "NamePos": 428,
+        "NameEnd": 429
+      }
+    ],
+    "Storage": {
+      "Name": "local_directory",
+      "QuoteType": 1,
+      "NamePos": 433,
+      "NameEnd": 448
+    }
+  }
+]

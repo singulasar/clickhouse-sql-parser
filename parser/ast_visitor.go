@@ -204,6 +204,10 @@ type ASTVisitor interface {
 	VisitGrantPrivilegeExpr(expr *GrantPrivilegeStmt) error
 	VisitGrantRoleStmt(expr *GrantRoleStmt) error
 	VisitRevokeStmt(expr *RevokeStmt) error
+	VisitSetRoleStmt(expr *SetRoleStmt) error
+	VisitSetDefaultRoleStmt(expr *SetDefaultRoleStmt) error
+	VisitExecuteAsStmt(expr *ExecuteAsStmt) error
+	VisitMoveAccessStmt(expr *MoveAccessStmt) error
 	VisitShowExpr(expr *ShowStmt) error
 	VisitDescribeExpr(expr *DescribeStmt) error
 	VisitSelectItem(expr *SelectItem) error
@@ -1636,6 +1640,34 @@ func (v *DefaultASTVisitor) VisitGrantRoleStmt(expr *GrantRoleStmt) error {
 }
 
 func (v *DefaultASTVisitor) VisitRevokeStmt(expr *RevokeStmt) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitSetRoleStmt(expr *SetRoleStmt) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitSetDefaultRoleStmt(expr *SetDefaultRoleStmt) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitExecuteAsStmt(expr *ExecuteAsStmt) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitMoveAccessStmt(expr *MoveAccessStmt) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}
