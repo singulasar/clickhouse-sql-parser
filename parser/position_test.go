@@ -177,3 +177,14 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestBackupRestoreEnd(t *testing.T) {
+	for _, sql := range []string{
+		"BACKUP TABLE t TO Null",
+		"BACKUP TABLE t TO Null ASYNC",
+		"BACKUP TABLE t TO Null SETTINGS a = 1 SYNC",
+		"RESTORE ALL EXCEPT DATABASES d FROM Null",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}
