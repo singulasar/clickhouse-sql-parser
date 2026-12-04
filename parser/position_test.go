@@ -159,3 +159,16 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestShowStmtEnd(t *testing.T) {
+	for _, sql := range []string{
+		"SHOW CREATE DATABASE d",
+		"SHOW CREATE t",
+		"SHOW TABLES LIMIT 5",
+		"SHOW COLUMNS FROM t FROM d",
+		"SHOW INDEXES FROM t WHERE a = 1",
+		"SHOW CLUSTER 'c'",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}
