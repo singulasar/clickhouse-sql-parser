@@ -445,8 +445,8 @@ func (p *Parser) parseJoinExpr(pos Pos) (expr Expr, err error) {
 // LOCAL, which this parser reads only as a join locality.
 var tableAliasRestrictedKeywords = NewSet(
 	KeywordAll, KeywordAnti, KeywordAny, KeywordArray, KeywordAsof,
-	KeywordFinal, KeywordFull, KeywordGlobal, KeywordIntersect, KeywordJoin,
-	KeywordLeft, KeywordLocal, KeywordQualify, KeywordRight, KeywordSample,
+	KeywordFetch, KeywordFinal, KeywordFull, KeywordGlobal, KeywordIntersect, KeywordJoin,
+	KeywordLeft, KeywordLocal, KeywordOnly, KeywordQualify, KeywordRight, KeywordSample,
 	KeywordSemi,
 )
 
@@ -676,7 +676,7 @@ func (p *Parser) parseGroupByClause(pos Pos) (*GroupByClause, error) {
 }
 
 func (p *Parser) tryParseLimitAfterLimitByClause(pos Pos) (*LimitClause, error) {
-	if !p.matchKeyword(KeywordLimit) {
+	if !p.matchKeyword(KeywordLimit) && !p.matchKeyword(KeywordFetch) {
 		return nil, nil
 	}
 
@@ -684,7 +684,7 @@ func (p *Parser) tryParseLimitAfterLimitByClause(pos Pos) (*LimitClause, error) 
 }
 
 func (p *Parser) tryParseLimitClause(pos Pos) (*LimitClause, error) {
-	if !p.matchKeyword(KeywordLimit) && !p.matchKeyword(KeywordOffset) {
+	if !p.matchKeyword(KeywordLimit) && !p.matchKeyword(KeywordOffset) && !p.matchKeyword(KeywordFetch) {
 		return nil, nil
 	}
 
@@ -696,7 +696,7 @@ func (p *Parser) parseLimitClause(pos Pos) (*LimitClause, error) {
 	var offset Expr
 	var err error
 	var withTies bool
-	var withTiesEnd Pos
+	var withTiesEnd, rowsEnd Pos
 	if p.tryConsumeKeywords(KeywordLimit) {
 		limit, err = p.parseExpr(p.Pos())
 		if err != nil {
@@ -718,8 +718,8 @@ func (p *Parser) parseLimitClause(pos Pos) (*LimitClause, error) {
 		} else {
 			withTiesEnd, withTies = p.tryConsumeWithTies()
 		}
-	} else if p.tryConsumeKeywords(KeywordOffset) {
-		offset, err = p.parseExpr(p.Pos())
+	} else {
+		limit, offset, withTiesEnd, withTies, rowsEnd, err = p.parseOffsetFetch()
 	}
 
 	if err != nil {
@@ -732,7 +732,52 @@ func (p *Parser) parseLimitClause(pos Pos) (*LimitClause, error) {
 		Offset:      offset,
 		WithTies:    withTies,
 		WithTiesEnd: withTiesEnd,
+		RowsEnd:     rowsEnd,
 	}, nil
+}
+
+// parseOffsetFetch reads the clauses that stand in for LIMIT: OFFSET m [ROW|ROWS]
+// and FETCH FIRST|NEXT n ROW|ROWS ONLY|WITH TIES, alone or OFFSET first. ROW or
+// ROWS is required after OFFSET m when FETCH follows.
+func (p *Parser) parseOffsetFetch() (limit, offset Expr, withTiesEnd Pos, withTies bool, rowsEnd Pos, err error) {
+	hasRows := false
+	if p.tryConsumeKeywords(KeywordOffset) {
+		if offset, err = p.parseExpr(p.Pos()); err != nil {
+			return
+		}
+		if p.matchKeyword(KeywordRow) || p.matchKeyword(KeywordRows) {
+			hasRows = true
+			rowsEnd = p.End()
+			_ = p.lexer.consumeToken()
+		}
+		if !hasRows || !p.matchKeyword(KeywordFetch) {
+			return
+		}
+	}
+	if !p.tryConsumeKeywords(KeywordFetch) {
+		return
+	}
+	if !p.tryConsumeKeywords(KeywordFirst) && !p.tryConsumeKeywords(KeywordNext) {
+		err = p.expectKeyword(KeywordFirst)
+		return
+	}
+	if limit, err = p.parseExpr(p.Pos()); err != nil {
+		return
+	}
+	if !p.tryConsumeKeywords(KeywordRow) {
+		if err = p.expectKeyword(KeywordRows); err != nil {
+			return
+		}
+	}
+	if p.matchKeyword(KeywordOnly) {
+		rowsEnd = p.End()
+		_ = p.lexer.consumeToken()
+		return
+	}
+	if withTiesEnd, withTies = p.tryConsumeWithTies(); !withTies {
+		err = p.expectKeyword(KeywordOnly)
+	}
+	return
 }
 
 // tryConsumeWithTies consumes WITH TIES and returns the end of TIES. WITH also
