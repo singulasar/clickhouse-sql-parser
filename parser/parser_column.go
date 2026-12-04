@@ -595,7 +595,14 @@ func (p *Parser) parseColumnExpr(pos Pos) (Expr, error) { //nolint:funlen
 			return nil, err
 		}
 		if nextToken != nil && nextToken.Kind == TokenKindString {
-			return p.parseString(p.Pos())
+			typePos := p.Pos()
+			typeName := strings.ToUpper(p.current().String)
+			_ = p.lexer.consumeToken()
+			value, err := p.parseString(p.Pos())
+			if err != nil {
+				return nil, err
+			}
+			return &TypedStringLiteral{TypePos: typePos, Type: typeName, Value: value}, nil
 		}
 		return p.parseIdentOrFunction(pos)
 	case p.matchKeyword(KeywordCast):
@@ -779,16 +786,30 @@ func (p *Parser) parseInterval(requireKeyword bool) (*IntervalExpr, error) {
 			return nil, err
 		}
 	}
+	// INTERVAL '1 day' carries its unit in the string. A string with a unit after it, INTERVAL '1' DAY, is a value.
+	if requireKeyword && p.matchTokenKind(TokenKindString) {
+		str, err := p.parseString(p.Pos())
+		if err != nil {
+			return nil, err
+		}
+		if !p.matchTokenKind(TokenKindIdent) || !isIntervalUnit(p.current().String) {
+			return &IntervalExpr{IntervalPos: intervalPos, Expr: str}, nil
+		}
+		return p.parseIntervalUnit(intervalPos, str)
+	}
 	expr, err := p.parseExpr(p.Pos())
 	if err != nil {
 		return nil, err
 	}
+	return p.parseIntervalUnit(intervalPos, expr)
+}
 
+func (p *Parser) parseIntervalUnit(intervalPos Pos, expr Expr) (*IntervalExpr, error) {
 	unit, err := p.parseIdent()
 	if err != nil {
 		return nil, err
 	}
-	if !intervalUnits.Contains(strings.ToUpper(unit.Name)) {
+	if !isIntervalUnit(unit.Name) {
 		return nil, fmt.Errorf("unknown interval type: <%q>", unit.Name)
 	}
 	return &IntervalExpr{
