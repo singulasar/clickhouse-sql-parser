@@ -102,8 +102,12 @@ func (p *Parser) parseAlterTableAdd(pos Pos) (AlterTableClause, error) {
 		return p.parseAlterTableAddIndex(pos)
 	case p.matchKeyword(KeywordProjection):
 		return p.parseAlterTableAddProjection(pos)
+	case p.matchKeyword(KeywordConstraint):
+		return p.parseAlterTableAddConstraint(pos)
+	case p.matchKeyword(KeywordStatistics):
+		return p.parseAlterTableStatistics(pos, KeywordAdd)
 	default:
-		return nil, errors.New("expected token: COLUMN|INDEX|PROJECTION")
+		return nil, errors.New("expected token: COLUMN|INDEX|PROJECTION|CONSTRAINT|STATISTICS")
 	}
 }
 
@@ -322,6 +326,10 @@ func (p *Parser) parseAlterTableDrop(pos Pos) (AlterTableClause, error) {
 	switch {
 	case p.matchKeyword(KeywordColumn), p.matchKeyword(KeywordIndex), p.matchKeyword(KeywordProjection):
 		return p.parseAlterTableDropClause(pos)
+	case p.matchKeyword(KeywordConstraint):
+		return p.parseAlterTableDropConstraint(pos)
+	case p.matchKeyword(KeywordStatistics):
+		return p.parseAlterTableStatistics(pos, KeywordDrop)
 	case p.matchKeyword(KeywordDetached), p.matchKeyword(KeywordPartition):
 		return p.parseAlterTableDropPartition(pos)
 	default:
@@ -511,6 +519,9 @@ func (p *Parser) parseAlterTableRemoveTTL(pos Pos) (AlterTableClause, error) {
 		return nil, err
 	}
 
+	if p.matchKeyword(KeywordSample) {
+		return p.parseAlterTableSampleBy(pos, true)
+	}
 	if err := p.expectKeyword(KeywordTtl); err != nil {
 		return nil, err
 	}
@@ -524,6 +535,9 @@ func (p *Parser) parseAlterTableRemoveTTL(pos Pos) (AlterTableClause, error) {
 func (p *Parser) parseAlterTableClear(pos Pos) (AlterTableClause, error) {
 	if err := p.expectKeyword(KeywordClear); err != nil {
 		return nil, err
+	}
+	if p.matchKeyword(KeywordStatistics) {
+		return p.parseAlterTableStatistics(pos, KeywordClear)
 	}
 	return p.parseAlterTableClearClause(pos)
 }
@@ -635,6 +649,12 @@ func (p *Parser) parseAlterTableModify(pos Pos) (AlterTableClause, error) {
 	}
 
 	switch {
+	case p.matchKeyword(KeywordStatistics):
+		return p.parseAlterTableStatistics(pos, KeywordModify)
+	case p.matchKeyword(KeywordComment):
+		return p.parseAlterTableModifyComment(pos)
+	case p.matchKeyword(KeywordSample):
+		return p.parseAlterTableSampleBy(pos, false)
 	case p.matchKeyword(KeywordColumn):
 		return p.parseAlterTableModifyColumn(pos)
 	case p.matchKeyword(KeywordTtl):
@@ -789,12 +809,14 @@ func (p *Parser) parseAlterTableMaterialize(pos Pos) (AlterTableClause, error) {
 	}
 	var kind string
 	switch {
+	case p.matchKeyword(KeywordStatistics):
+		return p.parseAlterTableStatistics(pos, KeywordMaterialize)
 	case p.matchKeyword(KeywordIndex):
 		kind = KeywordIndex
 	case p.matchKeyword(KeywordProjection):
 		kind = KeywordProjection
 	default:
-		return nil, fmt.Errorf("expected keyword: INDEX|PROJECTION, but got %q", p.currentTokenKind())
+		return nil, fmt.Errorf("expected keyword: INDEX|PROJECTION|STATISTICS, but got %q", p.currentTokenKind())
 	}
 	_ = p.lexer.consumeToken()
 

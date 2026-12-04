@@ -1043,6 +1043,36 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.WhereClause, fn) {
 			return false
 		}
+	case *AlterTableAddConstraint:
+		if !Walk(n.Constraint, fn) {
+			return false
+		}
+	case *AlterTableDropConstraint:
+		if !Walk(n.Name, fn) {
+			return false
+		}
+	case *AlterTableModifyComment:
+		if !Walk(n.Comment, fn) {
+			return false
+		}
+	case *AlterTableSampleBy:
+		if !Walk(n.Expr, fn) {
+			return false
+		}
+	case *AlterTableStatistics:
+		for _, column := range n.Columns {
+			if !Walk(column, fn) {
+				return false
+			}
+		}
+		for _, statisticsType := range n.Types {
+			if !Walk(statisticsType, fn) {
+				return false
+			}
+		}
+		if !Walk(n.Partition, fn) {
+			return false
+		}
 	case *AlterTableUpdate:
 		for _, assignment := range n.Assignments {
 			if !Walk(assignment, fn) {

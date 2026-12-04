@@ -156,6 +156,69 @@ func (p *BinaryOperation) writeOperatorPrefix(formatter *Formatter) {
 	}
 }
 
+func (a *AlterTableAddConstraint) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("ADD ")
+	if a.IfNotExists {
+		formatter.WriteString("CONSTRAINT IF NOT EXISTS ")
+		a.Constraint.formatBody(formatter)
+		return
+	}
+	formatter.WriteExpr(a.Constraint)
+}
+
+func (a *AlterTableDropConstraint) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("DROP CONSTRAINT ")
+	if a.IfExists {
+		formatter.WriteString("IF EXISTS ")
+	}
+	formatter.WriteExpr(a.Name)
+}
+
+func (a *AlterTableModifyComment) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("MODIFY COMMENT ")
+	formatter.WriteExpr(a.Comment)
+}
+
+func (a *AlterTableSampleBy) FormatSQL(formatter *Formatter) {
+	if a.IsRemove {
+		formatter.WriteString("REMOVE SAMPLE BY")
+		return
+	}
+	formatter.WriteString("MODIFY SAMPLE BY ")
+	formatter.WriteExpr(a.Expr)
+}
+
+func (a *AlterTableStatistics) FormatSQL(formatter *Formatter) {
+	formatter.WriteString(a.Action + " STATISTICS ")
+	if a.IfNotExists {
+		formatter.WriteString("IF NOT EXISTS ")
+	}
+	if a.IfExists {
+		formatter.WriteString("IF EXISTS ")
+	}
+	if a.All {
+		formatter.WriteString("ALL")
+	}
+	for i, column := range a.Columns {
+		if i > 0 {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(column)
+	}
+	for i, statisticsType := range a.Types {
+		if i == 0 {
+			formatter.WriteString(" TYPE ")
+		} else {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(statisticsType)
+	}
+	if a.Partition != nil {
+		formatter.WriteString(" IN ")
+		formatter.WriteExpr(a.Partition)
+	}
+}
+
 func (p *BinaryOperation) FormatSQL(formatter *Formatter) {
 	if p.isLogicalOp() && formatter.mode == FormatModeBeautify {
 		p.writeLogicalOperand(formatter, p.LeftExpr)
@@ -760,6 +823,11 @@ func (c *CompressionCodec) FormatSQL(formatter *Formatter) {
 
 func (c *ConstraintClause) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("CONSTRAINT ")
+	c.formatBody(formatter)
+}
+
+// formatBody writes what follows CONSTRAINT: the name, CHECK or ASSUME, and the expression.
+func (c *ConstraintClause) formatBody(formatter *Formatter) {
 	formatter.WriteExpr(c.Constraint)
 	if c.IsAssume {
 		formatter.WriteString(" ASSUME ")

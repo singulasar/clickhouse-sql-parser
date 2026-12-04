@@ -221,6 +221,7 @@ const (
 	KeywordSource       = "SOURCE"
 	KeywordStart        = "START"
 	KeywordStaleness    = "STALENESS"
+	KeywordStatistics   = "STATISTICS"
 	KeywordStep         = "STEP"
 	KeywordStop         = "STOP"
 	KeywordSubstring    = "SUBSTRING"
@@ -559,6 +560,7 @@ var keywords = NewSet(
 	KeywordSource,
 	KeywordStart,
 	KeywordStaleness,
+	KeywordStatistics,
 	KeywordStep,
 	KeywordStop,
 	KeywordSubstring,

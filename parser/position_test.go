@@ -159,3 +159,17 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
 }
+
+func TestAlterTablePropertiesEnd(t *testing.T) {
+	for _, sql := range []string{
+		"ALTER TABLE t ADD CONSTRAINT c CHECK a > 0",
+		"ALTER TABLE t MODIFY COMMENT 'x'",
+		"ALTER TABLE t MODIFY SAMPLE BY a",
+		"ALTER TABLE t REMOVE SAMPLE BY",
+		"ALTER TABLE t ADD STATISTICS a TYPE tdigest",
+		"ALTER TABLE t DROP STATISTICS ALL",
+		"ALTER TABLE t CLEAR STATISTICS a IN PARTITION 'p'",
+	} {
+		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
+	}
+}
