@@ -1208,19 +1208,16 @@ func (p *Parser) parseSelectQuery(_ Pos) (*SelectQuery, error) {
 			selectStmt.StatementEnd = settings.End()
 		}
 
-		format, err := p.tryParseFormat(p.Pos())
-		if err != nil {
+		// SETTINGS after the output clauses is a second one; ClickHouse
+		// rejects it when SETTINGS already followed the ')'.
+		if err := p.parseQueryOutput(selectStmt, settings == nil); err != nil {
 			return nil, err
 		}
-		if format != nil {
-			selectStmt.Format = format
-			selectStmt.StatementEnd = format.End()
-		}
 
-		// ClickHouse allows a set operator after ')' only when no SETTINGS
-		// or FORMAT was consumed: (SELECT 1) SETTINGS a=1 UNION ALL SELECT 2
-		// is a syntax error there.
-		if settings != nil || format != nil {
+		// ClickHouse allows a set operator after ')' only when no SETTINGS,
+		// INTO OUTFILE or FORMAT was consumed: (SELECT 1) SETTINGS a=1 UNION
+		// ALL SELECT 2 is a syntax error there.
+		if settings != nil || selectStmt.IntoOutfile != nil || selectStmt.Format != nil {
 			return selectStmt, nil
 		}
 	} else {
@@ -1416,15 +1413,7 @@ func (p *Parser) parseSelectStmt(pos Pos) (*SelectQuery, error) { // nolint: fun
 		statementEnd = settings.End()
 	}
 
-	format, err := p.tryParseFormat(p.Pos())
-	if err != nil {
-		return nil, err
-	}
-	if format != nil {
-		statementEnd = format.End()
-	}
-
-	return &SelectQuery{
+	selectStmt := &SelectQuery{
 		With:         withClause,
 		SelectPos:    pos,
 		StatementEnd: statementEnd,
@@ -1443,9 +1432,45 @@ func (p *Parser) parseSelectStmt(pos Pos) (*SelectQuery, error) { // nolint: fun
 		LimitBy:      limitBy,
 		Limit:        limit,
 		Settings:     settings,
-		Format:       format,
 		WithTotal:    withTotal,
-	}, nil
+	}
+	if err := p.parseQueryOutput(selectStmt, true); err != nil {
+		return nil, err
+	}
+	return selectStmt, nil
+}
+
+// parseQueryOutput reads the clauses ClickHouse allows after a query, in this
+// order: INTO OUTFILE, FORMAT, and a SETTINGS that applies to the whole query.
+func (p *Parser) parseQueryOutput(query *SelectQuery, allowSettings bool) error {
+	outfile, err := p.tryParseIntoOutfile(p.Pos())
+	if err != nil {
+		return err
+	}
+	if outfile != nil {
+		query.IntoOutfile = outfile
+		query.StatementEnd = outfile.End()
+	}
+	format, err := p.tryParseFormat(p.Pos())
+	if err != nil {
+		return err
+	}
+	if format != nil {
+		query.Format = format
+		query.StatementEnd = format.End()
+	}
+	if !allowSettings || (outfile == nil && format == nil) {
+		return nil
+	}
+	settings, err := p.tryParseSettingsClause(p.Pos())
+	if err != nil {
+		return err
+	}
+	if settings != nil {
+		query.OutputSettings = settings
+		query.StatementEnd = settings.End()
+	}
+	return nil
 }
 
 func (p *Parser) parseCTEStmt(pos Pos) (*CTEStmt, error) {

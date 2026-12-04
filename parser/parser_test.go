@@ -204,6 +204,14 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE (x",         // Missing closing paren
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE x AS x + 1", // Missing parens around column list
 		"ALTER TABLE foo_mv MODIFY QUERY AS SELECT * FROM baz",        // MODIFY QUERY followed by an invalid query
+		// INTO OUTFILE options come in a fixed order and before FORMAT; only one SETTINGS may follow the output clauses
+		"SELECT 1 INTO OUTFILE 'x.csv' AND STDOUT APPEND",
+		"SELECT 1 INTO OUTFILE 'x.csv' TRUNCATE APPEND",
+		"SELECT 1 INTO OUTFILE 'x.csv' COMPRESSION 'gzip' APPEND",
+		"SELECT 1 INTO OUTFILE 'x.csv' LEVEL 3",
+		"SELECT 1 FORMAT CSV INTO OUTFILE 'x.csv'",
+		"SELECT 1 FORMAT CSV SETTINGS a = 1 SETTINGS b = 2",
+		"(SELECT 1) SETTINGS a = 1 FORMAT CSV SETTINGS b = 2",
 		// A sorting key is a single expression, so a key over several columns
 		// is written as a tuple. A comma starts the next engine clause in
 		// CREATE TABLE and the next clause in ALTER TABLE.
