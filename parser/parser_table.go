@@ -652,8 +652,11 @@ func (p *Parser) parseTableColumns() ([]Expr, error) {
 			if err != nil {
 				return nil, err
 			}
-			if err := p.expectKeyword(KeywordCheck); err != nil {
-				return nil, err
+			isAssume := p.tryConsumeKeywords(KeywordAssume)
+			if !isAssume {
+				if err := p.expectKeyword(KeywordCheck); err != nil {
+					return nil, err
+				}
 			}
 			expr, err := p.parseExpr(p.Pos())
 			if err != nil {
@@ -663,6 +666,7 @@ func (p *Parser) parseTableColumns() ([]Expr, error) {
 				ConstraintPos: constraintPos,
 				Constraint:    ident,
 				Expr:          expr,
+				IsAssume:      isAssume,
 			})
 		case p.matchKeyword(KeywordProjection):
 			projection, err := p.parseTableProjection(p.Pos(), true)

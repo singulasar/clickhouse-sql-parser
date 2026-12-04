@@ -204,6 +204,10 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE (x",         // Missing closing paren
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE x AS x + 1", // Missing parens around column list
 		"ALTER TABLE foo_mv MODIFY QUERY AS SELECT * FROM baz",        // MODIFY QUERY followed by an invalid query
+		// A CONSTRAINT needs CHECK or ASSUME and an expression, and has a name
+		"CREATE TABLE t (a UInt8, CONSTRAINT c ASSUME) ENGINE = MergeTree ORDER BY a",
+		"CREATE TABLE t (a UInt8, CONSTRAINT c a > 0) ENGINE = MergeTree ORDER BY a",
+		"CREATE TABLE t (a UInt8, CONSTRAINT ASSUME a > 0) ENGINE = MergeTree ORDER BY a",
 		// A sorting key is a single expression, so a key over several columns
 		// is written as a tuple. A comma starts the next engine clause in
 		// CREATE TABLE and the next clause in ALTER TABLE.

@@ -759,8 +759,13 @@ func (c *CompressionCodec) FormatSQL(formatter *Formatter) {
 }
 
 func (c *ConstraintClause) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("CONSTRAINT ")
 	formatter.WriteExpr(c.Constraint)
-	formatter.WriteByte(whitespace)
+	if c.IsAssume {
+		formatter.WriteString(" ASSUME ")
+	} else {
+		formatter.WriteString(" CHECK ")
+	}
 	formatter.WriteExpr(c.Expr)
 }
 
