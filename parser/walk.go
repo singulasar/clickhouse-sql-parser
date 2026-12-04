@@ -909,6 +909,9 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Partition, fn) {
 			return false
 		}
+		if !Walk(n.Part, fn) {
+			return false
+		}
 		if !Walk(n.From, fn) {
 			return false
 		}
@@ -916,8 +919,14 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Partition, fn) {
 			return false
 		}
+		if !Walk(n.Part, fn) {
+			return false
+		}
 	case *AlterTableDropPartition:
 		if !Walk(n.Partition, fn) {
+			return false
+		}
+		if !Walk(n.Part, fn) {
 			return false
 		}
 	case *AlterTableMaterializeProjection:
@@ -936,6 +945,9 @@ func Walk(node Expr, fn WalkFunc) bool {
 		}
 	case *AlterTableFreezePartition:
 		if !Walk(n.Partition, fn) {
+			return false
+		}
+		if !Walk(n.WithName, fn) {
 			return false
 		}
 	case *AlterTableAddColumn:

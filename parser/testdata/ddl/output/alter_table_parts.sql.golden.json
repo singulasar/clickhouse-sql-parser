@@ -1,0 +1,319 @@
+[
+  {
+    "AlterPos": 0,
+    "StatementEnd": 35,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 12,
+        "NameEnd": 13
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "DropPos": 14,
+        "HasDetached": false,
+        "Partition": null,
+        "Part": {
+          "LiteralPos": 24,
+          "LiteralEnd": 35,
+          "Literal": "all_1_1_0"
+        }
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 37,
+    "StatementEnd": 78,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 49,
+        "NameEnd": 50
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "DropPos": 51,
+        "HasDetached": true,
+        "Partition": {
+          "PartitionPos": 65,
+          "Expr": null,
+          "ID": null,
+          "All": true,
+          "AllEnd": 78
+        }
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 80,
+    "StatementEnd": 120,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 92,
+        "NameEnd": 93
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "DropPos": 94,
+        "HasDetached": false,
+        "Partition": {
+          "PartitionPos": 99,
+          "Expr": null,
+          "ID": {
+            "LiteralPos": 112,
+            "LiteralEnd": 120,
+            "Literal": "202601"
+          },
+          "All": false
+        }
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 122,
+    "StatementEnd": 159,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 134,
+        "NameEnd": 135
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "DetachPos": 136,
+        "Partition": null,
+        "Part": {
+          "LiteralPos": 148,
+          "LiteralEnd": 159,
+          "Literal": "all_1_1_0"
+        }
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 161,
+    "StatementEnd": 203,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 173,
+        "NameEnd": 174
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "DetachPos": 175,
+        "Partition": {
+          "PartitionPos": 182,
+          "Expr": null,
+          "ID": {
+            "LiteralPos": 195,
+            "LiteralEnd": 203,
+            "Literal": "202601"
+          },
+          "All": false
+        }
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 205,
+    "StatementEnd": 254,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 217,
+        "NameEnd": 218
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "AttachPos": 219,
+        "Partition": {
+          "PartitionPos": 226,
+          "Expr": null,
+          "ID": {
+            "LiteralPos": 239,
+            "LiteralEnd": 247,
+            "Literal": "202601"
+          },
+          "All": false
+        },
+        "From": {
+          "Database": null,
+          "Table": {
+            "Name": "u",
+            "QuoteType": 1,
+            "NamePos": 253,
+            "NameEnd": 254
+          }
+        }
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 256,
+    "StatementEnd": 276,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 268,
+        "NameEnd": 269
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "FreezePos": 270,
+        "StatementEnd": 276,
+        "Partition": null
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 278,
+    "StatementEnd": 338,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 290,
+        "NameEnd": 291
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "FreezePos": 292,
+        "StatementEnd": 338,
+        "Partition": {
+          "PartitionPos": 299,
+          "Expr": {
+            "LiteralPos": 309,
+            "LiteralEnd": 318,
+            "Literal": "2026-01"
+          },
+          "ID": null,
+          "All": false
+        },
+        "WithName": {
+          "LiteralPos": 329,
+          "LiteralEnd": 338,
+          "Literal": "backup1"
+        }
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 340,
+    "StatementEnd": 404,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 352,
+        "NameEnd": 353
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "FreezePos": 354,
+        "StatementEnd": 404,
+        "Partition": {
+          "PartitionPos": 363,
+          "Expr": null,
+          "ID": {
+            "LiteralPos": 376,
+            "LiteralEnd": 384,
+            "Literal": "202601"
+          },
+          "All": false
+        },
+        "IsUnfreeze": true,
+        "WithName": {
+          "LiteralPos": 395,
+          "LiteralEnd": 404,
+          "Literal": "backup1"
+        }
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 406,
+    "StatementEnd": 458,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 418,
+        "NameEnd": 419
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "DropPos": 420,
+        "HasDetached": false,
+        "Partition": null,
+        "Part": {
+          "LiteralPos": 430,
+          "LiteralEnd": 433,
+          "Literal": "a"
+        }
+      },
+      {
+        "DetachPos": 435,
+        "Partition": null,
+        "Part": {
+          "LiteralPos": 447,
+          "LiteralEnd": 450,
+          "Literal": "b"
+        }
+      },
+      {
+        "FreezePos": 452,
+        "StatementEnd": 458,
+        "Partition": null
+      }
+    ],
+    "Settings": null
+  }
+]

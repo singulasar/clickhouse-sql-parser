@@ -274,7 +274,7 @@ func (a *AlterTableAddProjection) FormatSQL(formatter *Formatter) {
 
 func (a *AlterTableAttachPartition) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("ATTACH ")
-	formatter.WriteExpr(a.Partition)
+	formatter.writePartitionOrPart(a.Partition, a.Part)
 	if a.From != nil {
 		formatter.WriteString(" FROM ")
 		formatter.WriteExpr(a.From)
@@ -332,7 +332,7 @@ func (a *AlterTableDelete) FormatSQL(formatter *Formatter) {
 
 func (a *AlterTableDetachPartition) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("DETACH ")
-	formatter.WriteExpr(a.Partition)
+	formatter.writePartitionOrPart(a.Partition, a.Part)
 }
 
 func (a *AlterTableDropColumn) FormatSQL(formatter *Formatter) {
@@ -356,7 +356,7 @@ func (a *AlterTableDropPartition) FormatSQL(formatter *Formatter) {
 	if a.HasDetached {
 		formatter.WriteString("DETACHED ")
 	}
-	formatter.WriteExpr(a.Partition)
+	formatter.writePartitionOrPart(a.Partition, a.Part)
 }
 
 func (a *AlterTableDropProjection) FormatSQL(formatter *Formatter) {
@@ -368,10 +368,18 @@ func (a *AlterTableDropProjection) FormatSQL(formatter *Formatter) {
 }
 
 func (a *AlterTableFreezePartition) FormatSQL(formatter *Formatter) {
-	formatter.WriteString("FREEZE")
+	if a.IsUnfreeze {
+		formatter.WriteString("UNFREEZE")
+	} else {
+		formatter.WriteString("FREEZE")
+	}
 	if a.Partition != nil {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(a.Partition)
+	}
+	if a.WithName != nil {
+		formatter.WriteString(" WITH NAME ")
+		formatter.WriteExpr(a.WithName)
 	}
 }
 
@@ -2120,6 +2128,7 @@ func (p *PartitionByClause) FormatSQL(formatter *Formatter) {
 func (p *PartitionClause) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("PARTITION ")
 	if p.ID != nil {
+		formatter.WriteString("ID ")
 		formatter.WriteExpr(p.ID)
 	} else if p.All {
 		formatter.WriteString("ALL")
@@ -2513,6 +2522,16 @@ func (s *ShowStmt) FormatSQL(formatter *Formatter) {
 		formatter.WriteExpr(s.Format)
 	}
 
+}
+
+// writePartitionOrPart writes the PARTITION clause, or PART 'name' when there is no partition.
+func (f *Formatter) writePartitionOrPart(partition *PartitionClause, part *StringLiteral) {
+	if part != nil {
+		f.WriteString("PART ")
+		f.WriteExpr(part)
+		return
+	}
+	f.WriteExpr(partition)
 }
 
 func (f *Formatter) writeHeredoc(delimiter, body string) {
