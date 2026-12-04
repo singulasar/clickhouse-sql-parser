@@ -1716,6 +1716,8 @@ func (p *Parser) parseStmt(pos Pos) (Expr, error) {
 		expr, err = p.parseSystemStmt(pos)
 	case p.matchKeyword(KeywordOptimize):
 		expr, err = p.parseOptimizeStmt(pos)
+	case p.matchKeyword(KeywordBackup), p.matchKeyword(KeywordRestore):
+		expr, err = p.parseBackupStmt(pos)
 	case p.matchKeyword(KeywordCheck):
 		expr, err = p.parseCheckStmt(pos)
 	case p.matchKeyword(KeywordExplain):
