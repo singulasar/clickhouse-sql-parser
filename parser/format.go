@@ -1642,6 +1642,28 @@ func (h *HavingClause) FormatSQL(formatter *Formatter) {
 	formatter.WriteExpr(h.Expr)
 }
 
+func (i *IntoOutfileClause) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("INTO OUTFILE ")
+	formatter.WriteExpr(i.File)
+	if i.HasAppend {
+		formatter.WriteString(" APPEND")
+	}
+	if i.HasTruncate {
+		formatter.WriteString(" TRUNCATE")
+	}
+	if i.HasAndStdout {
+		formatter.WriteString(" AND STDOUT")
+	}
+	if i.Compression != nil {
+		formatter.WriteString(" COMPRESSION ")
+		formatter.WriteExpr(i.Compression)
+		if i.Level != nil {
+			formatter.WriteString(" LEVEL ")
+			formatter.WriteExpr(i.Level)
+		}
+	}
+}
+
 func (q *QualifyClause) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("QUALIFY ")
 	formatter.WriteExpr(q.Expr)
@@ -2311,14 +2333,7 @@ func (s *SelectQuery) FormatSQL(formatter *Formatter) {
 		formatter.WriteByte('(')
 		formatter.WriteExpr(s.InnerQuery)
 		formatter.WriteByte(')')
-		if s.Settings != nil {
-			formatter.Break()
-			formatter.WriteExpr(s.Settings)
-		}
-		if s.Format != nil {
-			formatter.Break()
-			formatter.WriteExpr(s.Format)
-		}
+		s.formatQueryOutput(formatter)
 		s.formatSetOperation(formatter)
 		return
 	}
@@ -2400,15 +2415,28 @@ func (s *SelectQuery) FormatSQL(formatter *Formatter) {
 		formatter.Break()
 		formatter.WriteExpr(s.Limit)
 	}
+	s.formatQueryOutput(formatter)
+	s.formatSetOperation(formatter)
+}
+
+// formatQueryOutput writes the clauses that follow the query body.
+func (s *SelectQuery) formatQueryOutput(formatter *Formatter) {
 	if s.Settings != nil {
 		formatter.Break()
 		formatter.WriteExpr(s.Settings)
+	}
+	if s.IntoOutfile != nil {
+		formatter.Break()
+		formatter.WriteExpr(s.IntoOutfile)
 	}
 	if s.Format != nil {
 		formatter.Break()
 		formatter.WriteExpr(s.Format)
 	}
-	s.formatSetOperation(formatter)
+	if s.OutputSettings != nil {
+		formatter.Break()
+		formatter.WriteExpr(s.OutputSettings)
+	}
 }
 
 func (s *SelectQuery) formatSetOperation(formatter *Formatter) {
