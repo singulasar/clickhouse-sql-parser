@@ -1648,6 +1648,15 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Target, fn) {
 			return false
 		}
+		if !Walk(n.SubQuery, fn) {
+			return false
+		}
+		if !Walk(n.TableFunction, fn) {
+			return false
+		}
+		if !Walk(n.Settings, fn) {
+			return false
+		}
 	case *DistinctOn:
 		for _, ident := range n.Idents {
 			if !Walk(ident, fn) {

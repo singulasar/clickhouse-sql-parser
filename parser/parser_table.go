@@ -1762,6 +1762,11 @@ func (p *Parser) parseUseStmt(pos Pos) (*UseStmt, error) {
 		return nil, err
 	}
 
+	// DATABASE is optional, and a database may itself be called database, so it is only the keyword when a name follows.
+	hasDatabase := p.matchKeyword(KeywordDatabase) && p.peekTokenKind(TokenKindIdent)
+	if hasDatabase {
+		_ = p.lexer.consumeToken()
+	}
 	database, err := p.parseIdent()
 	if err != nil {
 		return nil, err
@@ -1771,6 +1776,7 @@ func (p *Parser) parseUseStmt(pos Pos) (*UseStmt, error) {
 		UsePos:       pos,
 		Database:     database,
 		StatementEnd: database.End(),
+		HasDatabase:  hasDatabase,
 	}, nil
 }
 
@@ -1920,17 +1926,41 @@ func (p *Parser) parseDescribeStmt(pos Pos) (*DescribeStmt, error) {
 		describeType = "TABLE"
 	}
 
-	tableIdent, err := p.parseTableIdentifier(p.Pos())
+	stmt := &DescribeStmt{DescribePos: pos, DescribeType: describeType}
+	var err error
+	switch {
+	case p.matchKeyword(KeywordSelect), p.matchKeyword(KeywordWith), p.matchTokenKind(TokenKindLParen):
+		if stmt.SubQuery, err = p.parseSubQuery(p.Pos()); err != nil {
+			return nil, err
+		}
+		stmt.StatementEnd = stmt.SubQuery.End()
+	case p.matchTokenKind(TokenKindIdent) && p.peekTokenKind(TokenKindLParen):
+		name, err := p.parseIdent()
+		if err != nil {
+			return nil, err
+		}
+		args, err := p.parseTableArgList(p.Pos())
+		if err != nil {
+			return nil, err
+		}
+		stmt.TableFunction = &TableFunctionExpr{Name: name, Args: args}
+		stmt.StatementEnd = stmt.TableFunction.End()
+	default:
+		if stmt.Target, err = p.parseTableIdentifier(p.Pos()); err != nil {
+			return nil, err
+		}
+		stmt.StatementEnd = stmt.Target.End()
+	}
+
+	settings, err := p.tryParseSettingsClause(p.Pos())
 	if err != nil {
 		return nil, err
 	}
-
-	return &DescribeStmt{
-		DescribePos:  pos,
-		StatementEnd: tableIdent.End(),
-		DescribeType: describeType,
-		Target:       tableIdent,
-	}, nil
+	if settings != nil {
+		stmt.Settings = settings
+		stmt.StatementEnd = settings.End()
+	}
+	return stmt, nil
 }
 
 // syntax: TRUNCATE TEMPORARY? TABLE (IF EXISTS)? tableIdentifier clusterClause?;
