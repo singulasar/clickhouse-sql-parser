@@ -289,6 +289,14 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"ALTER ",
 		"SELECT*FROM A(0A",
 		"SET A=",
+		// EXPLAIN needs a statement, takes comma-separated options, and explains only a query, CREATE TABLE, INSERT or
+		// SYSTEM (AST takes any statement, QUERY TREE only a query)
+		"EXPLAIN PLAN",
+		"EXPLAIN PLAN header = 1 actions = 1 SELECT 1",
+		"EXPLAIN EXPLAIN SELECT 1",
+		"EXPLAIN SHOW TABLES",
+		"EXPLAIN PLAN DROP TABLE t",
+		"EXPLAIN QUERY TREE INSERT INTO t VALUES (1)",
 		// An operator as the last token of the input is missing its right
 		// operand. The infix loop used to stop before it, so the operator
 		// either reached the statement parser as unexpected trailing input or,
@@ -374,9 +382,11 @@ func TestParser_ParenthesizedSetOperationOperands(t *testing.T) {
 	group, ok := stmts[0].(*SelectQuery)
 	require.True(t, ok)
 	require.NotNil(t, group.InnerQuery)
-	require.NotNil(t, group.InnerQuery.UnionDistinct)
-	require.NotNil(t, group.UnionAll)
-	require.Nil(t, group.InnerQuery.UnionDistinct.UnionAll)
+	require.NotNil(t, group.InnerQuery.Union)
+	require.Equal(t, SetQuantifierDistinct, group.InnerQuery.SetQuantifier)
+	require.NotNil(t, group.Union)
+	require.Equal(t, SetQuantifierAll, group.SetQuantifier)
+	require.Nil(t, group.InnerQuery.Union.Union)
 
 	stmts, err = NewParser("SELECT a FROM ((SELECT 1 AS a) UNION ALL (SELECT 2 AS a))").ParseStmts()
 	require.NoError(t, err)
@@ -389,8 +399,8 @@ func TestParser_ParenthesizedSetOperationOperands(t *testing.T) {
 	subQuery, ok := joinTable.Table.Expr.(*SubQuery)
 	require.True(t, ok)
 	require.NotNil(t, subQuery.Select.InnerQuery)
-	require.NotNil(t, subQuery.Select.UnionAll)
-	require.NotNil(t, subQuery.Select.UnionAll.InnerQuery)
+	require.NotNil(t, subQuery.Select.Union)
+	require.NotNil(t, subQuery.Select.Union.InnerQuery)
 
 	// Grouping survives the round trip: ClickHouse gives INTERSECT higher
 	// precedence than UNION, so dropping the parens would change semantics.
