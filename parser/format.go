@@ -1390,7 +1390,11 @@ func (s *DistinctOn) FormatSQL(formatter *Formatter) {
 }
 
 func (d *DropDatabase) FormatSQL(formatter *Formatter) {
-	formatter.WriteString("DROP DATABASE ")
+	if d.IsDetach {
+		formatter.WriteString("DETACH DATABASE ")
+	} else {
+		formatter.WriteString("DROP DATABASE ")
+	}
 	if d.IfExists {
 		formatter.WriteString("IF EXISTS ")
 	}
@@ -1399,13 +1403,20 @@ func (d *DropDatabase) FormatSQL(formatter *Formatter) {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(d.OnCluster)
 	}
+	if d.Permanently {
+		formatter.WriteString(" PERMANENTLY")
+	}
 	if len(d.Modifier) != 0 {
 		formatter.WriteString(" " + d.Modifier)
 	}
 }
 
 func (d *DropStmt) FormatSQL(formatter *Formatter) {
-	formatter.WriteString("DROP ")
+	if d.IsDetach {
+		formatter.WriteString("DETACH ")
+	} else {
+		formatter.WriteString("DROP ")
+	}
 	if d.IsTemporary {
 		formatter.WriteString("TEMPORARY ")
 	}
@@ -1417,6 +1428,9 @@ func (d *DropStmt) FormatSQL(formatter *Formatter) {
 	if d.OnCluster != nil {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(d.OnCluster)
+	}
+	if d.Permanently {
+		formatter.WriteString(" PERMANENTLY")
 	}
 	if len(d.Modifier) != 0 {
 		formatter.WriteString(" " + d.Modifier)
@@ -2427,47 +2441,26 @@ func (s *SelectQuery) FormatSQL(formatter *Formatter) {
 }
 
 func (s *SelectQuery) formatSetOperation(formatter *Formatter) {
-	if s.UnionAll != nil {
-		formatter.Break()
-		formatter.WriteString("UNION ALL")
-		formatter.Break()
-		formatter.WriteExpr(s.UnionAll)
-	} else if s.UnionDistinct != nil {
-		formatter.Break()
-		formatter.WriteString("UNION DISTINCT")
-		formatter.Break()
-		formatter.WriteExpr(s.UnionDistinct)
-	} else if s.Except != nil {
-		formatter.Break()
-		formatter.WriteString("EXCEPT")
-		formatter.Break()
-		formatter.WriteExpr(s.Except)
-	} else if s.Intersect != nil {
-		formatter.Break()
-		formatter.WriteString("INTERSECT")
-		formatter.Break()
-		formatter.WriteExpr(s.Intersect)
-	} else if s.ExceptAll != nil {
-		formatter.Break()
-		formatter.WriteString("EXCEPT ALL")
-		formatter.Break()
-		formatter.WriteExpr(s.ExceptAll)
-	} else if s.ExceptDistinct != nil {
-		formatter.Break()
-		formatter.WriteString("EXCEPT DISTINCT")
-		formatter.Break()
-		formatter.WriteExpr(s.ExceptDistinct)
-	} else if s.IntersectAll != nil {
-		formatter.Break()
-		formatter.WriteString("INTERSECT ALL")
-		formatter.Break()
-		formatter.WriteExpr(s.IntersectAll)
-	} else if s.IntersectDistinct != nil {
-		formatter.Break()
-		formatter.WriteString("INTERSECT DISTINCT")
-		formatter.Break()
-		formatter.WriteExpr(s.IntersectDistinct)
+	var operator string
+	var operand *SelectQuery
+	switch {
+	case s.Union != nil:
+		operator, operand = "UNION", s.Union
+	case s.Except != nil:
+		operator, operand = "EXCEPT", s.Except
+	case s.Intersect != nil:
+		operator, operand = "INTERSECT", s.Intersect
+	default:
+		return
 	}
+	formatter.Break()
+	formatter.WriteString(operator)
+	if s.SetQuantifier != SetQuantifierNone {
+		formatter.WriteByte(whitespace)
+		formatter.WriteString(string(s.SetQuantifier))
+	}
+	formatter.Break()
+	formatter.WriteExpr(operand)
 }
 
 func (s *SetStmt) FormatSQL(formatter *Formatter) {
