@@ -315,6 +315,11 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// a leading SEMI or ANTI takes LEFT or RIGHT only
 		"SELECT * FROM t1 ANTI INNER JOIN t2 ON t1.a = t2.a",
 		"SELECT * FROM t1 ANTI ANY LEFT JOIN t2 ON t1.a = t2.a",
+		// TRUNCATE: LIKE only goes with the TABLES forms and before ON CLUSTER, ALL TABLES needs FROM, and it takes one name
+		"TRUNCATE DATABASE d LIKE 'a%'",
+		"TRUNCATE ALL TABLES FROM d ON CLUSTER c LIKE 'a%'",
+		"TRUNCATE ALL TABLES",
+		"TRUNCATE TABLE t, u",
 		// arguments of a parameterized view call
 		"SELECT * FROM db.v(a = {x})",      // query parameter without a type
 		"SELECT * FROM db.v(a = {'k': 1})", // not a query parameter
@@ -374,9 +379,11 @@ func TestParser_ParenthesizedSetOperationOperands(t *testing.T) {
 	group, ok := stmts[0].(*SelectQuery)
 	require.True(t, ok)
 	require.NotNil(t, group.InnerQuery)
-	require.NotNil(t, group.InnerQuery.UnionDistinct)
-	require.NotNil(t, group.UnionAll)
-	require.Nil(t, group.InnerQuery.UnionDistinct.UnionAll)
+	require.NotNil(t, group.InnerQuery.Union)
+	require.Equal(t, SetQuantifierDistinct, group.InnerQuery.SetQuantifier)
+	require.NotNil(t, group.Union)
+	require.Equal(t, SetQuantifierAll, group.SetQuantifier)
+	require.Nil(t, group.InnerQuery.Union.Union)
 
 	stmts, err = NewParser("SELECT a FROM ((SELECT 1 AS a) UNION ALL (SELECT 2 AS a))").ParseStmts()
 	require.NoError(t, err)
@@ -389,8 +396,8 @@ func TestParser_ParenthesizedSetOperationOperands(t *testing.T) {
 	subQuery, ok := joinTable.Table.Expr.(*SubQuery)
 	require.True(t, ok)
 	require.NotNil(t, subQuery.Select.InnerQuery)
-	require.NotNil(t, subQuery.Select.UnionAll)
-	require.NotNil(t, subQuery.Select.UnionAll.InnerQuery)
+	require.NotNil(t, subQuery.Select.Union)
+	require.NotNil(t, subQuery.Select.Union.InnerQuery)
 
 	// Grouping survives the round trip: ClickHouse gives INTERSECT higher
 	// precedence than UNION, so dropping the parens would change semantics.
