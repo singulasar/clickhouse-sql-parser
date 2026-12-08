@@ -368,10 +368,17 @@ func (a *AlterTableDropProjection) FormatSQL(formatter *Formatter) {
 }
 
 func (a *AlterTableFreezePartition) FormatSQL(formatter *Formatter) {
+	if a.IsUnfreeze {
+		formatter.WriteString("UN")
+	}
 	formatter.WriteString("FREEZE")
 	if a.Partition != nil {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(a.Partition)
+	}
+	if a.WithName != nil {
+		formatter.WriteString(" WITH NAME ")
+		formatter.WriteExpr(a.WithName)
 	}
 }
 
@@ -2160,8 +2167,14 @@ func (p *PartitionByClause) FormatSQL(formatter *Formatter) {
 }
 
 func (p *PartitionClause) FormatSQL(formatter *Formatter) {
+	if p.Part != nil {
+		formatter.WriteString("PART ")
+		formatter.WriteExpr(p.Part)
+		return
+	}
 	formatter.WriteString("PARTITION ")
 	if p.ID != nil {
+		formatter.WriteString("ID ")
 		formatter.WriteExpr(p.ID)
 	} else if p.All {
 		formatter.WriteString("ALL")
