@@ -312,6 +312,15 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT a FROM t ORDER BY a OFFSET 1 WITH TIES",
 		"SELECT a FROM t ORDER BY a LIMIT 2 WITH",
 		"SELECT a FROM t ORDER BY a LIMIT 1 WITH TIES BY a",
+		// FETCH needs an ORDER BY, FIRST or NEXT, a count, ROW or ROWS and ONLY or WITH TIES; OFFSET before FETCH needs
+		// ROW or ROWS
+		"SELECT a FROM t WHERE a FETCH FIRST 2 ROWS ONLY",
+		"SELECT a FROM t ORDER BY a FETCH FIRST 2 ROWS",
+		"SELECT a FROM t ORDER BY a FETCH FIRST ROWS ONLY",
+		"SELECT a FROM t ORDER BY a FETCH 2 ROWS ONLY",
+		"SELECT a FROM t ORDER BY a OFFSET 1 FETCH FIRST 2 ROWS ONLY",
+		"SELECT a FROM t LIMIT 2 OFFSET 1 ROWS",
+		"SELECT a FROM t ORDER BY a FETCH FIRST 2 ROWS ONLY LIMIT 1",
 		// a leading SEMI or ANTI takes LEFT or RIGHT only
 		"SELECT * FROM t1 ANTI INNER JOIN t2 ON t1.a = t2.a",
 		"SELECT * FROM t1 ANTI ANY LEFT JOIN t2 ON t1.a = t2.a",
@@ -374,9 +383,11 @@ func TestParser_ParenthesizedSetOperationOperands(t *testing.T) {
 	group, ok := stmts[0].(*SelectQuery)
 	require.True(t, ok)
 	require.NotNil(t, group.InnerQuery)
-	require.NotNil(t, group.InnerQuery.UnionDistinct)
-	require.NotNil(t, group.UnionAll)
-	require.Nil(t, group.InnerQuery.UnionDistinct.UnionAll)
+	require.NotNil(t, group.InnerQuery.Union)
+	require.Equal(t, SetQuantifierDistinct, group.InnerQuery.SetQuantifier)
+	require.NotNil(t, group.Union)
+	require.Equal(t, SetQuantifierAll, group.SetQuantifier)
+	require.Nil(t, group.InnerQuery.Union.Union)
 
 	stmts, err = NewParser("SELECT a FROM ((SELECT 1 AS a) UNION ALL (SELECT 2 AS a))").ParseStmts()
 	require.NoError(t, err)
@@ -389,8 +400,8 @@ func TestParser_ParenthesizedSetOperationOperands(t *testing.T) {
 	subQuery, ok := joinTable.Table.Expr.(*SubQuery)
 	require.True(t, ok)
 	require.NotNil(t, subQuery.Select.InnerQuery)
-	require.NotNil(t, subQuery.Select.UnionAll)
-	require.NotNil(t, subQuery.Select.UnionAll.InnerQuery)
+	require.NotNil(t, subQuery.Select.Union)
+	require.NotNil(t, subQuery.Select.Union.InnerQuery)
 
 	// Grouping survives the round trip: ClickHouse gives INTERSECT higher
 	// precedence than UNION, so dropping the parens would change semantics.

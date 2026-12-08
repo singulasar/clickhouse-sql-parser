@@ -8,6 +8,14 @@ const (
 	OrderDirectionDesc OrderDirection = "DESC"
 )
 
+type SetQuantifier string
+
+const (
+	SetQuantifierNone     SetQuantifier = ""
+	SetQuantifierAll      SetQuantifier = "ALL"
+	SetQuantifierDistinct SetQuantifier = "DISTINCT"
+)
+
 type SelectItem struct {
 	Expr Expr
 	// Please refer: https://clickhouse.com/docs/en/sql-reference/statements/select#select-modifiers
@@ -733,6 +741,10 @@ type LimitClause struct {
 	WithTies bool
 	// WithTiesEnd is the end of the TIES keyword when WithTies is set.
 	WithTiesEnd Pos
+	// RowsEnd is the end of the closing ROW, ROWS or ONLY keyword of the
+	// forms OFFSET m ROWS and FETCH FIRST n ROWS ONLY, which have no LIMIT
+	// spelling. Both set Limit and Offset as LIMIT n OFFSET m does.
+	RowsEnd Pos `json:",omitempty"`
 }
 
 func (l *LimitClause) Pos() Pos {
@@ -742,6 +754,9 @@ func (l *LimitClause) Pos() Pos {
 func (l *LimitClause) End() Pos {
 	if l.WithTies {
 		return l.WithTiesEnd
+	}
+	if l.RowsEnd != 0 {
+		return l.RowsEnd
 	}
 	// The comma form puts the offset before the limit in the source.
 	if l.Offset != nil && (l.Limit == nil || l.Offset.End() > l.Limit.End()) {
@@ -1066,16 +1081,10 @@ type SelectQuery struct {
 	Limit         *LimitClause
 	Settings      *SettingsClause
 	Format        *FormatClause
-	UnionAll      *SelectQuery
-	UnionDistinct *SelectQuery
+	SetQuantifier SetQuantifier // applies to whichever one of Union, Except and Intersect is set
+	Union         *SelectQuery
 	Except        *SelectQuery
 	Intersect     *SelectQuery
-
-	// The quantified EXCEPT and INTERSECT.
-	ExceptAll         *SelectQuery `json:",omitempty"`
-	ExceptDistinct    *SelectQuery `json:",omitempty"`
-	IntersectAll      *SelectQuery `json:",omitempty"`
-	IntersectDistinct *SelectQuery `json:",omitempty"`
 }
 
 func (s *SelectQuery) Pos() Pos {
@@ -1176,13 +1185,8 @@ func (s *SelectQuery) Accept(visitor ASTVisitor) error { // nolint:funlen
 			return err
 		}
 	}
-	if s.UnionAll != nil {
-		if err := s.UnionAll.Accept(visitor); err != nil {
-			return err
-		}
-	}
-	if s.UnionDistinct != nil {
-		if err := s.UnionDistinct.Accept(visitor); err != nil {
+	if s.Union != nil {
+		if err := s.Union.Accept(visitor); err != nil {
 			return err
 		}
 	}
@@ -1193,26 +1197,6 @@ func (s *SelectQuery) Accept(visitor ASTVisitor) error { // nolint:funlen
 	}
 	if s.Intersect != nil {
 		if err := s.Intersect.Accept(visitor); err != nil {
-			return err
-		}
-	}
-	if s.ExceptAll != nil {
-		if err := s.ExceptAll.Accept(visitor); err != nil {
-			return err
-		}
-	}
-	if s.ExceptDistinct != nil {
-		if err := s.ExceptDistinct.Accept(visitor); err != nil {
-			return err
-		}
-	}
-	if s.IntersectAll != nil {
-		if err := s.IntersectAll.Accept(visitor); err != nil {
-			return err
-		}
-	}
-	if s.IntersectDistinct != nil {
-		if err := s.IntersectDistinct.Accept(visitor); err != nil {
 			return err
 		}
 	}

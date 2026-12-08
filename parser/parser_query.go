@@ -447,6 +447,7 @@ var tableAliasRestrictedKeywords = NewSet(
 	KeywordAll, KeywordAnti, KeywordAny, KeywordArray, KeywordAsof,
 	KeywordFinal, KeywordFull, KeywordGlobal, KeywordIntersect, KeywordJoin,
 	KeywordLeft, KeywordLocal, KeywordQualify, KeywordRight, KeywordSample,
+	KeywordOnly,
 	KeywordSemi,
 )
 
@@ -676,7 +677,7 @@ func (p *Parser) parseGroupByClause(pos Pos) (*GroupByClause, error) {
 }
 
 func (p *Parser) tryParseLimitAfterLimitByClause(pos Pos) (*LimitClause, error) {
-	if !p.matchKeyword(KeywordLimit) {
+	if !p.matchKeyword(KeywordLimit) && !p.matchKeyword(KeywordFetch) {
 		return nil, nil
 	}
 
@@ -684,7 +685,7 @@ func (p *Parser) tryParseLimitAfterLimitByClause(pos Pos) (*LimitClause, error) 
 }
 
 func (p *Parser) tryParseLimitClause(pos Pos) (*LimitClause, error) {
-	if !p.matchKeyword(KeywordLimit) && !p.matchKeyword(KeywordOffset) {
+	if !p.matchKeyword(KeywordLimit) && !p.matchKeyword(KeywordOffset) && !p.matchKeyword(KeywordFetch) {
 		return nil, nil
 	}
 
@@ -697,6 +698,7 @@ func (p *Parser) parseLimitClause(pos Pos) (*LimitClause, error) {
 	var err error
 	var withTies bool
 	var withTiesEnd Pos
+	var rowsEnd Pos
 	if p.tryConsumeKeywords(KeywordLimit) {
 		limit, err = p.parseExpr(p.Pos())
 		if err != nil {
@@ -720,6 +722,14 @@ func (p *Parser) parseLimitClause(pos Pos) (*LimitClause, error) {
 		}
 	} else if p.tryConsumeKeywords(KeywordOffset) {
 		offset, err = p.parseExpr(p.Pos())
+		if err == nil && p.matchOneOfKeywords(KeywordRow, KeywordRows) {
+			rowsEnd = p.End()
+			_ = p.lexer.consumeToken()
+		}
+	}
+	// FETCH stands in for LIMIT, alone or after OFFSET m ROW|ROWS.
+	if err == nil && limit == nil && (offset == nil || rowsEnd != 0) && p.matchKeyword(KeywordFetch) {
+		limit, withTiesEnd, withTies, rowsEnd, err = p.parseFetch()
 	}
 
 	if err != nil {
@@ -732,7 +742,36 @@ func (p *Parser) parseLimitClause(pos Pos) (*LimitClause, error) {
 		Offset:      offset,
 		WithTies:    withTies,
 		WithTiesEnd: withTiesEnd,
+		RowsEnd:     rowsEnd,
 	}, nil
+}
+
+// parseFetch reads FETCH FIRST|NEXT n ROW|ROWS ONLY|WITH TIES. It returns the count, and where ONLY or TIES ends.
+func (p *Parser) parseFetch() (limit Expr, withTiesEnd Pos, withTies bool, rowsEnd Pos, err error) {
+	if err = p.expectKeyword(KeywordFetch); err != nil {
+		return
+	}
+	if !p.tryConsumeKeywords(KeywordFirst) && !p.tryConsumeKeywords(KeywordNext) {
+		err = p.expectKeyword(KeywordFirst)
+		return
+	}
+	if limit, err = p.parseExpr(p.Pos()); err != nil {
+		return
+	}
+	if !p.tryConsumeKeywords(KeywordRow) {
+		if err = p.expectKeyword(KeywordRows); err != nil {
+			return
+		}
+	}
+	if p.matchKeyword(KeywordOnly) {
+		rowsEnd = p.End()
+		_ = p.lexer.consumeToken()
+		return
+	}
+	if withTiesEnd, withTies = p.tryConsumeWithTies(); !withTies {
+		err = p.expectKeyword(KeywordOnly)
+	}
+	return
 }
 
 // tryConsumeWithTies consumes WITH TIES and returns the end of TIES. WITH also
@@ -1241,71 +1280,37 @@ func (p *Parser) parseSelectQuery(_ Pos) (*SelectQuery, error) {
 // The right operand consumes the rest of the chain by recursing into
 // parseSelectQuery, so at most one operator is bound per call.
 func (p *Parser) parseSetOperation(selectStmt *SelectQuery) error {
+	var err error
 	switch {
 	case p.tryConsumeKeywords(KeywordUnion):
-		switch {
-		case p.tryConsumeKeywords(KeywordAll):
-			unionAllExpr, err := p.parseSelectQuery(p.Pos())
-			if err != nil {
-				return err
-			}
-			selectStmt.UnionAll = unionAllExpr
-			selectStmt.StatementEnd = unionAllExpr.End()
-		case p.tryConsumeKeywords(KeywordDistinct):
-			unionDistinctExpr, err := p.parseSelectQuery(p.Pos())
-			if err != nil {
-				return err
-			}
-			selectStmt.UnionDistinct = unionDistinctExpr
-			selectStmt.StatementEnd = unionDistinctExpr.End()
-		default:
+		// ClickHouse rejects a bare UNION unless union_default_mode is set.
+		if !p.matchOneOfKeywords(KeywordAll, KeywordDistinct) {
 			return fmt.Errorf("expected ALL or DISTINCT, got %s", p.currentTokenKind())
 		}
-	case p.tryConsumeKeywords(KeywordExcept, KeywordAll):
-		exceptAllExpr, err := p.parseSelectQuery(p.Pos())
-		if err != nil {
-			return err
-		}
-		selectStmt.ExceptAll = exceptAllExpr
-		selectStmt.StatementEnd = exceptAllExpr.End()
-	case p.tryConsumeKeywords(KeywordExcept, KeywordDistinct):
-		exceptDistinctExpr, err := p.parseSelectQuery(p.Pos())
-		if err != nil {
-			return err
-		}
-		selectStmt.ExceptDistinct = exceptDistinctExpr
-		selectStmt.StatementEnd = exceptDistinctExpr.End()
-	case p.tryConsumeKeywords(KeywordIntersect, KeywordAll):
-		intersectAllExpr, err := p.parseSelectQuery(p.Pos())
-		if err != nil {
-			return err
-		}
-		selectStmt.IntersectAll = intersectAllExpr
-		selectStmt.StatementEnd = intersectAllExpr.End()
-	case p.tryConsumeKeywords(KeywordIntersect, KeywordDistinct):
-		intersectDistinctExpr, err := p.parseSelectQuery(p.Pos())
-		if err != nil {
-			return err
-		}
-		selectStmt.IntersectDistinct = intersectDistinctExpr
-		selectStmt.StatementEnd = intersectDistinctExpr.End()
+		selectStmt.Union, err = p.parseSetOperand(selectStmt)
 	case p.tryConsumeKeywords(KeywordExcept):
-		exceptExpr, err := p.parseSelectQuery(p.Pos())
-		if err != nil {
-			return err
-		}
-		selectStmt.Except = exceptExpr
-		selectStmt.StatementEnd = exceptExpr.End()
+		selectStmt.Except, err = p.parseSetOperand(selectStmt)
 	case p.tryConsumeKeywords(KeywordIntersect):
-		intersectExpr, err := p.parseSelectQuery(p.Pos())
-		if err != nil {
-			return err
-		}
-		selectStmt.Intersect = intersectExpr
-		selectStmt.StatementEnd = intersectExpr.End()
+		selectStmt.Intersect, err = p.parseSetOperand(selectStmt)
 	}
+	return err
+}
 
-	return nil
+// parseSetOperand parses the optional ALL or DISTINCT and the right operand of a set operator,
+// recording the quantifier and StatementEnd on selectStmt.
+func (p *Parser) parseSetOperand(selectStmt *SelectQuery) (*SelectQuery, error) {
+	switch {
+	case p.tryConsumeKeywords(KeywordAll):
+		selectStmt.SetQuantifier = SetQuantifierAll
+	case p.tryConsumeKeywords(KeywordDistinct):
+		selectStmt.SetQuantifier = SetQuantifierDistinct
+	}
+	operand, err := p.parseSelectQuery(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	selectStmt.StatementEnd = operand.End()
+	return operand, nil
 }
 
 func (p *Parser) parseSelectStmt(pos Pos) (*SelectQuery, error) { // nolint: funlen
@@ -1434,6 +1439,10 @@ func (p *Parser) parseSelectStmt(pos Pos) (*SelectQuery, error) { // nolint: fun
 		if limit != nil {
 			statementEnd = limit.End()
 		}
+	}
+	// Only FETCH sets both Limit and RowsEnd, and ClickHouse takes it only after an ORDER BY.
+	if limit != nil && limit.Limit != nil && limit.RowsEnd != 0 && orderBy == nil {
+		return nil, fmt.Errorf("FETCH needs an ORDER BY")
 	}
 
 	settings, err := p.tryParseSettingsClause(p.Pos())
