@@ -1609,6 +1609,30 @@ func (g *GrantPrivilegeStmt) FormatSQL(formatter *Formatter) {
 
 }
 
+func (g *GrantRoleStmt) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("GRANT ")
+	if g.OnCluster != nil {
+		formatter.WriteExpr(g.OnCluster)
+		formatter.WriteByte(whitespace)
+	}
+	for i, role := range g.Roles {
+		if i > 0 {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(role)
+	}
+	formatter.WriteString(" TO ")
+	for i, user := range g.To {
+		if i > 0 {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(user)
+	}
+	for _, option := range g.WithOptions {
+		formatter.WriteString(" WITH " + option + " OPTION")
+	}
+}
+
 func (g *GranteesClause) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("GRANTEES ")
 	if g.Any {
@@ -2283,6 +2307,35 @@ func (r *RenameStmt) FormatSQL(formatter *Formatter) {
 	}
 }
 
+func (r *RevokeStmt) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("REVOKE ")
+	if r.OnCluster != nil {
+		formatter.WriteExpr(r.OnCluster)
+		formatter.WriteByte(whitespace)
+	}
+	if r.OptionFor != "" {
+		formatter.WriteString(r.OptionFor + " OPTION FOR ")
+	}
+	for i, privilege := range r.Privileges {
+		if i > 0 {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(privilege)
+	}
+	for i, role := range r.Roles {
+		if i > 0 {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(role)
+	}
+	if r.On != nil {
+		formatter.WriteString(" ON ")
+		formatter.WriteExpr(r.On)
+	}
+	formatter.WriteString(" FROM ")
+	formatter.writeGrantTargets(r.From, r.FromAll, r.FromExcept)
+}
+
 func (r *RoleName) FormatSQL(formatter *Formatter) {
 	formatter.WriteExpr(r.Name)
 	if r.Scope != nil {
@@ -2556,6 +2609,31 @@ func (s *ShowStmt) FormatSQL(formatter *Formatter) {
 
 }
 
+// writeGrantTargets writes the users of a GRANT or REVOKE: user, ... or ALL [EXCEPT user, ...].
+func (f *Formatter) writeGrantTargets(names []*Ident, all bool, except []*Ident) {
+	for i, name := range names {
+		if i > 0 {
+			f.WriteString(", ")
+		}
+		f.WriteExpr(name)
+	}
+	f.writeGrantAllExcept(all, except)
+}
+
+// writeGrantAllExcept writes ALL [EXCEPT user, ...], after the user list that ALL leaves empty.
+func (f *Formatter) writeGrantAllExcept(all bool, except []*Ident) {
+	if all {
+		f.WriteString("ALL")
+	}
+	for i, name := range except {
+		if i == 0 {
+			f.WriteString(" EXCEPT ")
+		} else {
+			f.WriteString(", ")
+		}
+		f.WriteExpr(name)
+	}
+}
 func (f *Formatter) writeHeredoc(delimiter, body string) {
 	f.WriteString(delimiter)
 	// Indentation inside the body would change the string value.

@@ -598,6 +598,36 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Statement, fn) {
 			return false
 		}
+	case *GrantRoleStmt:
+		for _, names := range [][]*Ident{n.Roles, n.To} {
+			for _, name := range names {
+				if !Walk(name, fn) {
+					return false
+				}
+			}
+		}
+		if !Walk(n.OnCluster, fn) {
+			return false
+		}
+	case *RevokeStmt:
+		for _, privilege := range n.Privileges {
+			if !Walk(privilege, fn) {
+				return false
+			}
+		}
+		if !Walk(n.On, fn) {
+			return false
+		}
+		for _, names := range [][]*Ident{n.Roles, n.From, n.FromExcept} {
+			for _, name := range names {
+				if !Walk(name, fn) {
+					return false
+				}
+			}
+		}
+		if !Walk(n.OnCluster, fn) {
+			return false
+		}
 	case *GrantPrivilegeStmt:
 		for _, privilege := range n.Privileges {
 			if !Walk(privilege, fn) {
