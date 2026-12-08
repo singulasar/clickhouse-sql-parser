@@ -199,6 +199,10 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"INSERT INTO t SETTINGS a = 1 SETTINGS b = 2 VALUES (1)",
 		"INSERT INTO t SETTINGS a = 1",
 		"INSERT INTO FUNCTION file('x.csv') PARTITION BY a",
+		// KILL needs a known target and a WHERE, and takes at most one of SYNC, ASYNC and TEST
+		"KILL QUERY",
+		"KILL QUERY WHERE 1 SYNC ASYNC",
+		"KILL QUERIES WHERE 1",
 		"INSERT INTO FUNCTION file('x.csv') (a, b) PARTITION BY a VALUES (1)",
 		"INSERT INTO FUNCTION file('x.csv') SETTINGS a = 1 PARTITION BY a SELECT 1",
 		// A backslash escapes the closing quote, so these identifiers are unclosed
