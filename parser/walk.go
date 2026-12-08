@@ -981,6 +981,9 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Partition, fn) {
 			return false
 		}
+		if !Walk(n.WithName, fn) {
+			return false
+		}
 	case *AlterTableAddColumn:
 		if !Walk(n.Column, fn) {
 			return false
@@ -1643,6 +1646,9 @@ func Walk(node Expr, fn WalkFunc) bool {
 			return false
 		}
 		if !Walk(n.ID, fn) {
+			return false
+		}
+		if !Walk(n.Part, fn) {
 			return false
 		}
 	case *UUID:

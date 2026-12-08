@@ -214,6 +214,10 @@ type AlterTableFreezePartition struct {
 	FreezePos    Pos
 	StatementEnd Pos
 	Partition    *PartitionClause
+
+	// WithName is the name of the backup, in WITH NAME 'name'. UNFREEZE needs it.
+	WithName   *StringLiteral `json:",omitempty"`
+	IsUnfreeze bool           `json:",omitempty"`
 }
 
 func (a *AlterTableFreezePartition) Pos() Pos {
@@ -233,6 +237,11 @@ func (a *AlterTableFreezePartition) Accept(visitor ASTVisitor) error {
 	defer visitor.Leave(a)
 	if a.Partition != nil {
 		if err := a.Partition.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if a.WithName != nil {
+		if err := a.WithName.Accept(visitor); err != nil {
 			return err
 		}
 	}

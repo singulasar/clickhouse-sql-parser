@@ -42,6 +42,8 @@ func (p *Parser) parseAlterTable(pos Pos) (*AlterTable, error) {
 			alter, err = p.parseAlterTableDetachPartition(detachPos)
 		case p.matchKeyword(KeywordFreeze):
 			alter, err = p.parseAlterTableFreezePartition(p.Pos())
+		case p.matchKeyword(KeywordUnfreeze):
+			alter, err = p.parseAlterTableUnfreeze(p.Pos())
 		case p.matchKeyword(KeywordRemove):
 			alter, err = p.parseAlterTableRemoveTTL(p.Pos())
 		case p.matchKeyword(KeywordRename):
@@ -324,25 +326,19 @@ func (p *Parser) parseAlterTableDrop(pos Pos) (AlterTableClause, error) {
 		return p.parseAlterTableDropClause(pos)
 	case p.matchKeyword(KeywordDetached), p.matchKeyword(KeywordPartition):
 		return p.parseAlterTableDropPartition(pos)
+	case p.matchKeyword(KeywordPart):
+		return p.parseAlterTableDropPartition(pos)
 	default:
-		return nil, errors.New("expected keyword: COLUMN|INDEX|PROJECTION|DETACHED|PARTITION")
+		return nil, errors.New("expected keyword: COLUMN|INDEX|PROJECTION|DETACHED|PARTITION|PART")
 	}
 }
 
 // Syntax: ALTER TABLE DETACH partitionClause
 func (p *Parser) parseAlterTableDetachPartition(pos Pos) (AlterTableClause, error) {
-	partitionPos := p.Pos()
-	if err := p.expectKeyword(KeywordPartition); err != nil {
-		return nil, err
-	}
-	partition := &PartitionClause{
-		PartitionPos: partitionPos,
-	}
-	expr, err := p.parseExpr(p.Pos())
+	partition, err := p.parsePartitionOrPart()
 	if err != nil {
 		return nil, err
 	}
-	partition.Expr = expr
 
 	return &AlterTableDetachPartition{
 		DetachPos: pos,
@@ -392,13 +388,16 @@ func (p *Parser) parseAlterTableAttachPartition(pos Pos) (AlterTableClause, erro
 	if err := p.expectKeyword(KeywordAttach); err != nil {
 		return nil, err
 	}
-	partition, err := p.parsePartitionClause(p.Pos())
+	partition, err := p.parsePartitionOrPart()
 	if err != nil {
 		return nil, err
 	}
 	alterTable.Partition = partition
 	// FROM [db.]table?
 	if p.tryConsumeKeywords(KeywordFrom) {
+		if partition.Part != nil {
+			return nil, fmt.Errorf("ATTACH PART does not take FROM")
+		}
 		tableIdentifier, err := p.parseTableIdentifier(p.Pos())
 		if err != nil {
 			return nil, err
@@ -468,18 +467,10 @@ func (p *Parser) parseAlterTableDropPartition(pos Pos) (AlterTableClause, error)
 		_ = p.lexer.consumeToken()
 		hasDetached = true
 	}
-	partitionPos := p.Pos()
-	if err := p.expectKeyword(KeywordPartition); err != nil {
-		return nil, err
-	}
-	partition := &PartitionClause{
-		PartitionPos: partitionPos,
-	}
-	expr, err := p.parseExpr(p.Pos())
+	partition, err := p.parsePartitionOrPart()
 	if err != nil {
 		return nil, err
 	}
-	partition.Expr = expr
 
 	return &AlterTableDropPartition{
 		DropPos:     pos,
@@ -504,8 +495,69 @@ func (p *Parser) parseAlterTableFreezePartition(pos Pos) (AlterTableClause, erro
 		alterTable.Partition = partition
 		alterTable.StatementEnd = partition.End()
 	}
+	if err := p.tryParseFreezeName(alterTable, true); err != nil {
+		return nil, err
+	}
 
 	return alterTable, nil
+}
+
+func (p *Parser) parseAlterTableUnfreeze(pos Pos) (AlterTableClause, error) {
+	if err := p.expectKeyword(KeywordUnfreeze); err != nil {
+		return nil, err
+	}
+	alterTable := &AlterTableFreezePartition{
+		FreezePos:    pos,
+		StatementEnd: p.Pos(),
+		IsUnfreeze:   true,
+	}
+	if p.matchKeyword(KeywordPartition) {
+		partition, err := p.parsePartitionClause(p.Pos())
+		if err != nil {
+			return nil, err
+		}
+		alterTable.Partition = partition
+		alterTable.StatementEnd = partition.End()
+	}
+	// UNFREEZE has nothing else to say which backup to remove.
+	if err := p.tryParseFreezeName(alterTable, false); err != nil {
+		return nil, err
+	}
+
+	return alterTable, nil
+}
+
+// tryParseFreezeName parses WITH NAME 'name', the name of a backup, which FREEZE can leave out and UNFREEZE cannot.
+func (p *Parser) tryParseFreezeName(alterTable *AlterTableFreezePartition, optional bool) error {
+	if optional && !p.matchKeyword(KeywordWith) {
+		return nil
+	}
+	if err := p.expectKeyword(KeywordWith); err != nil {
+		return err
+	}
+	if err := p.expectKeyword(KeywordName); err != nil {
+		return err
+	}
+	name, err := p.parseString(p.Pos())
+	if err != nil {
+		return err
+	}
+	alterTable.WithName = name
+	alterTable.StatementEnd = name.End()
+	return nil
+}
+
+// parsePartitionOrPart parses PARTITION partition | PART 'name', which DROP, DETACH and ATTACH take.
+func (p *Parser) parsePartitionOrPart() (*PartitionClause, error) {
+	pos := p.Pos()
+	if !p.tryConsumeKeywords(KeywordPart) {
+		return p.parsePartitionClause(pos)
+	}
+	part, err := p.parseString(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	return &PartitionClause{PartitionPos: pos, Part: part}, nil
 }
 
 func (p *Parser) parseAlterTableRemoveTTL(pos Pos) (AlterTableClause, error) {
