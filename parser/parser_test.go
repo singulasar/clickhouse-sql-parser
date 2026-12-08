@@ -259,6 +259,18 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// since modifiers keep their source case
 		"SELECT * FROM t GLOBAL ARRAY JOIN arr AS a",
 		"SELECT * FROM t LOCAL LEFT ARRAY JOIN arr AS a",
+		// BACKUP and RESTORE: elements are named by kind, a temporary table has no database, TO goes with BACKUP and FROM with RESTORE, the destination is a name or a call, and EXCEPT follows what the element allows
+		"BACKUP t TO Null",
+		"BACKUP TEMPORARY TABLE db.t TO Null",
+		"BACKUP TABLE t FROM Null",
+		"RESTORE TABLE t TO Null",
+		"BACKUP TABLE t TO 'x'",
+		"BACKUP TABLE t TO Null SYNC ASYNC",
+		"BACKUP DATABASE d PARTITION 1 TO Null",
+		"BACKUP TABLE t ON CLUSTER c TO Null ON CLUSTER c",
+		"BACKUP TABLE t EXCEPT TABLES u TO Null",
+		"BACKUP ALL EXCEPT TABLES a EXCEPT DATABASES b TO Null",
+		"BACKUP ALL AS e TO Null",
 		"SELECT * FROM t GLOBAL array JOIN arr AS a",
 		"SELECT * FROM t LOCAL left array JOIN arr AS a",
 		// A join takes at most one locality, and it precedes the join type

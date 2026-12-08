@@ -20,6 +20,7 @@ const (
 	KeywordAst          = "AST"
 	KeywordAsync        = "ASYNC"
 	KeywordAttach       = "ATTACH"
+	KeywordBackup       = "BACKUP"
 	KeywordBetween      = "BETWEEN"
 	KeywordBoth         = "BOTH"
 	KeywordBy           = "BY"
@@ -168,6 +169,7 @@ const (
 	KeywordOverlay      = "OVERLAY"
 	KeywordOverlayUTF8  = "OVERLAYUTF8"
 	KeywordPartition    = "PARTITION"
+	KeywordPartitions   = "PARTITIONS"
 	KeywordPermanently  = "PERMANENTLY"
 	KeywordPlacing      = "PLACING"
 	KeywordPipeline     = "PIPELINE"
@@ -175,6 +177,7 @@ const (
 	KeywordPolicy       = "POLICY"
 	KeywordPolicies     = "POLICIES"
 	KeywordPermissive   = "PERMISSIVE"
+	KeywordRestore      = "RESTORE"
 	KeywordRestrictive  = "RESTRICTIVE"
 	KeywordPopulate     = "POPULATE"
 	KeywordPreceding    = "PRECEDING"
@@ -405,6 +408,7 @@ var keywords = NewSet(
 	KeywordAst,
 	KeywordAsync,
 	KeywordAttach,
+	KeywordBackup,
 	KeywordBetween,
 	KeywordBoth,
 	KeywordBy,
@@ -554,6 +558,7 @@ var keywords = NewSet(
 	KeywordOverlay,
 	KeywordOverlayUTF8,
 	KeywordPartition,
+	KeywordPartitions,
 	KeywordPermanently,
 	KeywordPipeline,
 	KeywordPlacing,
@@ -561,6 +566,7 @@ var keywords = NewSet(
 	KeywordPolicy,
 	KeywordPolicies,
 	KeywordPermissive,
+	KeywordRestore,
 	KeywordRestrictive,
 	KeywordPopulate,
 	KeywordPreceding,

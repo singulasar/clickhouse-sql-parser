@@ -529,6 +529,44 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.OnCluster, fn) {
 			return false
 		}
+	case *BackupStmt:
+		for _, element := range n.Elements {
+			if !Walk(element, fn) {
+				return false
+			}
+		}
+		if !Walk(n.OnCluster, fn) {
+			return false
+		}
+		if !Walk(n.Destination, fn) {
+			return false
+		}
+		if !Walk(n.Settings, fn) {
+			return false
+		}
+	case *BackupElement:
+		if !Walk(n.Name, fn) {
+			return false
+		}
+		if !Walk(n.NewName, fn) {
+			return false
+		}
+		for _, partition := range n.Partitions {
+			if !Walk(partition, fn) {
+				return false
+			}
+		}
+		for _, except := range n.Excepts {
+			if !Walk(except, fn) {
+				return false
+			}
+		}
+	case *BackupExcept:
+		for _, name := range n.Names {
+			if !Walk(name, fn) {
+				return false
+			}
+		}
 	case *CheckStmt:
 		if !Walk(n.Table, fn) {
 			return false
