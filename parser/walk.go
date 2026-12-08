@@ -631,6 +631,26 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.OnCluster, fn) {
 			return false
 		}
+	case *ExchangeStmt:
+		if !Walk(n.First, fn) {
+			return false
+		}
+		if !Walk(n.Second, fn) {
+			return false
+		}
+		if !Walk(n.OnCluster, fn) {
+			return false
+		}
+	case *UndropTable:
+		if !Walk(n.Table, fn) {
+			return false
+		}
+		if !Walk(n.UUID, fn) {
+			return false
+		}
+		if !Walk(n.OnCluster, fn) {
+			return false
+		}
 	case *DeleteClause:
 		if !Walk(n.Table, fn) {
 			return false
