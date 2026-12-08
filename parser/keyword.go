@@ -167,6 +167,7 @@ const (
 	KeywordOver         = "OVER"
 	KeywordOverlay      = "OVERLAY"
 	KeywordOverlayUTF8  = "OVERLAYUTF8"
+	KeywordPart         = "PART"
 	KeywordPartition    = "PARTITION"
 	KeywordPermanently  = "PERMANENTLY"
 	KeywordPlacing      = "PLACING"
@@ -249,6 +250,7 @@ const (
 	KeywordType         = "TYPE"
 	KeywordUnbounded    = "UNBOUNDED"
 	KeywordUncompressed = "UNCOMPRESSED"
+	KeywordUnfreeze     = "UNFREEZE"
 	KeywordUnion        = "UNION"
 	KeywordUpdate       = "UPDATE"
 	KeywordUse          = "USE"
@@ -553,6 +555,7 @@ var keywords = NewSet(
 	KeywordOver,
 	KeywordOverlay,
 	KeywordOverlayUTF8,
+	KeywordPart,
 	KeywordPartition,
 	KeywordPermanently,
 	KeywordPipeline,
@@ -635,6 +638,7 @@ var keywords = NewSet(
 	KeywordType,
 	KeywordUnbounded,
 	KeywordUncompressed,
+	KeywordUnfreeze,
 	KeywordUnion,
 	KeywordUpdate,
 	KeywordUse,
