@@ -597,6 +597,17 @@ func (p *Parser) parseAuthenticationClause(pos Pos) (*AuthenticationClause, erro
 	}
 	auth.AuthEnd = identifiedEnd
 
+	// IDENTIFIED BY 'password' has no authentication type.
+	if p.tryConsumeKeywords(KeywordBy) {
+		value, err := p.parseString(p.Pos())
+		if err != nil {
+			return nil, err
+		}
+		auth.AuthValue = value
+		auth.AuthEnd = value.End()
+		return auth, nil
+	}
+
 	if p.tryConsumeKeywords(KeywordWith) {
 		if p.matchKeyword(KeywordLdap) {
 			_ = p.lexer.consumeToken()
@@ -642,11 +653,8 @@ func (p *Parser) parseAuthenticationClause(pos Pos) (*AuthenticationClause, erro
 	return auth, nil
 }
 
+// parseHostClause parses one entry of HOST entry [, entry ...]; the HOST keyword is read once by parseHostClauses.
 func (p *Parser) parseHostClause(pos Pos) (*HostClause, error) {
-	if err := p.expectKeyword(KeywordHost); err != nil {
-		return nil, err
-	}
-
 	host := &HostClause{HostPos: pos}
 
 	switch {
@@ -670,6 +678,22 @@ func (p *Parser) parseHostClause(pos Pos) (*HostClause, error) {
 	}
 
 	return host, nil
+}
+
+func (p *Parser) parseRoleNameList() ([]*RoleName, error) {
+	var names []*RoleName
+	for {
+		name, err := p.parseRoleName(p.Pos())
+		if err != nil {
+			return nil, err
+		}
+		names = append(names, name)
+		if token, err := p.tryConsumeTokenKind(TokenKindComma); err != nil {
+			return nil, err
+		} else if token == nil {
+			return names, nil
+		}
+	}
 }
 
 func (p *Parser) parseDefaultRoleClause(pos Pos) (*DefaultRoleClause, error) {
@@ -836,8 +860,12 @@ func (p *Parser) parseUserNames() ([]*RoleName, error) {
 }
 
 func (p *Parser) parseHostClauses() ([]*HostClause, error) {
+	hostPos := p.Pos()
+	if err := p.expectKeyword(KeywordHost); err != nil {
+		return nil, err
+	}
 	hosts := make([]*HostClause, 0)
-	host, err := p.parseHostClause(p.Pos())
+	host, err := p.parseHostClause(hostPos)
 	if err != nil {
 		return nil, err
 	}
@@ -869,15 +897,23 @@ func (p *Parser) parseDefaultClause(createUser *CreateUser) (bool, error) {
 		return false, nil
 	}
 
-	if nextToken.String == KeywordRole {
+	if strings.EqualFold(nextToken.String, KeywordRole) {
 		defaultRole, err := p.parseDefaultRoleClause(p.Pos())
 		if err != nil {
 			return false, err
 		}
+		if p.tryConsumeKeywords(KeywordExcept) {
+			except, err := p.parseRoleNameList()
+			if err != nil {
+				return false, err
+			}
+			defaultRole.Except = except
+			defaultRole.DefaultEnd = except[len(except)-1].End()
+		}
 		createUser.DefaultRole = defaultRole
 		createUser.StatementEnd = defaultRole.End()
 		return true, nil
-	} else if nextToken.String == KeywordDatabase {
+	} else if strings.EqualFold(nextToken.String, KeywordDatabase) {
 		_ = p.lexer.consumeToken() // consume DEFAULT
 		_ = p.lexer.consumeToken() // consume DATABASE
 		noneEnd := p.End()
@@ -945,6 +981,21 @@ func (p *Parser) parseOptionalClauses(createUser *CreateUser) error {
 			}
 			createUser.Grantees = grantees
 			createUser.StatementEnd = grantees.End()
+
+		case p.matchKeyword(KeywordIn) && createUser.Storage == nil:
+			_ = p.lexer.consumeToken() // consume IN keyword
+			var storage Expr
+			var err error
+			if p.matchTokenKind(TokenKindString) {
+				storage, err = p.parseString(p.Pos())
+			} else {
+				storage, err = p.parseIdent()
+			}
+			if err != nil {
+				return err
+			}
+			createUser.Storage = storage
+			createUser.StatementEnd = storage.End()
 
 		case p.matchKeyword(KeywordSettings):
 			_ = p.lexer.consumeToken() // consume SETTINGS keyword
