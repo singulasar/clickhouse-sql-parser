@@ -1693,6 +1693,9 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Name, fn) {
 			return false
 		}
+		if !Walk(n.Database, fn) {
+			return false
+		}
 	case *DistinctOn:
 		for _, ident := range n.Idents {
 			if !Walk(ident, fn) {

@@ -53,16 +53,16 @@ func (p *Parser) parseDropDatabase(pos Pos, isDetach bool) (*DropDatabase, error
 }
 
 func (p *Parser) parseDropObject(pos Pos) (*DropObject, error) {
-	var target string
+	var target DropObjectTarget
 	switch {
 	case p.tryConsumeKeywords(KeywordNamed, KeywordCollection):
-		target = KeywordNamed + " " + KeywordCollection
+		target = DropObjectNamedCollection
 	case p.tryConsumeKeywords(KeywordFunction):
-		target = KeywordFunction
+		target = DropObjectFunction
 	case p.tryConsumeKeywords(KeywordWorkload):
-		target = KeywordWorkload
+		target = DropObjectWorkload
 	case p.tryConsumeKeywords(KeywordResource):
-		target = KeywordResource
+		target = DropObjectResource
 	default:
 		return nil, fmt.Errorf("expected NAMED COLLECTION, FUNCTION, WORKLOAD or RESOURCE, got %s", p.currentTokenString())
 	}

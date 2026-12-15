@@ -14,7 +14,8 @@
   },
   {
     "ExistsPos": 10,
-    "Kind": "TEMPORARY TABLE",
+    "Kind": "TABLE",
+    "Temporary": true,
     "Name": {
       "Database": null,
       "Table": {
@@ -27,7 +28,8 @@
   },
   {
     "ExistsPos": 36,
-    "Kind": "TEMPORARY",
+    "Kind": "",
+    "Temporary": true,
     "Name": {
       "Database": null,
       "Table": {
@@ -40,7 +42,8 @@
   },
   {
     "ExistsPos": 56,
-    "Kind": "TEMPORARY",
+    "Kind": "",
+    "Temporary": true,
     "Name": {
       "Database": null,
       "Table": {
@@ -90,27 +93,23 @@
   {
     "ExistsPos": 128,
     "Kind": "DATABASE",
-    "Name": {
-      "Database": null,
-      "Table": {
-        "Name": "d",
-        "QuoteType": 1,
-        "NamePos": 144,
-        "NameEnd": 145
-      }
+    "Name": null,
+    "Database": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 144,
+      "NameEnd": 145
     }
   },
   {
     "ExistsPos": 147,
     "Kind": "DATABASE",
-    "Name": {
-      "Database": null,
-      "Table": {
-        "Name": "default",
-        "QuoteType": 1,
-        "NamePos": 163,
-        "NameEnd": 170
-      }
+    "Name": null,
+    "Database": {
+      "Name": "default",
+      "QuoteType": 1,
+      "NamePos": 163,
+      "NameEnd": 170
     }
   }
 ]

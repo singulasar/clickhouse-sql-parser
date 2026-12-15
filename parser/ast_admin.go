@@ -42,11 +42,20 @@ func (c *CreateFunction) Accept(visitor ASTVisitor) error {
 	return visitor.VisitCreateFunction(c)
 }
 
+type DropObjectTarget string
+
+const (
+	DropObjectNamedCollection DropObjectTarget = "NAMED COLLECTION"
+	DropObjectFunction        DropObjectTarget = "FUNCTION"
+	DropObjectWorkload        DropObjectTarget = "WORKLOAD"
+	DropObjectResource        DropObjectTarget = "RESOURCE"
+)
+
 // DropObject is DROP FUNCTION | NAMED COLLECTION | WORKLOAD | RESOURCE [IF EXISTS] name [ON CLUSTER c].
 type DropObject struct {
 	DropPos      Pos
 	StatementEnd Pos
-	Target       string
+	Target       DropObjectTarget
 	IfExists     bool
 	Name         *Ident
 	OnCluster    *ClusterClause
@@ -61,7 +70,7 @@ func (d *DropObject) End() Pos {
 }
 
 func (d *DropObject) Type() string {
-	return "DROP " + d.Target
+	return "DROP " + string(d.Target)
 }
 
 func (d *DropObject) Accept(visitor ASTVisitor) error {
@@ -445,12 +454,24 @@ func (c *CheckStmt) Accept(visitor ASTVisitor) error {
 	return visitor.VisitCheckExpr(c)
 }
 
-// ExistsStmt is EXISTS [TEMPORARY] [TABLE | VIEW | DICTIONARY | DATABASE] name. Kind holds those keywords as written,
-// and is empty for EXISTS name.
+type ExistsKind string
+
+const (
+	ExistsKindNone       ExistsKind = ""
+	ExistsKindTable      ExistsKind = "TABLE"
+	ExistsKindView       ExistsKind = "VIEW"
+	ExistsKindDictionary ExistsKind = "DICTIONARY"
+	ExistsKindDatabase   ExistsKind = "DATABASE"
+)
+
+// ExistsStmt is EXISTS [TEMPORARY] [TABLE | VIEW | DICTIONARY | DATABASE] name. Kind is empty for EXISTS name. A
+// database is in Database and any other name is in Name.
 type ExistsStmt struct {
 	ExistsPos Pos
-	Kind      string
+	Kind      ExistsKind
+	Temporary bool `json:",omitempty"`
 	Name      *TableIdentifier
+	Database  *Ident `json:",omitempty"`
 }
 
 func (e *ExistsStmt) Pos() Pos {
@@ -458,14 +479,24 @@ func (e *ExistsStmt) Pos() Pos {
 }
 
 func (e *ExistsStmt) End() Pos {
+	if e.Database != nil {
+		return e.Database.End()
+	}
 	return e.Name.End()
 }
 
 func (e *ExistsStmt) Accept(visitor ASTVisitor) error {
 	visitor.Enter(e)
 	defer visitor.Leave(e)
-	if err := e.Name.Accept(visitor); err != nil {
-		return err
+	if e.Name != nil {
+		if err := e.Name.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if e.Database != nil {
+		if err := e.Database.Accept(visitor); err != nil {
+			return err
+		}
 	}
 	return visitor.VisitExistsExpr(e)
 }

@@ -2037,9 +2037,9 @@ func (p *Parser) parseTruncateTable(pos Pos) (*TruncateTable, error) {
 	isTemporary := p.tryConsumeKeywords(KeywordTemporary)
 
 	// The object keyword is optional: TRUNCATE t is TRUNCATE TABLE t.
-	var target string
+	target := TruncateTargetTable
 	if p.matchOneOfKeywords(KeywordView, KeywordDictionary) {
-		target = strings.ToUpper(p.current().String)
+		target = TruncateTarget(strings.ToUpper(p.current().String))
 		_ = p.lexer.consumeToken()
 	} else {
 		_ = p.tryConsumeKeywords(KeywordTable)

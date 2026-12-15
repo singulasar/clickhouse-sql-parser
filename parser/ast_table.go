@@ -917,6 +917,14 @@ func (d *DropStmt) Accept(visitor ASTVisitor) error {
 
 }
 
+type TruncateTarget string
+
+const (
+	TruncateTargetTable      TruncateTarget = ""
+	TruncateTargetView       TruncateTarget = "VIEW"
+	TruncateTargetDictionary TruncateTarget = "DICTIONARY"
+)
+
 type TruncateTable struct {
 	TruncatePos  Pos
 	StatementEnd Pos
@@ -926,8 +934,8 @@ type TruncateTable struct {
 	OnCluster    *ClusterClause
 
 	// Target is VIEW or DICTIONARY, and empty for a table, with or without the TABLE keyword.
-	Target   string `json:",omitempty"`
-	Modifier string `json:",omitempty"`
+	Target   TruncateTarget `json:",omitempty"`
+	Modifier string         `json:",omitempty"`
 }
 
 func (t *TruncateTable) Pos() Pos {
@@ -939,10 +947,10 @@ func (t *TruncateTable) End() Pos {
 }
 
 func (t *TruncateTable) Type() string {
-	if t.Target == "" {
+	if t.Target == TruncateTargetTable {
 		return "TRUNCATE TABLE"
 	}
-	return "TRUNCATE " + t.Target
+	return "TRUNCATE " + string(t.Target)
 }
 
 func (t *TruncateTable) Accept(visitor ASTVisitor) error {

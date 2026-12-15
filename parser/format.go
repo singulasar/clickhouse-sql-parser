@@ -1412,7 +1412,7 @@ func (d *DropDatabase) FormatSQL(formatter *Formatter) {
 }
 
 func (d *DropObject) FormatSQL(formatter *Formatter) {
-	formatter.WriteString("DROP " + d.Target + " ")
+	formatter.WriteString("DROP " + string(d.Target) + " ")
 	if d.IfExists {
 		formatter.WriteString("IF EXISTS ")
 	}
@@ -1522,10 +1522,17 @@ func (e *EnumValue) FormatSQL(formatter *Formatter) {
 
 func (e *ExistsStmt) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("EXISTS ")
-	if e.Kind != "" {
-		formatter.WriteString(e.Kind + " ")
+	if e.Temporary {
+		formatter.WriteString("TEMPORARY ")
 	}
-	formatter.WriteExpr(e.Name)
+	if e.Kind != ExistsKindNone {
+		formatter.WriteString(string(e.Kind) + " ")
+	}
+	if e.Database != nil {
+		formatter.WriteExpr(e.Database)
+	} else {
+		formatter.WriteExpr(e.Name)
+	}
 }
 
 func (e *ExplainStmt) FormatSQL(formatter *Formatter) {
@@ -2897,8 +2904,8 @@ func (t *TruncateTable) FormatSQL(formatter *Formatter) {
 	if t.IsTemporary {
 		formatter.WriteString("TEMPORARY ")
 	}
-	if t.Target != "" {
-		formatter.WriteString(t.Target + " ")
+	if t.Target != TruncateTargetTable {
+		formatter.WriteString(string(t.Target) + " ")
 	} else {
 		formatter.WriteString("TABLE ")
 	}
