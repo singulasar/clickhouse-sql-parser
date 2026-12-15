@@ -72,6 +72,11 @@ func (p *Parser) parseDDL(pos Pos) (DDL, error) {
 		isDrop := p.matchKeyword(KeywordDrop)
 		_ = p.lexer.consumeToken()
 		switch {
+		case p.matchOneOfKeywords(KeywordFunction, KeywordNamed, KeywordWorkload, KeywordResource):
+			if !isDrop {
+				return nil, fmt.Errorf("DETACH %s is not supported", p.currentTokenString())
+			}
+			return p.parseDropObject(pos)
 		case p.matchKeyword(KeywordRow), p.matchKeyword(KeywordPolicy):
 			if !isDrop {
 				return nil, fmt.Errorf("DETACH ROW POLICY is not supported")
@@ -1713,6 +1718,8 @@ func (p *Parser) parseStmt(pos Pos) (Expr, error) {
 		expr, err = p.parseOptimizeStmt(pos)
 	case p.matchKeyword(KeywordCheck):
 		expr, err = p.parseCheckStmt(pos)
+	case p.matchKeyword(KeywordKill):
+		expr, err = p.parseKillStmt(pos)
 	case p.matchKeyword(KeywordExplain):
 		expr, err = p.parseExplainStmt(pos)
 	case p.matchKeyword(KeywordGrant):
@@ -1721,6 +1728,9 @@ func (p *Parser) parseStmt(pos Pos) (Expr, error) {
 		expr, err = p.parseShowWithPolicies(pos)
 	case p.matchKeyword(KeywordDesc), p.matchKeyword(KeywordDescribe):
 		expr, err = p.parseDescribeStmt(pos)
+	// EXISTS (SELECT ...) is an expression, so a statement is EXISTS followed by what it asks about.
+	case p.matchKeyword(KeywordExists) && !p.peekTokenKind(TokenKindLParen):
+		expr, err = p.parseExistsStmt(pos)
 	default:
 		if p.current() == nil {
 			return nil, errors.New("unexpected end of input")
@@ -1729,6 +1739,11 @@ func (p *Parser) parseStmt(pos Pos) (Expr, error) {
 	}
 	if err != nil {
 		return nil, err
+	}
+	if query, ok := expr.(*SelectQuery); ok {
+		if err = p.parseQueryOutput(query); err != nil {
+			return nil, err
+		}
 	}
 	_, err = p.tryParseFormat(p.Pos())
 	if err != nil {

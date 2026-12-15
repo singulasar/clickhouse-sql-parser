@@ -69,6 +69,9 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Settings, fn) {
 			return false
 		}
+		if !Walk(n.IntoOutfile, fn) {
+			return false
+		}
 		if !Walk(n.Union, fn) {
 			return false
 		}
@@ -79,6 +82,19 @@ func Walk(node Expr, fn WalkFunc) bool {
 			return false
 		}
 		if !Walk(n.Format, fn) {
+			return false
+		}
+		if !Walk(n.OutputSettings, fn) {
+			return false
+		}
+	case *IntoOutfileClause:
+		if !Walk(n.File, fn) {
+			return false
+		}
+		if !Walk(n.Compression, fn) {
+			return false
+		}
+		if !Walk(n.Level, fn) {
 			return false
 		}
 	case *SubQuery:
@@ -536,6 +552,13 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Partition, fn) {
 			return false
 		}
+	case *KillStmt:
+		if !Walk(n.OnCluster, fn) {
+			return false
+		}
+		if !Walk(n.WhereExpr, fn) {
+			return false
+		}
 	case *OptimizeStmt:
 		if !Walk(n.Table, fn) {
 			return false
@@ -776,6 +799,13 @@ func Walk(node Expr, fn WalkFunc) bool {
 			return false
 		}
 		if !Walk(n.Comment, fn) {
+			return false
+		}
+	case *DropObject:
+		if !Walk(n.Name, fn) {
+			return false
+		}
+		if !Walk(n.OnCluster, fn) {
 			return false
 		}
 	case *CreateFunction:
@@ -1664,6 +1694,10 @@ func Walk(node Expr, fn WalkFunc) bool {
 		}
 	case *DescribeStmt:
 		if !Walk(n.Target, fn) {
+			return false
+		}
+	case *ExistsStmt:
+		if !Walk(n.Name, fn) {
 			return false
 		}
 	case *DistinctOn:

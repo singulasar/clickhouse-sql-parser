@@ -42,6 +42,42 @@ func (c *CreateFunction) Accept(visitor ASTVisitor) error {
 	return visitor.VisitCreateFunction(c)
 }
 
+// DropObject is DROP FUNCTION | NAMED COLLECTION | WORKLOAD | RESOURCE [IF EXISTS] name [ON CLUSTER c].
+type DropObject struct {
+	DropPos      Pos
+	StatementEnd Pos
+	Target       string
+	IfExists     bool
+	Name         *Ident
+	OnCluster    *ClusterClause
+}
+
+func (d *DropObject) Pos() Pos {
+	return d.DropPos
+}
+
+func (d *DropObject) End() Pos {
+	return d.StatementEnd
+}
+
+func (d *DropObject) Type() string {
+	return "DROP " + d.Target
+}
+
+func (d *DropObject) Accept(visitor ASTVisitor) error {
+	visitor.Enter(d)
+	defer visitor.Leave(d)
+	if err := d.Name.Accept(visitor); err != nil {
+		return err
+	}
+	if d.OnCluster != nil {
+		if err := d.OnCluster.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	return visitor.VisitDropObject(d)
+}
+
 type CreateNamedCollection struct {
 	CreatePos    Pos
 	StatementEnd Pos
@@ -407,6 +443,81 @@ func (c *CheckStmt) Accept(visitor ASTVisitor) error {
 		}
 	}
 	return visitor.VisitCheckExpr(c)
+}
+
+// ExistsStmt is EXISTS [TEMPORARY] [TABLE | VIEW | DICTIONARY | DATABASE] name. Kind holds those keywords as written,
+// and is empty for EXISTS name.
+type ExistsStmt struct {
+	ExistsPos Pos
+	Kind      string
+	Name      *TableIdentifier
+}
+
+func (e *ExistsStmt) Pos() Pos {
+	return e.ExistsPos
+}
+
+func (e *ExistsStmt) End() Pos {
+	return e.Name.End()
+}
+
+func (e *ExistsStmt) Accept(visitor ASTVisitor) error {
+	visitor.Enter(e)
+	defer visitor.Leave(e)
+	if err := e.Name.Accept(visitor); err != nil {
+		return err
+	}
+	return visitor.VisitExistsExpr(e)
+}
+
+type KillTarget string
+
+const (
+	KillTargetQuery           KillTarget = "QUERY"
+	KillTargetMutation        KillTarget = "MUTATION"
+	KillTargetTransaction     KillTarget = "TRANSACTION"
+	KillTargetPartMoveToShard KillTarget = "PART_MOVE_TO_SHARD"
+)
+
+type KillMode string
+
+const (
+	KillModeNone  KillMode = ""
+	KillModeSync  KillMode = "SYNC"
+	KillModeAsync KillMode = "ASYNC"
+	KillModeTest  KillMode = "TEST"
+)
+
+// KillStmt is KILL QUERY | MUTATION | TRANSACTION | PART_MOVE_TO_SHARD [ON CLUSTER c] WHERE expr [SYNC | ASYNC | TEST].
+type KillStmt struct {
+	KillPos      Pos
+	StatementEnd Pos
+	Target       KillTarget
+	OnCluster    *ClusterClause
+	WhereExpr    Expr
+	Mode         KillMode
+}
+
+func (k *KillStmt) Pos() Pos {
+	return k.KillPos
+}
+
+func (k *KillStmt) End() Pos {
+	return k.StatementEnd
+}
+
+func (k *KillStmt) Accept(visitor ASTVisitor) error {
+	visitor.Enter(k)
+	defer visitor.Leave(k)
+	if k.OnCluster != nil {
+		if err := k.OnCluster.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if err := k.WhereExpr.Accept(visitor); err != nil {
+		return err
+	}
+	return visitor.VisitKillExpr(k)
 }
 
 // ExplainStmt is EXPLAIN [type] [option = value, ...] statement. Type is empty for a plain EXPLAIN, and otherwise one of

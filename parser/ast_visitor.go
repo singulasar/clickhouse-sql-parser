@@ -45,6 +45,7 @@ type ASTVisitor interface {
 	VisitCreateMaterializedView(expr *CreateMaterializedView) error
 	VisitCreateView(expr *CreateView) error
 	VisitCreateFunction(expr *CreateFunction) error
+	VisitDropObject(expr *DropObject) error
 	VisitRoleName(expr *RoleName) error
 	VisitSettingPair(expr *SettingPair) error
 	VisitRoleSetting(expr *RoleSetting) error
@@ -181,6 +182,7 @@ type ASTVisitor interface {
 	VisitCTEExpr(expr *CTEStmt) error
 	VisitSetExpr(expr *SetStmt) error
 	VisitFormatExpr(expr *FormatClause) error
+	VisitIntoOutfileExpr(expr *IntoOutfileClause) error
 	VisitOptimizeExpr(expr *OptimizeStmt) error
 	VisitDeduplicateExpr(expr *DeduplicateClause) error
 	VisitSystemExpr(expr *SystemStmt) error
@@ -198,6 +200,7 @@ type ASTVisitor interface {
 	VisitValuesExpr(expr *AssignmentValues) error
 	VisitInsertExpr(expr *InsertStmt) error
 	VisitCheckExpr(expr *CheckStmt) error
+	VisitKillExpr(expr *KillStmt) error
 	VisitUnaryExpr(expr *UnaryExpr) error
 	VisitRenameStmt(expr *RenameStmt) error
 	VisitExplainExpr(expr *ExplainStmt) error
@@ -205,6 +208,7 @@ type ASTVisitor interface {
 	VisitGrantPrivilegeExpr(expr *GrantPrivilegeStmt) error
 	VisitShowExpr(expr *ShowStmt) error
 	VisitDescribeExpr(expr *DescribeStmt) error
+	VisitExistsExpr(expr *ExistsStmt) error
 	VisitSelectItem(expr *SelectItem) error
 	VisitTargetPairExpr(expr *TargetPair) error
 	VisitDistinctOn(expr *DistinctOn) error
@@ -529,6 +533,13 @@ func (v *DefaultASTVisitor) VisitCreateView(expr *CreateView) error {
 }
 
 func (v *DefaultASTVisitor) VisitCreateFunction(expr *CreateFunction) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitDropObject(expr *DropObject) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}
@@ -1480,6 +1491,13 @@ func (v *DefaultASTVisitor) VisitFormatExpr(expr *FormatClause) error {
 	return nil
 }
 
+func (v *DefaultASTVisitor) VisitIntoOutfileExpr(expr *IntoOutfileClause) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
 func (v *DefaultASTVisitor) VisitOptimizeExpr(expr *OptimizeStmt) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
@@ -1599,6 +1617,13 @@ func (v *DefaultASTVisitor) VisitCheckExpr(expr *CheckStmt) error {
 	return nil
 }
 
+func (v *DefaultASTVisitor) VisitKillExpr(expr *KillStmt) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
 func (v *DefaultASTVisitor) VisitUnaryExpr(expr *UnaryExpr) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
@@ -1642,6 +1667,13 @@ func (v *DefaultASTVisitor) VisitShowExpr(expr *ShowStmt) error {
 }
 
 func (v *DefaultASTVisitor) VisitDescribeExpr(expr *DescribeStmt) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitExistsExpr(expr *ExistsStmt) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}
