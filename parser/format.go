@@ -156,6 +156,89 @@ func (p *BinaryOperation) writeOperatorPrefix(formatter *Formatter) {
 	}
 }
 
+func (b *BackupElement) FormatSQL(formatter *Formatter) {
+	if b.Temporary {
+		formatter.WriteString("TEMPORARY ")
+	}
+	formatter.WriteString(string(b.Kind))
+	if b.Name != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(b.Name)
+	}
+	if b.Database != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(b.Database)
+	}
+	if b.NewName != nil {
+		formatter.WriteString(" AS ")
+		formatter.WriteExpr(b.NewName)
+	}
+	if b.NewDatabase != nil {
+		formatter.WriteString(" AS ")
+		formatter.WriteExpr(b.NewDatabase)
+	}
+	for i, partition := range b.Partitions {
+		if i == 0 {
+			formatter.WriteString(" PARTITIONS ")
+		} else {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(partition)
+	}
+	for _, except := range b.Excepts {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(except)
+	}
+}
+
+func (b *BackupExcept) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("EXCEPT " + string(b.Kind) + " ")
+	for i, name := range b.Tables {
+		if i > 0 {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(name)
+	}
+	for i, name := range b.Databases {
+		if i > 0 {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(name)
+	}
+}
+
+func (b *BackupStmt) FormatSQL(formatter *Formatter) {
+	if b.IsRestore {
+		formatter.WriteString("RESTORE ")
+	} else {
+		formatter.WriteString("BACKUP ")
+	}
+	for i, element := range b.Elements {
+		if i > 0 {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(element)
+	}
+	if b.OnCluster != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(b.OnCluster)
+	}
+	if b.IsRestore {
+		formatter.WriteString(" FROM ")
+	} else {
+		formatter.WriteString(" TO ")
+	}
+	formatter.WriteExpr(b.Destination)
+	if b.Settings != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(b.Settings)
+	}
+	if b.Mode != BackupModeNone {
+		formatter.WriteByte(whitespace)
+		formatter.WriteString(string(b.Mode))
+	}
+}
+
 func (p *BinaryOperation) FormatSQL(formatter *Formatter) {
 	if p.isLogicalOp() && formatter.mode == FormatModeBeautify {
 		p.writeLogicalOperand(formatter, p.LeftExpr)
@@ -1411,6 +1494,18 @@ func (d *DropDatabase) FormatSQL(formatter *Formatter) {
 	}
 }
 
+func (d *DropObject) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("DROP " + d.Target + " ")
+	if d.IfExists {
+		formatter.WriteString("IF EXISTS ")
+	}
+	formatter.WriteExpr(d.Name)
+	if d.OnCluster != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(d.OnCluster)
+	}
+}
+
 func (d *DropStmt) FormatSQL(formatter *Formatter) {
 	if d.IsDetach {
 		formatter.WriteString("DETACH ")
@@ -1506,6 +1601,14 @@ func (e *EnumValue) FormatSQL(formatter *Formatter) {
 	formatter.WriteExpr(e.Name)
 	formatter.WriteByte('=')
 	formatter.WriteExpr(e.Value)
+}
+
+func (e *ExistsStmt) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("EXISTS ")
+	if e.Kind != "" {
+		formatter.WriteString(e.Kind + " ")
+	}
+	formatter.WriteExpr(e.Name)
 }
 
 func (e *ExplainStmt) FormatSQL(formatter *Formatter) {
@@ -1667,6 +1770,28 @@ func (g *GroupByClause) FormatSQL(formatter *Formatter) {
 func (h *HavingClause) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("HAVING ")
 	formatter.WriteExpr(h.Expr)
+}
+
+func (i *IntoOutfileClause) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("INTO OUTFILE ")
+	formatter.WriteExpr(i.File)
+	if i.HasAppend {
+		formatter.WriteString(" APPEND")
+	}
+	if i.HasTruncate {
+		formatter.WriteString(" TRUNCATE")
+	}
+	if i.HasAndStdout {
+		formatter.WriteString(" AND STDOUT")
+	}
+	if i.Compression != nil {
+		formatter.WriteString(" COMPRESSION ")
+		formatter.WriteExpr(i.Compression)
+		if i.Level != nil {
+			formatter.WriteString(" LEVEL ")
+			formatter.WriteExpr(i.Level)
+		}
+	}
 }
 
 func (q *QualifyClause) FormatSQL(formatter *Formatter) {
@@ -2357,11 +2482,12 @@ func (s *SelectQuery) FormatSQL(formatter *Formatter) {
 			formatter.Break()
 			formatter.WriteExpr(s.Settings)
 		}
-		if s.Format != nil {
+		if s.Format != nil && s.IntoOutfile == nil {
 			formatter.Break()
 			formatter.WriteExpr(s.Format)
 		}
 		s.formatSetOperation(formatter)
+		s.formatQueryOutput(formatter)
 		return
 	}
 	if s.With != nil {
@@ -2446,11 +2572,28 @@ func (s *SelectQuery) FormatSQL(formatter *Formatter) {
 		formatter.Break()
 		formatter.WriteExpr(s.Settings)
 	}
-	if s.Format != nil {
+	if s.Format != nil && s.IntoOutfile == nil {
 		formatter.Break()
 		formatter.WriteExpr(s.Format)
 	}
 	s.formatSetOperation(formatter)
+	s.formatQueryOutput(formatter)
+}
+
+// formatQueryOutput writes INTO OUTFILE, the FORMAT after it and the output SETTINGS, which follow the set operations.
+func (s *SelectQuery) formatQueryOutput(formatter *Formatter) {
+	if s.IntoOutfile != nil {
+		formatter.Break()
+		formatter.WriteExpr(s.IntoOutfile)
+		if s.Format != nil {
+			formatter.Break()
+			formatter.WriteExpr(s.Format)
+		}
+	}
+	if s.OutputSettings != nil {
+		formatter.Break()
+		formatter.WriteExpr(s.OutputSettings)
+	}
 }
 
 func (s *SelectQuery) formatSetOperation(formatter *Formatter) {

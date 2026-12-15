@@ -20,6 +20,7 @@ const (
 	KeywordAst          = "AST"
 	KeywordAsync        = "ASYNC"
 	KeywordAttach       = "ATTACH"
+	KeywordBackup       = "BACKUP"
 	KeywordBetween      = "BETWEEN"
 	KeywordBoth         = "BOTH"
 	KeywordBy           = "BY"
@@ -36,6 +37,7 @@ const (
 	KeywordColumns      = "COLUMNS"
 	KeywordComment      = "COMMENT"
 	KeywordCompiled     = "COMPILED"
+	KeywordCompression  = "COMPRESSION"
 	KeywordConfig       = "CONFIG"
 	KeywordConstraint   = "CONSTRAINT"
 	KeywordCreate       = "CREATE"
@@ -129,6 +131,7 @@ const (
 	KeywordLdap         = "LDAP"
 	KeywordLeading      = "LEADING"
 	KeywordLeft         = "LEFT"
+	KeywordLevel        = "LEVEL"
 	KeywordLifetime     = "LIFETIME"
 	KeywordLike         = "LIKE"
 	KeywordLimit        = "LIMIT"
@@ -168,6 +171,7 @@ const (
 	KeywordOverlay      = "OVERLAY"
 	KeywordOverlayUTF8  = "OVERLAYUTF8"
 	KeywordPartition    = "PARTITION"
+	KeywordPartitions   = "PARTITIONS"
 	KeywordPermanently  = "PERMANENTLY"
 	KeywordPlacing      = "PLACING"
 	KeywordPipeline     = "PIPELINE"
@@ -175,6 +179,8 @@ const (
 	KeywordPolicy       = "POLICY"
 	KeywordPolicies     = "POLICIES"
 	KeywordPermissive   = "PERMISSIVE"
+	KeywordResource     = "RESOURCE"
+	KeywordRestore      = "RESTORE"
 	KeywordRestrictive  = "RESTRICTIVE"
 	KeywordPopulate     = "POPULATE"
 	KeywordPreceding    = "PRECEDING"
@@ -222,6 +228,7 @@ const (
 	KeywordSource       = "SOURCE"
 	KeywordStart        = "START"
 	KeywordStaleness    = "STALENESS"
+	KeywordStdout       = "STDOUT"
 	KeywordStep         = "STEP"
 	KeywordStop         = "STOP"
 	KeywordSubstring    = "SUBSTRING"
@@ -266,6 +273,7 @@ const (
 	KeywordWhere        = "WHERE"
 	KeywordWindow       = "WINDOW"
 	KeywordWith         = "WITH"
+	KeywordWorkload     = "WORKLOAD"
 	KeywordYear         = "YEAR"
 	KeywordDefiner      = "DEFINER"
 	KeywordSQL          = "SQL"
@@ -405,6 +413,7 @@ var keywords = NewSet(
 	KeywordAst,
 	KeywordAsync,
 	KeywordAttach,
+	KeywordBackup,
 	KeywordBetween,
 	KeywordBoth,
 	KeywordBy,
@@ -421,6 +430,7 @@ var keywords = NewSet(
 	KeywordColumns,
 	KeywordComment,
 	KeywordCompiled,
+	KeywordCompression,
 	KeywordConfig,
 	KeywordConstraint,
 	KeywordCreate,
@@ -515,6 +525,7 @@ var keywords = NewSet(
 	KeywordLdap,
 	KeywordLeading,
 	KeywordLeft,
+	KeywordLevel,
 	KeywordLifetime,
 	KeywordLike,
 	KeywordLimit,
@@ -554,6 +565,7 @@ var keywords = NewSet(
 	KeywordOverlay,
 	KeywordOverlayUTF8,
 	KeywordPartition,
+	KeywordPartitions,
 	KeywordPermanently,
 	KeywordPipeline,
 	KeywordPlacing,
@@ -561,6 +573,8 @@ var keywords = NewSet(
 	KeywordPolicy,
 	KeywordPolicies,
 	KeywordPermissive,
+	KeywordResource,
+	KeywordRestore,
 	KeywordRestrictive,
 	KeywordPopulate,
 	KeywordPreceding,
@@ -608,6 +622,7 @@ var keywords = NewSet(
 	KeywordSource,
 	KeywordStart,
 	KeywordStaleness,
+	KeywordStdout,
 	KeywordStep,
 	KeywordStop,
 	KeywordSubstring,
@@ -652,6 +667,7 @@ var keywords = NewSet(
 	KeywordWhere,
 	KeywordWindow,
 	KeywordWith,
+	KeywordWorkload,
 	KeywordYear,
 	KeywordDefiner,
 	KeywordSQL,

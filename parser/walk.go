@@ -69,6 +69,9 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Settings, fn) {
 			return false
 		}
+		if !Walk(n.IntoOutfile, fn) {
+			return false
+		}
 		if !Walk(n.Union, fn) {
 			return false
 		}
@@ -79,6 +82,19 @@ func Walk(node Expr, fn WalkFunc) bool {
 			return false
 		}
 		if !Walk(n.Format, fn) {
+			return false
+		}
+		if !Walk(n.OutputSettings, fn) {
+			return false
+		}
+	case *IntoOutfileClause:
+		if !Walk(n.File, fn) {
+			return false
+		}
+		if !Walk(n.Compression, fn) {
+			return false
+		}
+		if !Walk(n.Level, fn) {
 			return false
 		}
 	case *SubQuery:
@@ -529,6 +545,55 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.OnCluster, fn) {
 			return false
 		}
+	case *BackupStmt:
+		for _, element := range n.Elements {
+			if !Walk(element, fn) {
+				return false
+			}
+		}
+		if !Walk(n.OnCluster, fn) {
+			return false
+		}
+		if !Walk(n.Destination, fn) {
+			return false
+		}
+		if !Walk(n.Settings, fn) {
+			return false
+		}
+	case *BackupElement:
+		if !Walk(n.Name, fn) {
+			return false
+		}
+		if !Walk(n.NewName, fn) {
+			return false
+		}
+		if !Walk(n.Database, fn) {
+			return false
+		}
+		if !Walk(n.NewDatabase, fn) {
+			return false
+		}
+		for _, partition := range n.Partitions {
+			if !Walk(partition, fn) {
+				return false
+			}
+		}
+		for _, except := range n.Excepts {
+			if !Walk(except, fn) {
+				return false
+			}
+		}
+	case *BackupExcept:
+		for _, name := range n.Tables {
+			if !Walk(name, fn) {
+				return false
+			}
+		}
+		for _, name := range n.Databases {
+			if !Walk(name, fn) {
+				return false
+			}
+		}
 	case *CheckStmt:
 		if !Walk(n.Table, fn) {
 			return false
@@ -776,6 +841,13 @@ func Walk(node Expr, fn WalkFunc) bool {
 			return false
 		}
 		if !Walk(n.Comment, fn) {
+			return false
+		}
+	case *DropObject:
+		if !Walk(n.Name, fn) {
+			return false
+		}
+		if !Walk(n.OnCluster, fn) {
 			return false
 		}
 	case *CreateFunction:
@@ -1664,6 +1736,10 @@ func Walk(node Expr, fn WalkFunc) bool {
 		}
 	case *DescribeStmt:
 		if !Walk(n.Target, fn) {
+			return false
+		}
+	case *ExistsStmt:
+		if !Walk(n.Name, fn) {
 			return false
 		}
 	case *DistinctOn:

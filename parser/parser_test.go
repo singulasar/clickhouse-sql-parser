@@ -259,6 +259,18 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// since modifiers keep their source case
 		"SELECT * FROM t GLOBAL ARRAY JOIN arr AS a",
 		"SELECT * FROM t LOCAL LEFT ARRAY JOIN arr AS a",
+		// BACKUP and RESTORE: elements are named by kind, a temporary table has no database, TO goes with BACKUP and FROM with RESTORE, the destination is a name or a call, and EXCEPT follows what the element allows
+		"BACKUP t TO Null",
+		"BACKUP TEMPORARY TABLE db.t TO Null",
+		"BACKUP TABLE t FROM Null",
+		"RESTORE TABLE t TO Null",
+		"BACKUP TABLE t TO 'x'",
+		"BACKUP TABLE t TO Null SYNC ASYNC",
+		"BACKUP DATABASE d PARTITION 1 TO Null",
+		"BACKUP TABLE t ON CLUSTER c TO Null ON CLUSTER c",
+		"BACKUP TABLE t EXCEPT TABLES u TO Null",
+		"BACKUP ALL EXCEPT TABLES a EXCEPT DATABASES b TO Null",
+		"BACKUP ALL AS e TO Null",
 		"SELECT * FROM t GLOBAL array JOIN arr AS a",
 		"SELECT * FROM t LOCAL left array JOIN arr AS a",
 		// A join takes at most one locality, and it precedes the join type
@@ -267,6 +279,16 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// A locality without a join is not an alias, so it can't be dropped
 		"SELECT * FROM t1 GLOBAL",
 		"SELECT * FROM t1 LOCAL",
+		// EXISTS takes one name, DICTIONARY and DATABASE are keywords that are never TEMPORARY and need a name, and a
+		// database name is unqualified
+		"EXISTS TEMPORARY dictionary",
+		"EXISTS DATABASE",
+		"EXISTS database.t",
+		"EXISTS TEMPORARY DICTIONARY x",
+		"EXISTS DATABASE d.x",
+		"EXISTS TABLE t, u",
+		"EXISTS TABLE t ON CLUSTER c",
+		"EXISTS TEMPORARY DATABASE d",
 		"SELECT * FROM t global",
 		"SELECT * FROM t1 GLOBAL JOIN t2 ON t1.a = t2.a GLOBAL",
 		"SELECT * FROM t1 GLOBAL WHERE a = 1",
@@ -302,6 +324,11 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// either reached the statement parser as unexpected trailing input or,
 		// when it was a keyword, was read as an implicit alias.
 		"SELECT a +",
+		// DROP FUNCTION, NAMED COLLECTION, WORKLOAD and RESOURCE take a single name, NAMED needs COLLECTION, and there is
+		// no DETACH for them
+		"DROP FUNCTION f, g",
+		"DROP NAMED",
+		"DETACH FUNCTION f",
 		"SELECT a GLOBAL",
 		"SELECT a REGEXP",
 		"SELECT * FROM t WHERE a AND",
@@ -344,6 +371,24 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// QUALIFY takes one expression and sits between WINDOW and ORDER BY
 		"SELECT a FROM t QUALIFY",
 		"SELECT a FROM t QUALIFY a = 1, a = 2",
+		// INTO OUTFILE options come in a fixed order and before FORMAT; only one SETTINGS and one FORMAT may follow the
+		// output clauses, no set operator follows INTO OUTFILE or that SETTINGS, and only a statement has them
+		"SELECT 1 INTO OUTFILE 'x.csv' UNION ALL SELECT 2",
+		"SELECT 1 INTO OUTFILE 'x.csv' FORMAT CSV FORMAT TSV",
+		"SELECT 1 INTO OUTFILE 'x.csv' SETTINGS a = 1 FORMAT CSV FORMAT TSV",
+		"SELECT * FROM (SELECT 1 INTO OUTFILE 'x.csv')",
+		"INSERT INTO t SELECT 1 INTO OUTFILE 'x.csv'",
+		"SELECT 1 FORMAT CSV SETTINGS a = 1 UNION ALL SELECT 2",
+		"SELECT 1 FORMAT CSV SETTINGS a = 1 FORMAT TSV",
+		"(SELECT 1) FORMAT CSV SETTINGS a = 1 FORMAT TSV",
+		"(SELECT 1) SETTINGS a = 1 INTO OUTFILE 'x.csv'",
+		"SELECT 1 INTO OUTFILE 'x.csv' AND STDOUT APPEND",
+		"SELECT 1 INTO OUTFILE 'x.csv' TRUNCATE APPEND",
+		"SELECT 1 INTO OUTFILE 'x.csv' COMPRESSION 'gzip' APPEND",
+		"SELECT 1 INTO OUTFILE 'x.csv' LEVEL 3",
+		"SELECT 1 FORMAT CSV INTO OUTFILE 'x.csv'",
+		"SELECT 1 FORMAT CSV SETTINGS a = 1 SETTINGS b = 2",
+		"(SELECT 1) SETTINGS a = 1 FORMAT CSV SETTINGS b = 2",
 		"SELECT a FROM t QUALIFY a = 1 QUALIFY a = 2",
 		"SELECT a FROM t ORDER BY a QUALIFY a = 1",
 		"SELECT a FROM t QUALIFY a = 1 HAVING a = 1",
