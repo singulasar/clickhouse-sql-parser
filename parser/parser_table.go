@@ -72,6 +72,11 @@ func (p *Parser) parseDDL(pos Pos) (DDL, error) {
 		isDrop := p.matchKeyword(KeywordDrop)
 		_ = p.lexer.consumeToken()
 		switch {
+		case p.matchOneOfKeywords(KeywordFunction, KeywordNamed, KeywordWorkload, KeywordResource):
+			if !isDrop {
+				return nil, fmt.Errorf("DETACH %s is not supported", p.currentTokenString())
+			}
+			return p.parseDropObject(pos)
 		case p.matchKeyword(KeywordRow), p.matchKeyword(KeywordPolicy):
 			if !isDrop {
 				return nil, fmt.Errorf("DETACH ROW POLICY is not supported")
@@ -100,6 +105,10 @@ func (p *Parser) parseDDL(pos Pos) (DDL, error) {
 		return p.parseTruncateTable(pos)
 	case p.matchKeyword(KeywordRename):
 		return p.parseRenameStmt(pos)
+	case p.matchKeyword(KeywordExchange):
+		return p.parseExchangeStmt(pos)
+	case p.matchKeyword(KeywordUndrop):
+		return p.parseUndropTable(pos)
 	}
 	return nil, nil // nolint
 }
@@ -1695,6 +1704,8 @@ func (p *Parser) parseStmt(pos Pos) (Expr, error) {
 		p.matchKeyword(KeywordTruncate),
 		p.matchKeyword(KeywordRename):
 		expr, err = p.parseDDL(pos)
+	case p.matchKeyword(KeywordExchange), p.matchKeyword(KeywordUndrop):
+		expr, err = p.parseDDL(pos)
 	case p.matchKeyword(KeywordSelect), p.matchKeyword(KeywordWith), p.matchTokenKind(TokenKindLParen):
 		expr, err = p.parseSelectQuery(pos)
 	case p.matchKeyword(KeywordDelete):
@@ -1721,6 +1732,9 @@ func (p *Parser) parseStmt(pos Pos) (Expr, error) {
 		expr, err = p.parseShowWithPolicies(pos)
 	case p.matchKeyword(KeywordDesc), p.matchKeyword(KeywordDescribe):
 		expr, err = p.parseDescribeStmt(pos)
+	// EXISTS (SELECT ...) is an expression, so a statement is EXISTS followed by what it asks about.
+	case p.matchKeyword(KeywordExists) && !p.peekTokenKind(TokenKindLParen):
+		expr, err = p.parseExistsStmt(pos)
 	default:
 		if p.current() == nil {
 			return nil, errors.New("unexpected end of input")
@@ -1729,6 +1743,11 @@ func (p *Parser) parseStmt(pos Pos) (Expr, error) {
 	}
 	if err != nil {
 		return nil, err
+	}
+	if query, ok := expr.(*SelectQuery); ok {
+		if err = p.parseQueryOutput(query); err != nil {
+			return nil, err
+		}
 	}
 	_, err = p.tryParseFormat(p.Pos())
 	if err != nil {
@@ -2356,6 +2375,87 @@ func (p *Parser) parseRenameStmt(pos Pos) (*RenameStmt, error) {
 	}
 
 	return renameStmt, nil
+}
+
+func (p *Parser) parseExchangeStmt(pos Pos) (*ExchangeStmt, error) {
+	if err := p.expectKeyword(KeywordExchange); err != nil {
+		return nil, err
+	}
+	if !p.matchOneOfKeywords(KeywordTables, KeywordDictionaries) {
+		return nil, fmt.Errorf("expected TABLES or DICTIONARIES, got %s", p.currentTokenKind())
+	}
+	target := ExchangeTargetTables
+	if p.matchKeyword(KeywordDictionaries) {
+		target = ExchangeTargetDictionaries
+	}
+	_ = p.lexer.consumeToken()
+
+	first, err := p.parseTableIdentifier(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	if err := p.expectKeyword(KeywordAnd); err != nil {
+		return nil, err
+	}
+	second, err := p.parseTableIdentifier(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+
+	statementEnd := second.End()
+	onCluster, err := p.tryParseClusterClause(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	if onCluster != nil {
+		statementEnd = onCluster.End()
+	}
+
+	return &ExchangeStmt{
+		ExchangePos:  pos,
+		StatementEnd: statementEnd,
+		Target:       target,
+		First:        first,
+		Second:       second,
+		OnCluster:    onCluster,
+	}, nil
+}
+
+func (p *Parser) parseUndropTable(pos Pos) (*UndropTable, error) {
+	if err := p.expectKeyword(KeywordUndrop); err != nil {
+		return nil, err
+	}
+	if err := p.expectKeyword(KeywordTable); err != nil {
+		return nil, err
+	}
+	table, err := p.parseTableIdentifier(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+
+	statementEnd := table.End()
+	uuid, err := p.tryParseUUID()
+	if err != nil {
+		return nil, err
+	}
+	if uuid != nil {
+		statementEnd = uuid.End()
+	}
+	onCluster, err := p.tryParseClusterClause(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	if onCluster != nil {
+		statementEnd = onCluster.End()
+	}
+
+	return &UndropTable{
+		UndropPos:    pos,
+		StatementEnd: statementEnd,
+		Table:        table,
+		UUID:         uuid,
+		OnCluster:    onCluster,
+	}, nil
 }
 
 func (p *Parser) parseTargetPair(_ Pos) (*TargetPair, error) {
