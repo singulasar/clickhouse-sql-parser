@@ -1716,7 +1716,9 @@ func (p *Parser) parseStmt(pos Pos) (Expr, error) {
 	case p.matchKeyword(KeywordExplain):
 		expr, err = p.parseExplainStmt(pos)
 	case p.matchKeyword(KeywordGrant):
-		expr, err = p.parseGrantPrivilegeStmt(pos)
+		expr, err = p.parseGrantStmt(pos)
+	case p.matchKeyword(KeywordRevoke):
+		expr, err = p.parseRevokeStmt(pos)
 	case p.matchKeyword(KeywordShow):
 		expr, err = p.parseShowWithPolicies(pos)
 	case p.matchKeyword(KeywordDesc), p.matchKeyword(KeywordDescribe):

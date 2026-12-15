@@ -201,6 +201,7 @@ const (
 	KeywordReplicated   = "REPLICATED"
 	KeywordReplication  = "REPLICATION"
 	KeywordRestart      = "RESTART"
+	KeywordRevoke       = "REVOKE"
 	KeywordRight        = "RIGHT"
 	KeywordRole         = "ROLE"
 	KeywordRollup       = "ROLLUP"
@@ -587,6 +588,7 @@ var keywords = NewSet(
 	KeywordReplicated,
 	KeywordReplication,
 	KeywordRestart,
+	KeywordRevoke,
 	KeywordRight,
 	KeywordRole,
 	KeywordRollup,

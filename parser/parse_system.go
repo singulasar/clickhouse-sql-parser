@@ -1285,6 +1285,10 @@ func (p *Parser) parsePrivilegeClause(pos Pos) (*PrivilegeClause, error) {
 		return p.parsePrivilegeShow(pos)
 	case p.matchKeyword(KeywordAll), p.matchTokenKind(KeywordNone):
 		_ = p.lexer.consumeToken()
+		// ALL PRIVILEGES is ALL.
+		if p.matchTokenKind(TokenKindIdent) && strings.EqualFold(p.current().String, "PRIVILEGES") {
+			_ = p.lexer.consumeToken()
+		}
 		return &PrivilegeClause{
 			PrivilegePos: pos,
 			Keywords:     []string{KeywordAll},
