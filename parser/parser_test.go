@@ -287,6 +287,12 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// GLOBAL is an operator only before IN/NOT IN, and LOCAL is never one
 		"SELECT * FROM t WHERE a GLOBAL LIKE 'x'",
 		"SELECT * FROM t WHERE a GLOBAL NOT LIKE 'x'",
+		// CREATE USER: IDENTIFIED BY takes a string, NOT IDENTIFIED takes nothing, HOST names its type once per entry, IN comes once, and EXCEPT needs roles
+		"CREATE USER u IDENTIFIED BY x",
+		"CREATE USER u NOT IDENTIFIED BY 'x'",
+		"CREATE USER u HOST NAME 'a', HOST NAME 'b'",
+		"CREATE USER u IN a IN b",
+		"CREATE USER u DEFAULT ROLE EXCEPT r1",
 		"SELECT * FROM t WHERE a GLOBAL BETWEEN 1 AND 2",
 		// IF EXISTS comes before IF EMPTY, a list needs a name after each comma, and DETACH takes a single name
 		"DROP TABLE IF EMPTY IF EXISTS t",
