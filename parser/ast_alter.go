@@ -802,6 +802,7 @@ type AlterTableDelete struct {
 	DeletePos    Pos
 	StatementEnd Pos
 	WhereClause  Expr
+	Partition    *PartitionClause `json:",omitempty"`
 }
 
 func (a *AlterTableDelete) Pos() Pos {
@@ -819,6 +820,11 @@ func (a *AlterTableDelete) AlterType() string {
 func (a *AlterTableDelete) Accept(visitor ASTVisitor) error {
 	visitor.Enter(a)
 	defer visitor.Leave(a)
+	if a.Partition != nil {
+		if err := a.Partition.Accept(visitor); err != nil {
+			return err
+		}
+	}
 	if err := a.WhereClause.Accept(visitor); err != nil {
 		return err
 	}

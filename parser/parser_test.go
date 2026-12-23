@@ -214,6 +214,15 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE (x",         // Missing closing paren
 		"SELECT n FROM t ORDER BY n WITH FILL INTERPOLATE x AS x + 1", // Missing parens around column list
 		"ALTER TABLE foo_mv MODIFY QUERY AS SELECT * FROM baz",        // MODIFY QUERY followed by an invalid query
+		// ALTER TABLE: a part is not moved to a table, MOVE names its target, FETCH takes a path string, FORGET takes a PARTITION, and IN needs PARTITION
+		"ALTER TABLE t MOVE PART 'p' TO TABLE u",
+		"ALTER TABLE t MOVE PARTITION 'p' TO u",
+		"ALTER TABLE t FETCH PARTITION 'p' FROM z",
+		"ALTER TABLE t FORGET PART 'p'",
+		"ALTER TABLE t APPLY DELETED",
+		"ALTER TABLE t DELETE IN 'p' WHERE 1",
+		"ALTER TABLE t DELETE IN PARTITION 'p'",
+		"ALTER TABLE t MATERIALIZE COLUMN",
 		// A sorting key is a single expression, so a key over several columns
 		// is written as a tuple. A comma starts the next engine clause in
 		// CREATE TABLE and the next clause in ALTER TABLE.

@@ -52,6 +52,7 @@ const (
 	KeywordDefault      = "DEFAULT"
 	KeywordDelay        = "DELAY"
 	KeywordDelete       = "DELETE"
+	KeywordDeleted      = "DELETED"
 	KeywordDepends      = "DEPENDS"
 	KeywordDesc         = "DESC"
 	KeywordDescending   = "DESCENDING"
@@ -79,6 +80,7 @@ const (
 	KeywordExpression   = "EXPRESSION"
 	KeywordExtract      = "EXTRACT"
 	KeywordFalse        = "FALSE"
+	KeywordFetch        = "FETCH"
 	KeywordFetches      = "FETCHES"
 	KeywordFileSystem   = "FILESYSTEM"
 	KeywordFill         = "FILL"
@@ -87,6 +89,7 @@ const (
 	KeywordFlush        = "FLUSH"
 	KeywordFollowing    = "FOLLOWING"
 	KeywordFor          = "FOR"
+	KeywordForget       = "FORGET"
 	KeywordFormat       = "FORMAT"
 	KeywordFreeze       = "FREEZE"
 	KeywordFrom         = "FROM"
@@ -138,6 +141,7 @@ const (
 	KeywordLocal        = "LOCAL"
 	KeywordLogs         = "LOGS"
 	KeywordMark         = "MARK"
+	KeywordMask         = "MASK"
 	KeywordMaterialize  = "MATERIALIZE"
 	KeywordMaterialized = "MATERIALIZED"
 	KeywordMax          = "MAX"
@@ -445,6 +449,7 @@ var keywords = NewSet(
 	KeywordDefault,
 	KeywordDelay,
 	KeywordDelete,
+	KeywordDeleted,
 	KeywordDepends,
 	KeywordDesc,
 	KeywordDescending,
@@ -472,6 +477,7 @@ var keywords = NewSet(
 	KeywordExpression,
 	KeywordExtract,
 	KeywordFalse,
+	KeywordFetch,
 	KeywordFetches,
 	KeywordFileSystem,
 	KeywordFill,
@@ -480,6 +486,7 @@ var keywords = NewSet(
 	KeywordFlush,
 	KeywordFollowing,
 	KeywordFor,
+	KeywordForget,
 	KeywordFormat,
 	KeywordFreeze,
 	KeywordFrom,
@@ -531,6 +538,7 @@ var keywords = NewSet(
 	KeywordLocal,
 	KeywordLogs,
 	KeywordMark,
+	KeywordMask,
 	KeywordMaterialize,
 	KeywordMaterialized,
 	KeywordMax,
